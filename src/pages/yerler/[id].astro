@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MapView from '../../components/MapView.astro';
+import { url, geriBaglantilar } from '../../lib/site';
+export async function getStaticPaths() {
+  const all = await getCollection('yerler');
+  return all.map((e) => ({ params: { id: e.id }, props: { e, all } }));
+}
+const { e, all } = Astro.props;
+const d = e.data;
+const back = await geriBaglantilar('yer', e.id);
+const hadiseler = (await getCollection('hadiseler')).filter((h) => h.data.yer === e.id).sort((a, b) => a.data.miladi - b.data.miladi);
+const yerler = all.map((y) => ({ id: y.id, ...y.data }));
+---
+<Base title={d.ad} description={d.qisa}>
+  <article class="wrap ent">
+    <div class="wrap-narrow" data-pagefind-body>
+      <a class="kicker" href={url('yerler/')}>Yerlər və xəritə</a>
+      <div class="ent-head"><h1>{d.ad}</h1>{d.ereb && <span class="ar" lang="ar" dir="rtl">{d.ereb}</span>}</div>
+      <p class="roles">{d.bolge}</p>
+      <p class="lead">{d.qisa}</p>
+      {hadiseler.length > 0 && <><h2>Burada baş verən hadisələr</h2><ul>{hadiseler.map((h) => <li><a href={url(`xronologiya/#hadise-${h.id}`)}>{h.data.basliq}</a> <span class="muted small">{h.data.miladi}</span></li>)}</ul></>}
+      <h2>Adının keçdiyi yazılar</h2>
+      {back.length ? <ul>{back.map((b) => <li><a href={b.link}>{b.basliq}</a> <span class="muted small">{b.nov}</span></li>)}</ul> : <p class="muted">Hələ heç bir yazıda bu yerə istinad olunmayıb.</p>}
+    </div>
+    <div class="map-wrap"><MapView yerler={yerler.filter((y) => y.id === e.id || Math.hypot(y.x - d.x, y.y - d.y) < 40)} basliq={`${d.ad} və ətrafı`} id="yer-xerite" /></div>
+  </article>
+</Base>
+<style>
+  .ent { padding-top: 3rem; }
+  .kicker { color: var(--accent); text-decoration: none; }
+  .ent-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  h1 { font-size: var(--step-5); margin: 0.3rem 0; }
+  .ar { font-size: 2.4rem; color: var(--accent); }
+  .roles { color: var(--accent); margin: 0; }
+  .lead { font-size: 1.15em; margin-top: 1rem; }
+  .map-wrap { margin-top: 3rem; }
+</style>

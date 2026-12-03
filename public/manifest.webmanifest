@@ -1,0 +1,16 @@
+{
+  "name": "İslami bilik",
+  "short_name": "İslami bilik",
+  "description": "Azərbaycan dilində İslami bilik portalı",
+  "lang": "az",
+  "start_url": "/Islami-bilik/",
+  "scope": "/Islami-bilik/",
+  "display": "standalone",
+  "background_color": "#13203a",
+  "theme_color": "#13203a",
+  "icons": [
+    { "src": "/Islami-bilik/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/Islami-bilik/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/Islami-bilik/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

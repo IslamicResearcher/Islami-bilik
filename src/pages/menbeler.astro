@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const list = await getCollection('menbeler');
+---
+<Base title="Mənbələr" description="Portalda istifadə olunan mənbələrin siyahısı.">
+  <section class="wrap-narrow head">
+    <h1>Mənbələr</h1>
+    <p class="muted">Portaldakı məzmunun istinad etdiyi mənbələr. Hər mühüm iddia mənbəyə bağlanmalıdır, qaydalar <a href="../metodologiya/">metodologiya</a> səhifəsindədir.</p>
+    <ol class="src">
+      {list.map((m) => <li id={m.id}><span class="s-title">{m.data.basliq}</span><span>{m.data.muellif}{m.data.il ? `, ${m.data.il}` : ''}</span>{m.data.nesr && <span class="small muted">{m.data.nesr}</span>}{m.data.url && <a class="small" href={m.data.url} rel="noopener">{m.data.url.replace(/^https?:\/\//, '')}</a>}</li>)}
+    </ol>
+    <h2 id="hedisler">Hədis bazası</h2>
+    <p class="muted">Hədis bazası hələ boşdur. Hər hədis mənbəyi, nömrəsi və dərəcəsi (səhih, həsən, zəif, mövzu) ilə əlavə olunacaq.</p>
+  </section>
+</Base>
+<style>
+  .head { padding: 3rem 0 1rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
+  .src { padding-left: 1.3em; } .src li { display: flex; flex-direction: column; padding: 0.9rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
+  .s-title { font-family: var(--f-display); font-size: 1.4rem; font-weight: 600; }
+</style>

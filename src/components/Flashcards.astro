@@ -1,0 +1,97 @@
+---
+interface Kart { id: string; on: string; ar?: string; arxa: string; qrup?: string }
+interface Props { kartlar: Kart[]; qruplar?: string[] }
+const { kartlar, qruplar = [] } = Astro.props;
+---
+<div class="fc" data-fc data-kartlar={JSON.stringify(kartlar)}>
+  {qruplar.length > 1 && (
+    <div class="fc-filter" role="group" aria-label="Mövzu seçin">
+      <button type="button" class="chip" aria-pressed="true" data-qrup="">Bütün kartlar</button>
+      {qruplar.map((q) => <button type="button" class="chip" aria-pressed="false" data-qrup={q}>{q}</button>)}
+    </div>
+  )}
+  <p class="fc-stat small muted" aria-live="polite"></p>
+  <button type="button" class="fc-card" aria-live="polite">
+    <span class="fc-face fc-front"><span class="fc-ar" lang="ar" dir="rtl"></span><span class="fc-term"></span><span class="small muted">Çevirmək üçün toxunun</span></span>
+    <span class="fc-face fc-back"><span class="fc-def"></span></span>
+  </button>
+  <div class="fc-actions" hidden>
+    <button type="button" class="btn btn-ghost btn-small" data-grade="1">Bilmədim</button>
+    <button type="button" class="btn btn-ghost btn-small" data-grade="3">Çətin idi</button>
+    <button type="button" class="btn btn-small" data-grade="5">Bildim</button>
+  </div>
+  <p class="fc-empty" hidden>Bu gün üçün təkrar ediləcək kart qalmadı. Sabah yenidən baxın.</p>
+</div>
+<script>
+  import { get, set, KEYS } from '../scripts/store';
+  type Kart = { id: string; on: string; ar?: string; arxa: string; qrup?: string };
+  type Sm = { ef: number; int: number; rep: number; due: number };
+  const DAY = 86400000;
+  document.querySelectorAll<HTMLElement>('[data-fc]').forEach((root) => {
+    const all: Kart[] = JSON.parse(root.dataset.kartlar || '[]');
+    const card = root.querySelector<HTMLButtonElement>('.fc-card')!;
+    const actions = root.querySelector<HTMLElement>('.fc-actions')!;
+    const stat = root.querySelector<HTMLElement>('.fc-stat')!;
+    const empty = root.querySelector<HTMLElement>('.fc-empty')!;
+    let qrup = '';
+    let cur: Kart | null = null;
+    const due = () => {
+      const s = get<Record<string, Sm>>(KEYS.cards, {});
+      const now = Date.now();
+      return all.filter((k) => !qrup || k.qrup === qrup).filter((k) => !s[k.id] || s[k.id].due <= now).sort((a, b) => (s[a.id]?.due || 0) - (s[b.id]?.due || 0));
+    };
+    const show = () => {
+      const list = due();
+      card.classList.remove('is-flipped');
+      actions.hidden = true;
+      stat.textContent = `Bu gün təkrar üçün: ${list.length} kart`;
+      cur = list[0] || null;
+      card.hidden = !cur;
+      empty.hidden = Boolean(cur);
+      if (!cur) return;
+      root.querySelector('.fc-term')!.textContent = cur.on;
+      root.querySelector('.fc-ar')!.textContent = cur.ar || '';
+      root.querySelector('.fc-def')!.textContent = cur.arxa;
+      card.setAttribute('aria-label', `${cur.on}. Cavabı görmək üçün basın`);
+    };
+    card.addEventListener('click', () => {
+      const f = card.classList.toggle('is-flipped');
+      actions.hidden = !f;
+      if (f && cur) card.setAttribute('aria-label', cur.arxa);
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-grade]').forEach((b) => b.addEventListener('click', () => {
+      if (!cur) return;
+      // SM-2: aralıqlı təkrar alqoritmi
+      const q = Number(b.dataset.grade);
+      const s = get<Record<string, Sm>>(KEYS.cards, {});
+      const c = s[cur.id] || { ef: 2.5, int: 0, rep: 0, due: 0 };
+      if (q < 3) { c.rep = 0; c.int = 0; }
+      else { c.rep += 1; c.int = c.rep === 1 ? 1 : c.rep === 2 ? 6 : Math.round(c.int * c.ef); }
+      c.ef = Math.max(1.3, c.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+      c.due = Date.now() + (c.int === 0 ? 60000 : c.int * DAY);
+      s[cur.id] = c;
+      set(KEYS.cards, s);
+      show();
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-qrup]').forEach((b) => b.addEventListener('click', () => {
+      qrup = b.dataset.qrup || '';
+      root.querySelectorAll('[data-qrup]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      show();
+    }));
+    show();
+  });
+</script>
+<style>
+  .fc { max-width: 32rem; }
+  .fc-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .fc-card { display: grid; width: 100%; min-height: 15rem; padding: 0; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; perspective: 1000px; }
+  .fc-face { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 1.5rem; text-align: center; transition: opacity 0.25s, transform 0.35s; }
+  .fc-back { opacity: 0; transform: translateY(8px); pointer-events: none; }
+  .is-flipped .fc-front { opacity: 0; transform: translateY(-8px); }
+  .is-flipped .fc-back { opacity: 1; transform: none; }
+  .fc-term { font-family: var(--f-display); font-size: 2.4rem; font-weight: 600; line-height: 1.1; }
+  .fc-ar { font-size: 1.7rem; color: var(--accent); line-height: 1.4; }
+  .fc-def { font-size: 1.1rem; line-height: 1.6; }
+  .fc-actions { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+  .fc-empty { padding: 1.5rem; border: 1px dashed var(--line); border-radius: var(--r-s); }
+</style>

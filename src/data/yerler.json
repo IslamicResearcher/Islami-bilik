@@ -1,0 +1,13 @@
+[
+  { "id": "mekke", "ad": "Məkkə", "ereb": "مكة", "variantlar": ["Mekke", "Mecca", "Makkah"], "x": 47, "y": 67, "bolge": "Hicaz", "qisa": "Peyğəmbər (s.a.s)-in doğulduğu şəhər. Şam və Yəmən ticarət yollarının üzərindədir." },
+  { "id": "medine", "ad": "Mədinə", "ereb": "المدينة", "variantlar": ["Medine", "Medina", "Yəsrib"], "x": 43, "y": 53, "bolge": "Hicaz", "qisa": "Mühacirlərlə ənsar arasında ilk qardaşlıq bünövrəsinin qurulduğu şəhər." },
+  { "id": "hicaz", "ad": "Hicaz", "variantlar": ["Hijaz", "Hicaz bölgəsi"], "x": 45, "y": 60, "bolge": "Ərəbistan yarımadası", "qisa": "Məkkə və Mədinənin yerləşdiyi bölgə." },
+  { "id": "sam", "ad": "Şam", "variantlar": ["Sam", "Dəməşq bölgəsi", "Levant"], "x": 36, "y": 24, "bolge": "Şimal", "qisa": "Şam ticarət yolunun şimal ucu." },
+  { "id": "yemen", "ad": "Yəmən", "variantlar": ["Yemen"], "x": 60, "y": 89, "bolge": "Cənub", "qisa": "Yəmən ticarət yolunun cənub ucu." },
+  { "id": "bizans", "ad": "Bizans", "variantlar": ["Bizans İmperiyası", "Şərqi Roma"], "x": 22, "y": 10, "bolge": "Şimal-qərb", "qisa": "Bizans İmperiyası (Şərqi Roma). Mədinədən şimal-qərbdə yerləşir." },
+  { "id": "sasani", "ad": "Sasani", "variantlar": ["Sasani İmperiyası", "Sasanilər"], "x": 78, "y": 12, "bolge": "Şimal-şərq", "qisa": "Sasani İmperiyası." },
+  { "id": "misir", "ad": "Misir", "variantlar": ["Misr", "Egypt"], "x": 12, "y": 36, "bolge": "Qərb", "qisa": "Qırmızı dənizin qərb sahili." },
+  { "id": "habesistan", "ad": "Həbəşistan", "variantlar": ["Habeşistan", "Həbəşə", "Abyssinia"], "x": 24, "y": 84, "bolge": "Cənub-qərb", "qisa": "Qırmızı dənizin cənub-qərb sahili." },
+  { "id": "behreyn", "ad": "Bəhreyn", "variantlar": ["Bahreyn", "Bahrain"], "x": 76, "y": 45, "bolge": "Körfəz", "qisa": "Bəhreyn və Körfəz bölgəsi." },
+  { "id": "yemame", "ad": "Yəmamə", "variantlar": ["Yemame", "Yamama"], "x": 63, "y": 56, "bolge": "Mərkəzi Ərəbistan", "qisa": "Mərkəzi Ərəbistan bölgəsi." }
+]

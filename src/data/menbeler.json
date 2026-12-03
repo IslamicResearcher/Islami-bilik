@@ -1,0 +1,5 @@
+[
+  { "id": "quranenc", "basliq": "Qurani-Kərim mətni (Uthmani)", "muellif": "The Noble Qur'an Encyclopedia (QuranEnc)", "nesr": "quran-json paketi vasitəsilə, CC-BY-4.0 lisenziyası", "url": "https://quranenc.com/" },
+  { "id": "siyer-app", "basliq": "Siyər-i Nəbi Fəsilləri: Məkkədən Mədinəyə", "muellif": "Portal sahibi", "nesr": "Əvvəlki interaktiv tətbiq (Google AI Studio)" },
+  { "id": "cahiliyye-app", "basliq": "Cahiliyyə: Pre-İslam Ərəb Tarixi Portalı", "muellif": "Portal sahibi", "nesr": "Əvvəlki interaktiv tətbiq (Google AI Studio)" }
+]

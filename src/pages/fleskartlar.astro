@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Flashcards from '../components/Flashcards.astro';
+const lugat = await getCollection('lugat');
+const silsileler = await getCollection('silsileler');
+const ad = Object.fromEntries(silsileler.map((s) => [s.id, s.data.basliq]));
+const kartlar = lugat.map((l) => ({ id: l.id, on: l.data.termin, ar: l.data.ereb, arxa: l.data.izah, qrup: ad[l.data.silsile[0]] ?? 'Ümumi' }));
+const qruplar = [...new Set(kartlar.map((k) => k.qrup))];
+---
+<Base title="Fləşkartlar" description="Lüğət terminlərini aralıqlı təkrar üsulu ilə öyrənin.">
+  <section class="wrap-narrow head">
+    <h1>Fləşkartlar</h1>
+    <p class="muted">Kartlar lüğətdən yaranır. Bildiyiniz kartlar getdikcə daha seyrək, çətin olanlar isə daha tez-tez qarşınıza çıxır. Tərəqqi bu cihazda saxlanılır.</p>
+    <Flashcards kartlar={kartlar} qruplar={qruplar} />
+  </section>
+</Base>
+<style>.head { padding: 3rem 0 1rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }</style>

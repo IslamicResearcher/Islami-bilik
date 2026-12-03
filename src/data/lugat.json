@@ -1,0 +1,8 @@
+[
+  { "id": "beyet", "termin": "Beyət", "ereb": "بيعة", "transliterasiya": "bay‘a", "izah": "Bir rəhbərə, peyğəmbərə və ya xəlifəyə sədaqət, itaət və bağlılıq andı içmək, söz vermək.", "variantlar": ["beyat", "biat"], "silsile": ["siyer-i-nebi"], "menbe": "siyer-app" },
+  { "id": "ensar", "termin": "Ənsar", "ereb": "أنصار", "transliterasiya": "anṣār", "izah": "Hicrət edən Məkkəli müsəlmanlara (mühacirlərə) qucaq açan, onlara yardım və ev sahibliyi edən Mədinəli müsəlmanlar.", "variantlar": ["ensar", "ənsarın", "ənsara"], "silsile": ["siyer-i-nebi"], "menbe": "siyer-app" },
+  { "id": "muhacir", "termin": "Mühacir", "ereb": "مهاجر", "transliterasiya": "muhājir", "izah": "Hicrət edən Məkkəli müsəlman. Mədinədə ənsar onlara qucaq açmışdı.", "variantlar": ["mühacirlər", "muhacir"], "silsile": ["siyer-i-nebi"], "menbe": "siyer-app" },
+  { "id": "hicret", "termin": "Hicrət", "ereb": "هجرة", "transliterasiya": "hijra", "izah": "Məkkəli müsəlmanların Mədinəyə köçü. Hicri təqvim də bu hadisədən başlayır.", "variantlar": ["hicret", "hijra", "hicrətin"], "silsile": ["siyer-i-nebi"], "menbe": "siyer-app" },
+  { "id": "siyer", "termin": "Siyər", "ereb": "سيرة", "transliterasiya": "sīra", "izah": "Peyğəmbər Məhəmməd (s.a.s)-in həyatının xronoloji şəkildə nəqli və öyrənilməsi.", "variantlar": ["siyer", "sira", "seerah"], "silsile": ["siyer-i-nebi"], "menbe": "siyer-app" },
+  { "id": "cahiliyye", "termin": "Cahiliyyə", "ereb": "جاهلية", "transliterasiya": "jāhiliyya", "izah": "İslamdan əvvəlki ərəb tarixi dövrü.", "variantlar": ["cahiliye", "jahiliyya", "cahiliyyə dövrü"], "silsile": ["cahiliyye"], "menbe": "cahiliyye-app" }
+]

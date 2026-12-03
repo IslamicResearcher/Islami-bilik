@@ -1,0 +1,37 @@
+---
+import { url } from '../lib/site';
+interface H { id: string; data: { basliq: string; miladi: number; hicri?: number; qeyd?: string; yer?: string; sexsler: string[]; fesil?: string } }
+interface Props { items: H[]; yerAd: Record<string, string>; sexsAd: Record<string, string> }
+const { items, yerAd, sexsAd } = Astro.props;
+const sorted = [...items].sort((a, b) => a.data.miladi - b.data.miladi);
+---
+{sorted.length === 0 ? <p class="empty">Bu silsilə üçün hələ hadisə əlavə olunmayıb.</p> : (
+  <ol class="tl">
+    {sorted.map((h) => (
+      <li id={`hadise-${h.id}`}>
+        <div class="tl-date"><span class="tl-year">{h.data.miladi}</span>{h.data.hicri !== undefined && <span class="small muted">hicri {h.data.hicri}</span>}</div>
+        <div class="tl-body">
+          <h3>{h.data.fesil ? <a href={url(`fesiller/${h.data.fesil}/`)}>{h.data.basliq}</a> : h.data.basliq}</h3>
+          {h.data.qeyd && <p class="muted">{h.data.qeyd}</p>}
+          <p class="small tl-links">
+            {h.data.yer && <a href={url(`yerler/${h.data.yer}/`)}>{yerAd[h.data.yer]}</a>}
+            {h.data.sexsler.map((s) => <a href={url(`sexsiyyetler/${s}/`)}>{sexsAd[s]}</a>)}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+)}
+<style>
+  .tl { list-style: none; padding: 0; margin: 0; position: relative; }
+  .tl::before { content: ''; position: absolute; left: 5.4rem; top: 0.6rem; bottom: 0.6rem; width: 1px; background: var(--line); }
+  .tl li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1.6rem; padding: 0.9rem 0; position: relative; }
+  .tl li::before { content: ''; position: absolute; left: calc(5.4rem - 5px); top: 1.55rem; width: 11px; height: 11px; transform: rotate(45deg); background: var(--accent); }
+  .tl-date { display: flex; flex-direction: column; align-items: flex-end; }
+  .tl-year { font-family: var(--f-display); font-size: 2rem; line-height: 1; color: var(--accent); font-variant-numeric: oldstyle-nums; }
+  .tl-body h3 { margin: 0.2rem 0 0.2rem; font-size: 1.45rem; }
+  .tl-body h3 a { color: var(--ink); }
+  .tl-body p { margin: 0 0 0.3rem; }
+  .tl-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+  .empty { padding: 1.5rem; border: 1px dashed var(--line); border-radius: var(--r-s); }
+</style>

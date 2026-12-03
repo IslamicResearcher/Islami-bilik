@@ -1,0 +1,6 @@
+[
+  { "id": "dogum", "basliq": "Peyğəmbər (s.a.s)-in doğumu", "miladi": 570, "qeyd": "Fil ilində, Məkkədə", "yer": "mekke", "sexsler": ["mehemmed"], "silsile": "siyer-i-nebi", "fesil": "siyer-i-nebi/01-dogum-ve-neseb" },
+  { "id": "usaqliq", "basliq": "Uşaqlıq və yetimlik illəri", "miladi": 576, "qeyd": "Anasını, sonra babasını itirən körpə əmisinin himayəsində", "yer": "mekke", "sexsler": ["mehemmed"], "silsile": "siyer-i-nebi", "fesil": "siyer-i-nebi/02-usaqliq-ve-yetimlik" },
+  { "id": "xedice-evlilik", "basliq": "Xədicə (r.a.) ilə evlilik", "miladi": 595, "qeyd": "“Əl-Əmin” ləqəbini qazanan dürüst tacir", "yer": "mekke", "sexsler": ["mehemmed", "xedice"], "silsile": "siyer-i-nebi", "fesil": "siyer-i-nebi/03-genclik-ve-xedice" },
+  { "id": "heraklius-mektub", "basliq": "Bizans qeysəri Herakliusa dəvət məktubu", "miladi": 628, "hicri": 7, "qeyd": "Ehtiramla qarşıladı", "yer": "bizans", "sexsler": ["heraklius"], "silsile": "siyer-i-nebi" }
+]

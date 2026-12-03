@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Rəfim" description="Əlfəcinləriniz, oxu tərəqqiniz, qeydləriniz və nişanlarınız." noindex>
+  <section class="wrap-narrow head">
+    <h1>Rəfim</h1>
+    <p class="muted">Bu bölmədəki hər şey yalnız sizin brauzerinizdə saxlanılır. Başqa cihaza keçmək üçün məlumatı yükləyib orada geri yükləyə bilərsiniz.</p>
+  </section>
+  <section class="wrap-narrow">
+    <h2>Davam edən oxular</h2>
+    <ul class="rlist" data-list="progress"></ul>
+    <p class="empty" data-empty="progress">Hələ heç nə oxumağa başlamamısınız. <a href="../kitabxana/">Kitabxanaya keçin.</a></p>
+
+    <h2>Əlfəcinlər</h2>
+    <ul class="rlist" data-list="bookmarks"></ul>
+    <p class="empty" data-empty="bookmarks">Əlfəcin yoxdur. Oxu səhifəsində “Əlfəcin qoy” düyməsinə basın.</p>
+
+    <h2>Qeydlərim</h2>
+    <ul class="rlist" data-list="notes"></ul>
+    <p class="empty" data-empty="notes">Qeyd yoxdur. Hər oxu səhifəsinin sonunda öz qeydinizi yaza bilərsiniz.</p>
+
+    <h2>Nişanlar</h2>
+    <p class="muted small">Nişanlar yalnız sizə görünür. Burada yarış yoxdur.</p>
+    <ul class="badges" data-badges></ul>
+
+    <h2>Məlumatı daşı</h2>
+    <div class="io">
+      <button class="btn btn-ghost btn-small" type="button" data-export-json><Icon name="download" size={16} /> Hamısını yüklə (JSON)</button>
+      <button class="btn btn-ghost btn-small" type="button" data-export-md><Icon name="download" size={16} /> Qeydləri yüklə (Markdown)</button>
+      <label class="btn btn-ghost btn-small"><Icon name="upload" size={16} /> Fayldan geri yüklə<input type="file" accept="application/json" data-import hidden /></label>
+    </div>
+    <p class="small muted" aria-live="polite" data-io-status></p>
+  </section>
+</Base>
+<script>
+  import { get, set, KEYS, type Progress, type Bookmarks, type Notes } from '../scripts/store';
+  const fmt = (t: number) => new Date(t).toLocaleDateString('az-AZ', { day: 'numeric', month: 'long', year: 'numeric' });
+  function render() {
+    const p = get<Progress>(KEYS.progress, {}), b = get<Bookmarks>(KEYS.bookmarks, {}), n = get<Notes>(KEYS.notes, {});
+    const fill = (name: string, rows: [string, string, string][]) => {
+      const ul = document.querySelector<HTMLElement>(`[data-list="${name}"]`)!;
+      ul.innerHTML = '';
+      rows.forEach(([href, title, meta]) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="${href}"></a><span class="small muted"></span>`;
+        li.querySelector('a')!.textContent = title;
+        li.querySelector('span')!.textContent = meta;
+        ul.appendChild(li);
+      });
+      (document.querySelector(`[data-empty="${name}"]`) as HTMLElement).hidden = rows.length > 0;
+    };
+    fill('progress', Object.entries(p).sort((a, c) => c[1].t - a[1].t).map(([k, v]) => [k, v.basliq, `${v.nov}, ${v.faiz}% oxunub`]));
+    fill('bookmarks', Object.entries(b).sort((a, c) => c[1].t - a[1].t).map(([k, v]) => [k, v.basliq, `${v.nov}, ${fmt(v.t)}`]));
+    fill('notes', Object.entries(n).sort((a, c) => c[1].t - a[1].t).map(([k, v]) => [k, v.basliq, v.metn.slice(0, 90) + (v.metn.length > 90 ? '…' : '')]));
+    const done = Object.values(p).filter((v) => v.faiz >= 90).length;
+    const badges = [
+      { ad: 'İlk addım', izah: 'Bir yazını sona qədər oxudunuz', ok: done >= 1 },
+      { ad: 'Mütaliə əhli', izah: '10 yazını sona qədər oxudunuz', ok: done >= 10 },
+      { ad: 'Qeyd sahibi', izah: 'İlk şəxsi qeydinizi yazdınız', ok: Object.keys(n).length >= 1 },
+      { ad: 'Təkrar edən', izah: 'Fləşkartlarla ilk təkrarınızı etdiniz', ok: Object.keys(get(KEYS.cards, {})).length >= 1 },
+    ];
+    const ul = document.querySelector<HTMLElement>('[data-badges]')!;
+    ul.innerHTML = badges.map((x) => `<li class="${x.ok ? 'on' : ''}"><strong>${x.ad}</strong><span class="small muted">${x.izah}</span></li>`).join('');
+  }
+  const download = (name: string, text: string, type: string) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = name; a.click(); URL.revokeObjectURL(a.href);
+  };
+  const status = document.querySelector<HTMLElement>('[data-io-status]')!;
+  document.querySelector('[data-export-json]')!.addEventListener('click', () => {
+    const data = Object.fromEntries(Object.values(KEYS).map((k) => [k, get(k, null)]));
+    download('islami-bilik-refim.json', JSON.stringify(data, null, 2), 'application/json');
+    status.textContent = 'Fayl yükləndi.';
+  });
+  document.querySelector('[data-export-md]')!.addEventListener('click', () => {
+    const n = get<Notes>(KEYS.notes, {});
+    const md = ['# Qeydlərim', '', ...Object.entries(n).flatMap(([k, v]) => [`## ${v.basliq}`, '', `<${location.origin}${k}>`, '', v.metn, ''])].join('\n');
+    download('qeydlerim.md', md, 'text/markdown');
+    status.textContent = 'Qeydlər Markdown faylı kimi yükləndi.';
+  });
+  document.querySelector<HTMLInputElement>('[data-import]')!.addEventListener('change', async (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      Object.values(KEYS).forEach((k) => { if (data[k]) set(k, data[k]); });
+      status.textContent = 'Məlumat geri yükləndi.';
+      render();
+    } catch { status.textContent = 'Fayl oxunmadı. Bu portaldan yüklənmiş JSON faylını seçin.'; }
+  });
+  render();
+</script>
+<style>
+  .head { padding: 3rem 0 0.5rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
+  h2 { font-size: var(--step-2); }
+  .rlist { list-style: none; padding: 0; margin: 0; }
+  .rlist :global(li) { display: flex; flex-direction: column; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  .rlist :global(a) { font-family: var(--f-display); font-size: 1.35rem; font-weight: 600; text-decoration: none; }
+  .empty { padding: 1rem 1.2rem; border: 1px dashed var(--line); border-radius: var(--r-s); color: var(--muted); }
+  .badges { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.6rem; }
+  .badges :global(li) { display: flex; flex-direction: column; padding: 0.9rem 1rem; border: 1px dashed var(--line); border-radius: var(--r-s); opacity: 0.55; }
+  .badges :global(li.on) { opacity: 1; border-style: solid; border-color: var(--accent); }
+  .io { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  label.btn { cursor: pointer; }
+</style>

@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MapView from '../../components/MapView.astro';
+const yerler = (await getCollection('yerler')).map((y) => ({ id: y.id, ...y.data }));
+const yollar = (await getCollection('silsileler')).flatMap((s) => s.data.xerite?.yollar ?? []);
+---
+<Base title="Yerlər və xəritə" description="Portalda keçən şəhər, bölgə və dövlətlərin sxematik xəritəsi.">
+  <section class="wrap head">
+    <h1>Yerlər və xəritə</h1>
+    <p class="muted">Bütün silsilələrin yerləri və yolları bir xəritədə. Xəritə sxematikdir: məsafələr dəqiq deyil, yerlərin bir-birinə nisbətən mövqeyini göstərir.</p>
+  </section>
+  <section class="wrap"><MapView yerler={yerler} yollar={yollar} basliq="Ərəbistan yarımadası və ətrafı" /></section>
+</Base>
+<style>.head { padding: 3rem 0 1.5rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; } .head p { max-width: 60ch; }</style>

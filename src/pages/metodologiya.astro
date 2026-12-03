@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Metodologiya" description="Mənbə, rəvayət və hədis dərəcələndirmə qaydaları.">
+  <article class="wrap-narrow page" data-pagefind-body>
+    <h1>Metodologiya</h1>
+    <p class="lead">Portalda dini məzmun bu qaydalara əsasən təqdim olunur.</p>
+    <h2>1. Heç nə uydurulmur</h2>
+    <p>Ayə, hədis, rəvayət, tarix və mənbə yalnız yoxlanılmış mənbədən götürülür. Mənbəyi göstərilməyən rəvayət blokunda “[MƏNBƏ LAZIMDIR]” qeydi avtomatik görünür.</p>
+    <h2>2. Mətn növləri ayrılır</h2>
+    <dl>
+      <dt>Rəvayət</dt><dd>Mənbədən nəql olunan mətn. Sol tərəfində qızılı xətt olur.</dd>
+      <dt>Müəllifin şərhi</dt><dd>Portal müəllifinin izahı. Qırıq çərçivə ilə göstərilir.</dd>
+      <dt>Fəlsəfi fikir</dt><dd>Şəxsi düşüncə və mülahizə. Yaşıl xətlə işarələnir.</dd>
+    </dl>
+    <h2>3. Hədis dərəcələri</h2>
+    <p>Hər hədisdə mənbə (məsələn, Buxari, Müslim), nömrə və dərəcə göstərilir: <strong>səhih</strong>, <strong>həsən</strong>, <strong>zəif</strong> və ya <strong>mövzu</strong>. Dərəcə bilinmirsə, “dərəcəsi göstərilməyib” yazılır.</p>
+    <h2>4. Qurani-Kərim mətni</h2>
+    <p>Ərəb mətni The Noble Qur'an Encyclopedia (QuranEnc) mənbəli Uthmani mətndir, dəyişdirilmədən göstərilir. Azərbaycanca məal yalnız lisenziyası aydın olan tərcümədən və ya müəllifin öz tərcüməsindən əlavə olunur.</p>
+    <h2>5. Kitablar və müəllif hüququ</h2>
+    <p>Yalnız müəllif hüququ bitmiş, icazəsi alınmış və ya portal müəllifinin öz əsərləri paylaşılır.</p>
+    <h2>6. Düzəlişlər</h2>
+    <p>Hər səhifədə dəyişiklik tarixçəsi açıqdır. Səhv görsəniz, “Düzəliş təklif et” linki GitHub-da müraciət açır.</p>
+  </article>
+</Base>
+<style>.page { padding-top: 3rem; } h1 { font-size: var(--step-5); } .lead { font-size: 1.2em; color: var(--muted); } dt { font-weight: 600; margin-top: 0.8rem; } dd { margin: 0.2rem 0 0; }</style>

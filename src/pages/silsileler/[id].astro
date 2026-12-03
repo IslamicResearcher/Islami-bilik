@@ -1,0 +1,195 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cild from '../../components/Cild.astro';
+import Icon from '../../components/Icon.astro';
+import MapView from '../../components/MapView.astro';
+import Timeline from '../../components/Timeline.astro';
+import Flashcards from '../../components/Flashcards.astro';
+import { url, fesilleri } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await getCollection('silsileler')).map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+const d = e.data;
+const ch = await fesilleri((f) => f.data.silsile === e.id);
+const paths = ch.map((c) => url(`fesiller/${c.id}/`));
+const yerler = (await getCollection('yerler')).map((y) => ({ id: y.id, ...y.data }));
+const sexs = await getCollection('sexsiyyetler');
+const hadiseler = (await getCollection('hadiseler')).filter((h) => h.data.silsile === e.id);
+const lugat = (await getCollection('lugat')).filter((l) => l.data.silsile.includes(e.id));
+const mapYerler = d.xerite ? d.xerite.yerler.map((id) => yerler.find((y) => y.id === id)).filter((y): y is NonNullable<typeof y> => Boolean(y)) : [];
+const sexsIds = new Set(hadiseler.flatMap((h) => h.data.sexsler));
+const silsileSexs = sexs.filter((s) => sexsIds.has(s.id));
+const yerAd = Object.fromEntries(yerler.map((y) => [y.id, y.ad]));
+const sexsAd = Object.fromEntries(sexs.map((s) => [s.id, s.data.ad]));
+const TABS: Record<string, { ad: string; icon: string }> = {
+  fesiller: { ad: 'Fəsillər', icon: 'book' }, xerite: { ad: 'Xəritə', icon: 'map' }, xronologiya: { ad: 'Xronologiya', icon: 'timeline' },
+  sexsler: { ad: 'Şəxsiyyətlər', icon: 'people' }, lugat: { ad: 'Lüğət', icon: 'sources' }, fleskartlar: { ad: 'Fləşkartlar', icon: 'cards' },
+};
+const tabs = d.aletler.filter((t) => TABS[t]);
+---
+<Base title={d.basliq} description={d.tesvir} vurgu={d.vurgu}>
+  <section class="wrap top">
+    <Cild vurgu={d.vurgu} basliq={d.basliq} altbasliq={d.altbasliq} sitat={d.sitat} boyuk>
+      <span class="cild-desc">{d.tesvir}</span>
+    </Cild>
+    {ch.length > 0 && (
+      <div class="progress-box">
+        <span class="small muted">Ümumi tərəqqi</span>
+        <span class="pb-row"><strong data-done-count={paths.join('|')} data-total={String(d.umumiFesil ?? ch.length)}>0 / {d.umumiFesil ?? ch.length}</strong> fəsil oxunub</span>
+        <span class="meter" aria-hidden="true"><span></span></span>
+        {d.umumiFesil && <span class="small muted">Portala köçürülən fəsillər: {ch.length} / {d.umumiFesil}</span>}
+      </div>
+    )}
+    <div class="about small muted" data-pagefind-body><Content /></div>
+  </section>
+
+  <section class="wrap" data-tabs>
+    <div class="tabs" role="tablist" aria-label="Silsilə bölmələri">
+      {tabs.map((t, i) => (
+        <button type="button" role="tab" class="chip" id={`tab-${t}`} aria-controls={`panel-${t}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t}>
+          <Icon name={TABS[t].icon} size={16} />{TABS[t].ad}
+        </button>
+      ))}
+    </div>
+
+    {tabs.includes('fesiller') && (
+      <div role="tabpanel" id="panel-fesiller" aria-labelledby="tab-fesiller" class="panel">
+        {d.dovrler.length > 0 && (
+          <div class="filters" role="group" aria-label="Dövrə görə süz">
+            <button type="button" class="chip" aria-pressed="true" data-dovr="">Bütün fəsillər</button>
+            {d.dovrler.map((v) => <button type="button" class="chip" aria-pressed="false" data-dovr={v}>{v}</button>)}
+            <button type="button" class="chip" aria-pressed="false" data-dovr="__bm"><Icon name="bookmark" size={14} />Əlfəcinlər</button>
+          </div>
+        )}
+        {ch.length === 0 ? <p class="empty">Bu silsilənin fəsilləri hələ köçürülməyib.</p> : (
+          <ol class="chapters">
+            {ch.map((c, i) => (
+              <li data-done-path={paths[i]} data-ch-dovr={c.data.dovr ?? ''} data-ch-path={paths[i]}>
+                <span class="ch-year">{c.data.il ?? ''}</span>
+                <div class="ch-body">
+                  <p class="ch-meta small"><span>Fəsil {c.data.sira}</span>{c.data.dovr && <span>{c.data.dovr}</span>}<span class="ch-done">Oxunub</span></p>
+                  <h3><a href={paths[i]}>{c.data.basliq}</a></h3>
+                  {c.data.sitat && <p class="ch-quote">{c.data.sitat}</p>}
+                </div>
+                <button type="button" class="icon-btn bm" data-bookmark={paths[i]} data-basliq={c.data.basliq} data-nov={`Fəsil ${c.data.sira}`} aria-pressed="false" aria-label={`${c.data.basliq}: əlfəcin`}><Icon name="bookmark" size={18} /></button>
+              </li>
+            ))}
+          </ol>
+        )}
+        {d.umumiFesil && ch.length < d.umumiFesil && <p class="small muted pending">Qalan {d.umumiFesil - ch.length} fəsil mərhələli şəkildə əlavə olunacaq.</p>}
+      </div>
+    )}
+    {tabs.includes('xerite') && d.xerite && (
+      <div role="tabpanel" id="panel-xerite" aria-labelledby="tab-xerite" class="panel" hidden>
+        <h2>{d.xerite.basliq}</h2>
+        <MapView yerler={mapYerler} yollar={d.xerite.yollar} basliq={d.xerite.basliq} id={`xerite-${e.id}`} />
+      </div>
+    )}
+    {tabs.includes('xronologiya') && (
+      <div role="tabpanel" id="panel-xronologiya" aria-labelledby="tab-xronologiya" class="panel" hidden>
+        <h2>Xronologiya</h2>
+        <Timeline items={hadiseler} yerAd={yerAd} sexsAd={sexsAd} />
+      </div>
+    )}
+    {tabs.includes('sexsler') && (
+      <div role="tabpanel" id="panel-sexsler" aria-labelledby="tab-sexsler" class="panel" hidden>
+        <h2>Şəxsiyyətlər</h2>
+        <ul class="people">
+          {silsileSexs.map((s) => <li><a href={url(`sexsiyyetler/${s.id}/`)}><strong>{s.data.ad}</strong><span class="small muted">{s.data.rollar.join(', ')}</span></a></li>)}
+        </ul>
+      </div>
+    )}
+    {tabs.includes('lugat') && (
+      <div role="tabpanel" id="panel-lugat" aria-labelledby="tab-lugat" class="panel" hidden>
+        <h2>Lüğət</h2>
+        {lugat.length === 0 ? <p class="empty">Bu silsilə üçün hələ termin əlavə olunmayıb.</p> : (
+          <dl class="terms">
+            {lugat.map((l) => <div><dt><a href={url(`lugat/#${l.id}`)}>{l.data.termin}</a>{l.data.ereb && <span lang="ar" dir="rtl">{l.data.ereb}</span>}</dt><dd>{l.data.izah}</dd></div>)}
+          </dl>
+        )}
+      </div>
+    )}
+    {tabs.includes('fleskartlar') && (
+      <div role="tabpanel" id="panel-fleskartlar" aria-labelledby="tab-fleskartlar" class="panel" hidden>
+        <h2>Fləşkartlar</h2>
+        <p class="muted">Bildiyiniz kartlar daha seyrək, unutduqlarınız daha tez-tez qarşınıza çıxır.</p>
+        {lugat.length === 0 ? <p class="empty">Kart yaratmaq üçün lüğətə termin əlavə olunmalıdır.</p> : (
+          <Flashcards kartlar={lugat.map((l) => ({ id: l.id, on: l.data.termin, ar: l.data.ereb, arxa: l.data.izah }))} />
+        )}
+      </div>
+    )}
+  </section>
+</Base>
+<script>
+  import { get, KEYS, type Bookmarks } from '../../scripts/store';
+  const box = document.querySelector<HTMLElement>('[data-tabs]');
+  if (box) {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const activate = (t: HTMLButtonElement, focus = false) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) t.focus();
+      history.replaceState(null, '', `#${t.dataset.tab}`);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => activate(t));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (k) { e.preventDefault(); activate(tabs[(i + k + tabs.length) % tabs.length], true); }
+      });
+    });
+    const fromHash = tabs.find((t) => `#${t.dataset.tab}` === location.hash);
+    if (fromHash) activate(fromHash);
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-dovr]').forEach((b) => b.addEventListener('click', () => {
+    const v = b.dataset.dovr || '';
+    document.querySelectorAll('[data-dovr]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const bm = get<Bookmarks>(KEYS.bookmarks, {});
+    document.querySelectorAll<HTMLElement>('[data-ch-dovr]').forEach((li) => {
+      li.hidden = v === '__bm' ? !bm[li.dataset.chPath!] : Boolean(v) && li.dataset.chDovr !== v;
+    });
+  }));
+</script>
+<style>
+  .top { padding-top: 2rem; display: grid; gap: 1.2rem; }
+  .cild-desc { max-width: 52ch; font-size: 1.05rem; opacity: 0.88; margin-top: 0.6rem; }
+  .progress-box { display: grid; gap: 0.4rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+  .pb-row strong { font-family: var(--f-display); font-size: 1.6rem; color: var(--accent); }
+  .meter { display: block; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .meter span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.5s; }
+  .about :global(p) { margin: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2.5rem 0 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .panel h2 { margin-top: 0.5rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+  .chapters { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .chapters li { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1.2rem; align-items: start; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .ch-year { font-family: var(--f-display); font-size: 2.6rem; line-height: 1; color: var(--accent); font-variant-numeric: oldstyle-nums; }
+  .ch-meta { display: flex; gap: 0.9rem; color: var(--muted); margin: 0 0 0.2rem; }
+  .ch-done { display: none; color: var(--c-felsefe); }
+  .is-done .ch-done { display: inline; }
+  .ch-body h3 { margin: 0; font-size: 1.75rem; }
+  .ch-body h3 a { color: var(--ink); text-decoration: none; }
+  .ch-body h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .ch-quote { font-family: var(--f-display); font-style: italic; font-size: 1.2rem; color: var(--accent); margin: 0.3rem 0 0; }
+  .pending { margin-top: 1rem; }
+  .people { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
+  .people a { display: flex; flex-direction: column; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: var(--r-s); text-decoration: none; color: var(--ink); }
+  .people a:hover { border-color: var(--accent); }
+  .people strong { font-family: var(--f-display); font-size: 1.3rem; }
+  .terms div { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .terms dt { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--f-display); font-size: 1.4rem; font-weight: 600; }
+  .terms dt [lang='ar'] { color: var(--accent); font-weight: 400; }
+  .terms dd { margin: 0.2rem 0 0; }
+  .empty { padding: 1.5rem; border: 1px dashed var(--line); border-radius: var(--r-s); }
+  @media (max-width: 600px) {
+    .chapters li { grid-template-columns: 1fr auto; }
+    .ch-year { grid-column: 1 / -1; font-size: 2.1rem; }
+  }
+</style>

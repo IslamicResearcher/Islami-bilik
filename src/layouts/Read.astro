@@ -1,0 +1,89 @@
+---
+import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
+import Quiz from '../components/Quiz.astro';
+import Giscus from '../components/Giscus.astro';
+import { tarixYaz, duzelisLink, tarixceLink } from '../lib/site';
+import { fold } from '../lib/text.mjs';
+
+interface Nav { basliq: string; link: string }
+interface Props {
+  basliq: string; tesvir?: string; nov: string; kicker?: { ad: string; link: string }; vurgu?: string;
+  yenilenme?: Date; oxuVaxti?: number; filePath?: string; numune?: boolean; tamMetn?: boolean;
+  suallar?: { sual: string; cavablar: string[]; dogru: number }[]; body?: string; evvel?: Nav; sonra?: Nav; ustSetir?: string; sitat?: string;
+}
+const p = Astro.props;
+const path = Astro.url.pathname;
+---
+<Base title={p.basliq} description={p.tesvir} vurgu={p.vurgu}>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+  <article class="read" data-page data-basliq={p.basliq} data-nov={p.nov}>
+    <header class="read-head wrap-narrow">
+      {p.kicker && <a class="kicker" href={p.kicker.link}>{p.kicker.ad}</a>}
+      {p.ustSetir && <p class="ust">{p.ustSetir}</p>}
+      <h1>{p.basliq}</h1>
+      {p.sitat && <p class="sitat">{p.sitat}</p>}
+      {p.tesvir && !p.sitat && <p class="lead">{p.tesvir}</p>}
+      <div class="meta">
+        <span class="tag">{p.nov}</span>
+        {p.oxuVaxti && <span><Icon name="clock" size={16} /> {p.oxuVaxti} dəq oxu</span>}
+        {p.yenilenme && <span>Son yenilənmə: <a href={tarixceLink(p.filePath)} rel="noopener">{tarixYaz(p.yenilenme)}</a></span>}
+      </div>
+      <div class="reader-tools">
+        <button class="chip" type="button" data-bookmark={path} data-basliq={p.basliq} data-nov={p.nov} aria-pressed="false"><Icon name="bookmark" size={16} /><span class="bm-label">Əlfəcin qoy</span></button>
+        <button class="chip" type="button" data-open-settings aria-haspopup="dialog"><Icon name="settings" size={16} />Oxu ayarları</button>
+      </div>
+      {p.numune && <p class="notice">Bu səhifə portalın imkanlarını göstərən nümunədir.</p>}
+      {p.tamMetn === false && <p class="notice">Bu fəslin tam mətni hələ köçürülməyib. Hazırda yalnız qısa məlumat göstərilir.</p>}
+    </header>
+    <div class="prose" data-article data-pagefind-body>
+      <slot />
+      {p.body && <div class="sr-only" aria-hidden="true" data-pagefind-weight="0.3">{fold(`${p.basliq} ${p.body}`)}</div>}
+    </div>
+    <footer class="read-foot wrap-narrow">
+      <Quiz suallar={p.suallar ?? []} />
+      <slot name="after" />
+      {(p.evvel || p.sonra) && (
+        <nav class="pager" aria-label="Fəsillər arasında keçid">
+          {p.evvel ? <a href={p.evvel.link} rel="prev"><span class="small muted">Əvvəlki fəsil</span>{p.evvel.basliq}</a> : <span></span>}
+          {p.sonra && <a href={p.sonra.link} rel="next" class="next"><span class="small muted">Növbəti fəsil</span>{p.sonra.basliq}</a>}
+        </nav>
+      )}
+      <section class="notes-box" aria-labelledby="note-h">
+        <h2 id="note-h">Qeydim</h2>
+        <label for="my-note" class="small muted">Bu səhifə haqqında öz qeydiniz. Yalnız sizin brauzerinizdə saxlanılır.</label>
+        <textarea id="my-note" rows="4" placeholder="Fikirlərinizi yazın…"></textarea>
+        <p id="my-note-status" class="small muted" aria-live="polite"></p>
+      </section>
+      <p class="edit-links small">
+        <a href={duzelisLink(p.basliq, path)} rel="noopener"><Icon name="edit" size={16} /> Düzəliş təklif et</a>
+        <a href={tarixceLink(p.filePath)} rel="noopener">Dəyişiklik tarixçəsi</a>
+      </p>
+      <Giscus />
+    </footer>
+  </article>
+</Base>
+<style>
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; pointer-events: none; }
+  .progress-bar { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+  .read-head { padding-top: 3rem; }
+  .kicker { display: inline-block; font-size: 0.95rem; color: var(--accent); text-decoration: none; margin-bottom: 0.8rem; }
+  .kicker:hover { text-decoration: underline; }
+  .ust { font-family: var(--f-display); font-size: 1.5rem; color: var(--accent); margin: 0 0 0.2rem; font-variant-numeric: oldstyle-nums; }
+  h1 { font-size: var(--step-5); font-weight: 600; margin-bottom: 0.3em; }
+  .sitat { font-family: var(--f-display); font-style: italic; font-size: var(--step-1); color: var(--accent); }
+  .lead { font-size: 1.15em; color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; font-size: 0.88rem; color: var(--muted); margin-top: 1rem; }
+  .meta span { display: inline-flex; gap: 0.3rem; align-items: center; }
+  .reader-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0; }
+  .notice { margin-top: 1.2rem; padding: 0.7rem 1rem; border-radius: var(--r-s); background: var(--surface-2); font-size: 0.92rem; }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 3rem 0 0; }
+  .pager a { display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-s); text-decoration: none; color: var(--ink); font-family: var(--f-display); font-size: 1.2rem; }
+  .pager a:hover { border-color: var(--accent); }
+  .pager .next { text-align: right; grid-column: 2; }
+  .notes-box { margin-top: 3rem; }
+  .notes-box h2 { font-size: var(--step-2); margin: 0 0 0.3rem; }
+  textarea { width: 100%; margin-top: 0.5rem; font: inherit; font-size: 0.95rem; padding: 0.8rem; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); color: var(--ink); resize: vertical; }
+  .edit-links { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 2rem; }
+  .edit-links a { display: inline-flex; gap: 0.35rem; align-items: center; }
+</style>

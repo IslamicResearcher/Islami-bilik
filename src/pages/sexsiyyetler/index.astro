@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/site';
+const list = (await getCollection('sexsiyyetler')).sort((a, b) => a.data.ad.localeCompare(b.data.ad, 'az'));
+---
+<Base title="Şəxsiyyətlər" description="Portalda adı keçən şəxsiyyətlər və onların xatırlandığı yazılar.">
+  <section class="wrap head"><h1>Şəxsiyyətlər</h1><p class="muted">Hər şəxsin səhifəsində adının keçdiyi bütün yazılar avtomatik siyahılanır.</p></section>
+  <ul class="wrap people">
+    {list.map((s) => <li><a href={url(`sexsiyyetler/${s.id}/`)}><span class="p-name">{s.data.ad}</span>{s.data.ereb && <span class="p-ar" lang="ar" dir="rtl">{s.data.ereb}</span>}<span class="small muted">{s.data.rollar.join(', ')}</span></a></li>)}
+  </ul>
+</Base>
+<style>
+  .head { padding: 3rem 0 1rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
+  .people { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0 2rem; }
+  .people a { display: grid; grid-template-columns: 1fr auto; padding: 1rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .p-name { font-family: var(--f-display); font-size: 1.55rem; font-weight: 600; }
+  .p-ar { color: var(--accent); font-size: 1.3rem; grid-row: span 2; align-self: center; }
+  .people a:hover .p-name { color: var(--accent); }
+</style>

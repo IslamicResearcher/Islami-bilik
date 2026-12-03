@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { url, fesilleri, tarixYaz } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await getCollection('kitablar')).map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+const ch = await fesilleri((f) => f.data.kitab === e.id);
+const paths = ch.map((c) => url(`fesiller/${c.id}/`));
+---
+<Base title={e.data.basliq} description={e.data.tesvir}>
+  <article class="wrap-narrow book" data-pagefind-body>
+    <a class="kicker" href={url('kitablar/')}>Kitablar</a>
+    <h1>{e.data.basliq}</h1>
+    <p class="muted">{e.data.muellif}, {tarixYaz(e.data.tarix)}. Lisenziya: {e.data.lisenziya}</p>
+    {e.data.numune && <p class="notice">Bu kitab portalın öz təlimatıdır və kitab səhifəsinin necə işlədiyini göstərir.</p>}
+    <div class="prose-in"><Content /></div>
+    <div class="book-progress">
+      <span>Oxunan fəsillər: <strong data-done-count={paths.join('|')}>0 / {ch.length}</strong></span>
+      <span class="meter" aria-hidden="true"><span></span></span>
+    </div>
+    <h2>Mündəricat</h2>
+    <ol class="toc">
+      {ch.map((c, i) => (
+        <li data-done-path={paths[i]}><a href={paths[i]}><span class="toc-no">{c.data.sira}</span><span>{c.data.basliq}</span></a></li>
+      ))}
+    </ol>
+    {ch[0] && <a class="btn" href={paths[0]}><Icon name="book" size={18} /> Birinci fəsildən başla</a>}
+  </article>
+</Base>
+<style>
+  .book { padding-top: 3rem; }
+  .kicker { color: var(--accent); text-decoration: none; }
+  h1 { font-size: var(--step-5); margin: 0.4rem 0 0.4rem; }
+  .notice { padding: 0.7rem 1rem; border-radius: var(--r-s); background: var(--surface-2); font-size: 0.92rem; }
+  .prose-in { margin: 1.5rem 0; }
+  .book-progress { display: grid; gap: 0.5rem; margin: 1.5rem 0; font-size: 0.95rem; }
+  .meter { display: block; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .meter span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.4s; }
+  .toc { list-style: none; padding: 0; margin: 0 0 2rem; border-top: 1px solid var(--line); }
+  .toc a { display: flex; gap: 1rem; align-items: baseline; padding: 0.9rem 0.2rem; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); font-family: var(--f-display); font-size: 1.3rem; }
+  .toc a:hover { color: var(--accent); }
+  .toc-no { color: var(--accent); min-width: 1.5rem; font-variant-numeric: oldstyle-nums; }
+  .toc li.is-done a::after { content: 'Oxunub'; margin-left: auto; font-family: var(--f-text); font-size: 0.8rem; color: var(--c-felsefe); }
+</style>

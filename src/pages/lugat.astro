@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { url, geriBaglantilar } from '../lib/site';
+import { fold } from '../lib/text.mjs';
+const terms = (await getCollection('lugat')).sort((a, b) => a.data.termin.localeCompare(b.data.termin, 'az'));
+const menbeler = await getCollection('menbeler');
+const back = Object.fromEntries(await Promise.all(terms.map(async (t) => [t.id, await geriBaglantilar('lugat', t.id)])));
+---
+<Base title="Lüğət" description="İslam elmləri və tarixində keçən terminlərin izahlı lüğəti.">
+  <section class="wrap-narrow head">
+    <h1>Lüğət</h1>
+    <p class="muted">Portalın bütün bölmələri üçün ortaq lüğət. Mətndə nöqtəli xəttlə göstərilən sözlərə toxunanda izah buradan gəlir.</p>
+    <label class="sr-only" for="lq">Termin və ya izah üzrə axtar</label>
+    <input id="lq" class="filter-input" type="search" placeholder="Termin və ya izah üzrə axtar…" autocomplete="off" />
+    <p class="small muted" aria-live="polite" data-lcount>{terms.length} termin</p>
+  </section>
+  <section class="wrap-narrow">
+    <dl class="terms" data-pagefind-body>
+      {terms.map((t) => (
+        <div id={t.id} data-search={fold([t.data.termin, t.data.izah, t.data.transliterasiya, ...t.data.variantlar].join(' '))}>
+          <dt><span class="t-name">{t.data.termin}</span>{t.data.transliterasiya && <span class="t-tr">{t.data.transliterasiya}</span>}{t.data.ereb && <span class="t-ar" lang="ar" dir="rtl">{t.data.ereb}</span>}</dt>
+          <dd>
+            <p>{t.data.izah}</p>
+            {back[t.id].length > 0 && <p class="small">Keçdiyi yerlər: {back[t.id].map((b: { link: string; basliq: string }, i: number) => <>{i > 0 && ', '}<a href={b.link}>{b.basliq}</a></>)}</p>}
+            {t.data.menbe && <p class="small muted">Mənbə: {menbeler.find((m) => m.id === t.data.menbe)?.data.basliq ?? t.data.menbe}</p>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="empty" hidden data-lempty>Bu sözə uyğun termin tapılmadı. Yazılışı dəyişib yenidən yoxlayın və ya <a href={url('axtaris/')}>ümumi axtarışa</a> keçin.</p>
+  </section>
+</Base>
+<script>
+  import { fold } from '../lib/text.mjs';
+  const input = document.getElementById('lq') as HTMLInputElement;
+  input.addEventListener('input', () => {
+    const q = fold(input.value.trim());
+    let n = 0;
+    document.querySelectorAll<HTMLElement>('[data-search]').forEach((el) => { const s = !q || el.dataset.search!.includes(q); el.hidden = !s; if (s) n++; });
+    document.querySelector('[data-lcount]')!.textContent = `${n} termin`;
+    (document.querySelector('[data-lempty]') as HTMLElement).hidden = n > 0;
+  });
+  if (location.hash) document.querySelector(location.hash)?.classList.add('is-target');
+</script>
+<style>
+  .head { padding: 3rem 0 1rem; }
+  .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
+  .filter-input { width: 100%; font: inherit; padding: 0.8rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); margin-top: 0.5rem; }
+  .terms > div { padding: 1.2rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
+  .terms > div.is-target, .terms > div:target { background: var(--mark); margin-inline: -0.8rem; padding-inline: 0.8rem; border-radius: var(--r-s); }
+  dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; }
+  .t-name { font-family: var(--f-display); font-size: 1.9rem; font-weight: 600; }
+  .t-tr { font-style: italic; color: var(--muted); }
+  .t-ar { margin-left: auto; font-size: 1.6rem; color: var(--accent); }
+  dd { margin: 0.3rem 0 0; }
+  dd p { margin: 0 0 0.4rem; }
+  .empty { padding: 1.5rem; border: 1px dashed var(--line); border-radius: var(--r-s); }
+</style>

@@ -1,0 +1,58 @@
+---
+import { url, SITE } from '../lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p class="foot-name">{SITE.ad}</p>
+        <p class="muted">Bilik toplamaq üçün yox, bağlamaq üçün qurulmuş kitabxana. Hər termin, şəxs və yer bir-birinə bağlıdır.</p>
+        <a class="btn btn-small btn-ghost" href={url('yollar/portalla-tanisliq/')}>Portalla tanış ol</a>
+      </div>
+      <nav aria-label="Oxu">
+        <p class="foot-h">Oxu</p>
+        <a href={url('kitabxana/')}>Kitabxana</a>
+        <a href={url('silsileler/')}>Silsilələr</a>
+        <a href={url('qeydler/')}>Düşüncə dəftəri</a>
+        <a href={url('yollar/')}>Öyrənmə yolları</a>
+        <a href={url('fleskartlar/')}>Fləşkartlar</a>
+      </nav>
+      <nav aria-label="Bazalar">
+        <p class="foot-h">Bazalar</p>
+        <a href={url('lugat/')}>Lüğət</a>
+        <a href={url('sexsiyyetler/')}>Şəxsiyyətlər</a>
+        <a href={url('yerler/')}>Yerlər və xəritə</a>
+        <a href={url('xronologiya/')}>Xronologiya</a>
+        <a href={url('menbeler/')}>Mənbələr</a>
+      </nav>
+      <nav aria-label="Portal">
+        <p class="foot-h">Portal</p>
+        <a href={url('haqqinda/')}>Haqqında</a>
+        <a href={url('metodologiya/')}>Metodologiya</a>
+        <a href={url('refim/')}>Rəfim</a>
+        <a href={`${SITE.repo}/issues/new`} rel="noopener">Düzəliş təklif et</a>
+        <a href={SITE.repo} rel="noopener">Mənbə kodu</a>
+      </nav>
+    </div>
+    <p class="foot-legal small muted">
+      Qurani-Kərim mətni: The Noble Qur'an Encyclopedia (QuranEnc), quran-json paketi vasitəsilə, CC-BY-4.0. Şriftlər: Cormorant Garamond, Source Serif 4, Amiri (SIL Open Font License). {year}
+    </p>
+  </div>
+</footer>
+<style>
+  .site-footer { margin-top: 5rem; padding: 3rem 0 2rem; border-top: 1px solid var(--line); background: var(--surface); position: relative; }
+  .site-footer::before { content: ''; position: absolute; left: 50%; top: -9px; width: 120px; height: 18px; transform: translateX(-50%); background: var(--surface) var(--girih) center / 120px 18px no-repeat; }
+  .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 2rem; }
+  .foot-name { font-family: var(--f-display); font-size: 1.6rem; font-weight: 600; margin: 0 0 0.4rem; }
+  .foot-about p { max-width: 30ch; }
+  .foot-h { font-weight: 600; margin: 0 0 0.6rem; }
+  nav a { display: block; color: var(--muted); text-decoration: none; padding: 0.25rem 0; font-size: 0.95rem; }
+  nav a:hover { color: var(--accent); text-decoration: underline; }
+  .foot-legal { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  @media (max-width: 920px) {
+    .site-footer { padding-bottom: 6rem; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .foot-about { grid-column: 1 / -1; }
+  }
+</style>

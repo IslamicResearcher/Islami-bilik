@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://islamicresearcher.github.io/Islami-bilik/sitemap-index.xml

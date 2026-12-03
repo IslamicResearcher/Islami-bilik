@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/site';
+const list = await getCollection('yollar');
+---
+<Base title="Öyrənmə yolları" description="Bir mövzunu addım-addım öyrənmək üçün hazır yollar.">
+  <section class="wrap-narrow head">
+    <h1>Öyrənmə yolları</h1>
+    <p class="muted">Hər yol bir neçə məqalə, kitab və silsilədən ibarət ardıcıl mənzillərdir.</p>
+    <ul class="paths">{list.map((y) => <li><a href={url(`yollar/${y.id}/`)}><span class="p-title">{y.data.basliq}</span><span class="muted">{y.data.tesvir}</span><span class="small muted">{y.data.addimlar.length} mənzil</span></a></li>)}</ul>
+  </section>
+</Base>
+<style>
+  .head { padding: 3rem 0 1rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
+  .paths { list-style: none; padding: 0; } .paths a { display: flex; flex-direction: column; padding: 1.1rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .p-title { font-family: var(--f-display); font-size: 1.7rem; font-weight: 600; } .paths a:hover .p-title { color: var(--accent); }
+</style>

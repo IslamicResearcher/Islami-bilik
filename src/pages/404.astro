@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="Səhifə tapılmadı" noindex>
+  <section class="wrap-narrow page">
+    <h1>Bu səhifə tapılmadı</h1>
+    <p class="lead">Ünvan dəyişmiş və ya səhv yazılmış ola bilər. Axtardığınızı aşağıdan tapmağa çalışın.</p>
+    <form action={url('axtaris/')} class="sform" role="search">
+      <label class="sr-only" for="q404">Axtarış</label>
+      <input id="q404" name="q" type="search" placeholder="Nə axtarırdınız?" />
+      <button class="btn" type="submit">Axtar</button>
+    </form>
+    <p><a href={url()}>Ana səhifəyə qayıt</a></p>
+  </section>
+</Base>
+<style>
+  .page { padding: 4rem 0; } h1 { font-size: var(--step-5); } .lead { color: var(--muted); }
+  .sform { display: flex; gap: 0.5rem; margin: 1.5rem 0; }
+  .sform input { flex: 1; min-width: 0; font: inherit; padding: 0.8rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+</style>

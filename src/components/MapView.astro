@@ -1,0 +1,100 @@
+---
+import { url } from '../lib/site';
+interface Yer { id: string; ad: string; x: number; y: number; qisa: string; bolge: string }
+interface Yol { ad: string; noqteler: string[]; nov: 'ticaret' | 'mektub' }
+interface Props { yerler: Yer[]; yollar?: Yol[]; basliq: string; id?: string }
+const { yerler, yollar = [], basliq, id = 'xerite' } = Astro.props;
+const byId = new Map(yerler.map((y) => [y.id, y]));
+const S = 6; // viewBox 0..600 x 0..600
+const pts = (r: Yol) => r.noqteler.map((n) => byId.get(n)).filter(Boolean).map((y) => `${y!.x * S},${y!.y * S}`).join(' ');
+---
+<div class="map" data-map id={id}>
+  <div class="map-frame">
+    <svg viewBox="0 0 600 600" role="img" aria-labelledby={`${id}-t`}>
+      <title id={`${id}-t`}>{basliq} (sxematik xəritə)</title>
+      <defs>
+        <pattern id={`${id}-grid`} width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="currentColor" stroke-opacity=".07" /></pattern>
+      </defs>
+      <rect width="600" height="600" fill={`url(#${id}-grid)`} />
+      <path class="land" d="M0 0H600V156L480 180 396 180 300 144 228 168 156 168 0 108Z" />
+      <path class="land" d="M0 120 156 180 132 270 180 372 228 480 216 600H0Z" />
+      <path class="land peninsula" d="M228 180 180 270 228 372 288 480 324 552 396 540 480 480 516 396 468 330 444 264 396 204 330 168 270 156Z" />
+      <text class="sea" x="205" y="330" transform="rotate(62 205 330)">Qırmızı dəniz</text>
+      <text class="sea" x="470" y="290" transform="rotate(48 470 290)">Fars körfəzi</text>
+      <g class="compass" transform="translate(548 52)"><path d="M0-22 5 0 0 22-5 0Z" /><path d="M-22 0 0 5 22 0 0-5Z" opacity=".5" /><text y="-27" text-anchor="middle">Ş</text></g>
+      {yollar.map((r, i) => <polyline class={`route route-${r.nov}`} data-route={i} points={pts(r)} />)}
+      {yerler.map((y) => (
+        <g class="place" data-place={y.id} transform={`translate(${y.x * S} ${y.y * S})`}>
+          <circle r="12" class="halo" /><circle r="5.5" class="dot" />
+          <text y={y.y > 85 ? -14 : 24} text-anchor="middle">{y.ad}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <div class="map-side">
+    <div class="map-info" aria-live="polite">
+      <p class="muted small">Xəritədə və ya aşağıda bir yer seçin.</p>
+    </div>
+    <div class="map-list" role="group" aria-label="Yerlər">
+      {yerler.map((y) => <button type="button" class="chip" data-pick={y.id} data-ad={y.ad} data-qisa={y.qisa} data-bolge={y.bolge} data-link={url(`yerler/${y.id}/`)}>{y.ad}</button>)}
+    </div>
+    {yollar.length > 0 && (
+      <div class="map-routes">
+        <p class="small muted">Yollar</p>
+        {yollar.map((r, i) => <button type="button" class={`route-btn route-btn-${r.nov}`} data-route-btn={i}><span aria-hidden="true"></span>{r.ad}</button>)}
+      </div>
+    )}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((map) => {
+    const info = map.querySelector<HTMLElement>('.map-info')!;
+    const pick = (id: string) => {
+      const b = map.querySelector<HTMLButtonElement>(`[data-pick="${id}"]`);
+      if (!b) return;
+      map.querySelectorAll('[data-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      map.querySelectorAll('[data-place]').forEach((g) => g.classList.toggle('is-active', g.getAttribute('data-place') === id));
+      info.innerHTML = `<h3></h3><p class="small muted bolge"></p><p class="qisa"></p><a href="${b.dataset.link}">Yer səhifəsinə keç</a>`;
+      info.querySelector('h3')!.textContent = b.dataset.ad || '';
+      info.querySelector('.bolge')!.textContent = b.dataset.bolge || '';
+      info.querySelector('.qisa')!.textContent = b.dataset.qisa || '';
+    };
+    map.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.pick!)));
+    map.querySelectorAll<SVGGElement>('[data-place]').forEach((g) => g.addEventListener('click', () => pick(g.dataset.place!)));
+    map.querySelectorAll<HTMLButtonElement>('[data-route-btn]').forEach((b) => b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      map.querySelectorAll('[data-route-btn]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      map.querySelectorAll('[data-route]').forEach((r) => r.classList.toggle('is-active', on && r.getAttribute('data-route') === b.dataset.routeBtn));
+      map.classList.toggle('has-route', on);
+      b.setAttribute('aria-pressed', String(on));
+    }));
+  });
+</script>
+<style>
+  .map { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .map-frame { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); padding: 0.5rem; color: var(--ink); }
+  svg { display: block; width: 100%; height: auto; }
+  .land { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; }
+  .peninsula { fill: color-mix(in srgb, var(--accent) 9%, var(--surface-2)); }
+  .sea { font-family: var(--f-display); font-style: italic; font-size: 17px; fill: var(--muted); opacity: 0.8; }
+  .compass path { fill: var(--accent); } .compass text { font-size: 12px; fill: var(--muted); }
+  .route { fill: none; stroke-width: 2.5; stroke-dasharray: 7 6; stroke-linecap: round; opacity: 0.75; }
+  .route-ticaret { stroke: var(--c-cahiliyye); } .route-mektub { stroke: var(--c-siyer); }
+  .has-route .route { opacity: 0.18; } .has-route .route.is-active { opacity: 1; stroke-width: 3.5; }
+  .place { cursor: pointer; }
+  .place .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+  .place .halo { fill: var(--accent); opacity: 0; }
+  .place:hover .halo, .place.is-active .halo { opacity: 0.22; }
+  .place text { font-family: var(--f-text); font-size: 15px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+  .map-info { min-height: 8rem; padding: 1rem 1.1rem; border-radius: var(--r-s); background: var(--surface); border: 1px solid var(--line); }
+  .map-info :global(h3) { margin: 0; font-size: 1.7rem; }
+  .map-info :global(p) { margin: 0.3rem 0 0.6rem; }
+  .map-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .map-routes { margin-top: 1.2rem; display: grid; gap: 0.3rem; }
+  .map-routes p { margin: 0; }
+  .route-btn { display: flex; gap: 0.6rem; align-items: center; text-align: left; font: inherit; font-size: 0.92rem; background: none; border: 0; padding: 0.35rem 0.2rem; color: var(--ink); cursor: pointer; border-radius: 4px; }
+  .route-btn span { width: 1.8rem; border-top: 3px dashed var(--c-siyer); flex: none; }
+  .route-btn-ticaret span { border-top-color: var(--c-cahiliyye); }
+  .route-btn[aria-pressed='true'] { font-weight: 600; background: var(--surface-2); }
+  @media (max-width: 760px) { .map { grid-template-columns: 1fr; } }
+</style>

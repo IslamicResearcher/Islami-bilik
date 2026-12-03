@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog class="settings" id="settings" aria-labelledby="settings-h">
+  <form method="dialog" class="settings-in">
+    <div class="settings-top">
+      <h2 id="settings-h">Oxu ayarları</h2>
+      <button class="icon-btn" value="close" aria-label="Bağla"><Icon name="close" /></button>
+    </div>
+    <fieldset>
+      <legend>Rejim</legend>
+      <div class="theme-row">
+        <label class="theme-opt" data-t="gece"><input type="radio" name="theme" value="gece" /><span class="sw"></span>Gecə</label>
+        <label class="theme-opt" data-t="kagiz"><input type="radio" name="theme" value="kagiz" /><span class="sw"></span>Kağız</label>
+        <label class="theme-opt" data-t="gunduz"><input type="radio" name="theme" value="gunduz" /><span class="sw"></span>Gündüz</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Şrift ölçüsü</legend>
+      <div class="seg">
+        <label><input type="radio" name="fs" value="kicik" /><span style="font-size:.85em">A−</span></label>
+        <label><input type="radio" name="fs" value="orta" /><span>A</span></label>
+        <label><input type="radio" name="fs" value="boyuk" /><span style="font-size:1.2em">A+</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Sətir aralığı</legend>
+      <div class="seg">
+        <label><input type="radio" name="lh" value="six" /><span>Sıx</span></label>
+        <label><input type="radio" name="lh" value="orta" /><span>Normal</span></label>
+        <label><input type="radio" name="lh" value="genis" /><span>Geniş</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Mətn təbəqələri</legend>
+      <label class="switch"><input type="checkbox" name="serh" /><span>Müəllifin şərhlərini göstər</span></label>
+      <label class="switch"><input type="checkbox" name="hasiye" /><span>Haşiyələri və kənar qeydləri göstər</span></label>
+    </fieldset>
+    <p class="small muted">Ayarlar bu cihazda yadda saxlanılır.</p>
+  </form>
+</dialog>
+<style>
+  .settings { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); padding: 0; width: min(26rem, calc(100vw - 2rem)); box-shadow: var(--shadow); }
+  .settings::backdrop { background: rgba(10, 15, 30, 0.45); }
+  .settings-in { padding: 1.2rem 1.3rem 1rem; }
+  .settings-top { display: flex; justify-content: space-between; align-items: center; }
+  .settings-top h2 { margin: 0; font-size: 1.7rem; }
+  fieldset { border: 0; padding: 0; margin: 1.1rem 0 0; }
+  legend { font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; }
+  .theme-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .theme-opt { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.6rem; border: 1px solid var(--line); border-radius: var(--r-s); cursor: pointer; font-size: 0.9rem; }
+  .theme-opt:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .theme-opt input, .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .theme-opt:has(input:focus-visible), .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sw { width: 100%; height: 2.2rem; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); }
+  [data-t='gece'] .sw { background: linear-gradient(135deg, #13203a 60%, #e3b95a 60%); }
+  [data-t='kagiz'] .sw { background: linear-gradient(135deg, #f2e9d6 60%, #7b3f1c 60%); }
+  [data-t='gunduz'] .sw { background: linear-gradient(135deg, #ffffff 60%, #1b2233 60%); }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg label { display: grid; place-items: center; min-height: 42px; cursor: pointer; font-size: 0.95rem; }
+  .seg label + label { border-left: 1px solid var(--line); }
+  .seg label:has(input:checked) { background: var(--accent); color: var(--accent-ink); }
+  .switch { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; cursor: pointer; font-size: 0.95rem; }
+  .switch input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+</style>

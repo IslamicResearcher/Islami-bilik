@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, geriBaglantilar } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await getCollection('sexsiyyetler')).map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const d = e.data;
+const back = await geriBaglantilar('sexs', e.id);
+const hadiseler = (await getCollection('hadiseler')).filter((h) => h.data.sexsler.includes(e.id)).sort((a, b) => a.data.miladi - b.data.miladi);
+const t = (x?: { miladi?: number; hicri?: number; qeyd?: string }) => x ? [x.miladi && `${x.miladi}`, x.hicri !== undefined && `hicri ${x.hicri}`, x.qeyd].filter(Boolean).join(', ') : '';
+---
+<Base title={d.ad} description={d.qisa}>
+  <article class="wrap-narrow ent" data-pagefind-body>
+    <a class="kicker" href={url('sexsiyyetler/')}>Şəxsiyyətlər</a>
+    <div class="ent-head"><h1>{d.ad}</h1>{d.ereb && <span class="ar" lang="ar" dir="rtl">{d.ereb}</span>}</div>
+    {d.rollar.length > 0 && <p class="roles">{d.rollar.join(', ')}</p>}
+    <p class="lead">{d.qisa}</p>
+    {(d.dogum || d.vefat) && <dl class="facts">{d.dogum && <div><dt>Doğum</dt><dd>{t(d.dogum)}</dd></div>}{d.vefat && <div><dt>Vəfat</dt><dd>{t(d.vefat)}</dd></div>}</dl>}
+    {d.variantlar.length > 0 && <p class="small muted">Digər yazılışlar: {d.variantlar.join(', ')}</p>}
+    {hadiseler.length > 0 && <><h2>Hadisələr</h2><ul class="links">{hadiseler.map((h) => <li><a href={url(`xronologiya/#hadise-${h.id}`)}>{h.data.basliq}</a> <span class="muted small">{h.data.miladi}</span></li>)}</ul></>}
+    <h2>Adının keçdiyi yazılar</h2>
+    {back.length ? <ul class="links">{back.map((b) => <li><a href={b.link}>{b.basliq}</a> <span class="muted small">{b.nov}</span></li>)}</ul> : <p class="muted">Hələ heç bir yazıda bu şəxsə istinad olunmayıb.</p>}
+  </article>
+</Base>
+<style>
+  .ent { padding-top: 3rem; }
+  .kicker { color: var(--accent); text-decoration: none; }
+  .ent-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  h1 { font-size: var(--step-5); margin: 0.3rem 0; }
+  .ar { font-size: 2.4rem; color: var(--accent); }
+  .roles { color: var(--accent); margin: 0; }
+  .lead { font-size: 1.15em; margin-top: 1rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1rem 0; border-block: 1px solid var(--line); }
+  .facts dt { font-size: 0.85rem; color: var(--muted); } .facts dd { margin: 0; font-family: var(--f-display); font-size: 1.3rem; }
+  .links { padding-left: 1.2em; } .links li { margin: 0.4rem 0; }
+</style>

@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Read from '../../layouts/Read.astro';
+import { url, oxuVaxti, sonYenilenme, YETKINLIK } from '../../lib/site';
+export async function getStaticPaths() {
+  const all = await getCollection('qeydler');
+  return all.map((e) => ({ params: { id: e.id }, props: { e, all } }));
+}
+const { e, all } = Astro.props;
+const { Content } = await render(e);
+const y = YETKINLIK[e.data.yetkinlik];
+const related = all.filter((q) => e.data.elaqeli.includes(q.id) || q.data.elaqeli.includes(e.id));
+---
+<Read basliq={e.data.basliq} tesvir={e.data.tesvir} nov={e.data.nov === 'sual' ? 'Açıq sual' : 'Qeyd'} kicker={{ ad: 'Düşüncə dəftəri', link: url('qeydler/') }} vurgu="felsefe"
+  ustSetir={`${y.isare} ${y.ad}: ${y.izah.toLowerCase()}`} oxuVaxti={oxuVaxti(e.body)} yenilenme={sonYenilenme(e.filePath, e.data.tarix)} filePath={e.filePath} body={e.body} numune={e.data.numune}>
+  <Content />
+  {related.length > 0 && (
+    <Fragment slot="after">
+      <section class="related">
+        <h2>Bağlı qeydlər</h2>
+        <ul>{related.map((r) => <li><a href={url(`qeydler/${r.id}/`)}>{r.data.basliq}</a> <span class="muted small">{YETKINLIK[r.data.yetkinlik].isare} {YETKINLIK[r.data.yetkinlik].ad}</span></li>)}</ul>
+      </section>
+    </Fragment>
+  )}
+</Read>
+<style>
+  .related { margin-top: 3rem; }
+  .related h2 { font-size: var(--step-2); }
+</style>

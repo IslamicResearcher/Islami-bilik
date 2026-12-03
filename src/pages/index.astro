@@ -1,0 +1,155 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Cild from '../components/Cild.astro';
+import Icon from '../components/Icon.astro';
+import { url, hamisi, tarixYaz } from '../lib/site';
+const all = await hamisi();
+const silsileler = (await getCollection('silsileler')).sort((a, b) => a.data.sira - b.data.sira);
+const fesiller = await getCollection('fesiller');
+const yollar = await getCollection('yollar');
+const counts = {
+  lugat: (await getCollection('lugat')).length, sexs: (await getCollection('sexsiyyetler')).length,
+  yer: (await getCollection('yerler')).length, hadise: (await getCollection('hadiseler')).length,
+};
+const vird = all.filter((x) => ['Məqalə', 'Fəsil', 'Qeyd'].includes(x.nov)).map((x) => ({ basliq: x.basliq, link: x.link, nov: x.nov, tesvir: x.tesvir }));
+const son = all.filter((x) => x.tarix).sort((a, b) => +b.tarix! - +a.tarix!).slice(0, 6);
+const first = vird[0];
+---
+<Base>
+  <section class="hero wrap">
+    <div class="mihrab" aria-hidden="true">
+      <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMax meet">
+        <path class="arch-outer" d="M20 520V250C20 120 110 40 200 8c90 32 180 112 180 242v270" pathLength="1" />
+        <path class="arch-inner" d="M62 520V262C62 160 128 96 200 66c72 30 138 94 138 196v258" pathLength="1" />
+        <g class="star" transform="translate(200 150)">
+          <path d="M0-34 9.8-23.7 24-24 23.7-9.8 34 0 23.7 9.8 24 24 9.8 23.7 0 34-9.8 23.7-24 24-23.7 9.8-34 0-23.7-9.8-24-24-9.8-23.7Z" />
+          <circle r="9" />
+        </g>
+        <path class="lamp" d="M200 196v38M184 252h32l-6 26h-20z" />
+      </svg>
+    </div>
+    <div class="hero-text">
+      <p class="hero-date"><span data-hijri-today></span></p>
+      <h1>İslami bilik</h1>
+      <p class="hero-lead">Məqalələr, kitablar, interaktiv silsilələr və fəlsəfi qeydlər. Hər termin, şəxs və yer bir-birinə bağlıdır, ona görə bir mövzudan o birinə keçid öz-özünə açılır.</p>
+      <div class="hero-cta">
+        <a class="btn" href={first?.link ?? url('kitabxana/')} data-primary-cta>Oxumağa başla</a>
+        <a class="btn btn-ghost" href={url('kitabxana/')}>Kitabxanaya bax</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap today" aria-label="Bu gün">
+    <article class="today-card" data-vird={JSON.stringify(vird)}>
+      <p class="small muted">Günün virdi</p>
+      <a href={first?.link ?? url('kitabxana/')}>
+        <h2 data-v-title>{first?.basliq ?? 'Kitabxana'}</h2>
+        <p class="muted" data-v-meta>{first?.tesvir ?? ''}</p>
+      </a>
+      <p class="small muted">Hər gün bir kiçik oxu parçası. Sabah başqası olacaq.</p>
+    </article>
+    <article class="today-card" data-continue hidden>
+      <p class="small muted">Qaldığınız yer</p>
+      <a href="#">
+        <h2 data-c-title></h2>
+        <p class="muted" data-c-meta></p>
+      </a>
+    </article>
+    <article class="today-card path-card">
+      <p class="small muted">Öyrənmə yolu</p>
+      {yollar[0] && (
+        <a href={url(`yollar/${yollar[0].id}/`)}>
+          <h2>{yollar[0].data.basliq}</h2>
+          <p class="muted">{yollar[0].data.tesvir}</p>
+        </a>
+      )}
+    </article>
+  </section>
+
+  <section class="wrap block">
+    <div class="block-head">
+      <h2>Silsilələr</h2>
+      <a href={url('silsileler/')}>Hamısı</a>
+    </div>
+    <div class="cildler">
+      {silsileler.map((s) => (
+        <Cild vurgu={s.data.vurgu} basliq={s.data.basliq} altbasliq={s.data.altbasliq} sitat={s.data.sitat} href={url(`silsileler/${s.id}/`)}>
+          <span class="cild-count">{fesiller.filter((f) => f.data.silsile === s.id).length > 0 ? `${fesiller.filter((f) => f.data.silsile === s.id).length}${s.data.umumiFesil ? ' / ' + s.data.umumiFesil : ''} fəsil` : 'Xəritə, lüğət və fləşkartlar'}</span>
+        </Cild>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap block two">
+    <div>
+      <div class="block-head">
+        <h2>Son əlavələr</h2>
+        <a href={url('kitabxana/')}>Kitabxana</a>
+      </div>
+      <ul class="recent">
+        {son.map((x) => (
+          <li>
+            <a href={x.link}><span class="r-title">{x.basliq}</span><span class="small muted">{x.nov}, {tarixYaz(x.tarix)}</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <div class="block-head"><h2>Bilik bazaları</h2></div>
+      <ul class="bases">
+        <li><a href={url('lugat/')}><Icon name="sources" /><span><strong>Lüğət</strong><span class="small muted">{counts.lugat} termin</span></span></a></li>
+        <li><a href={url('sexsiyyetler/')}><Icon name="people" /><span><strong>Şəxsiyyətlər</strong><span class="small muted">{counts.sexs} şəxs</span></span></a></li>
+        <li><a href={url('yerler/')}><Icon name="map" /><span><strong>Yerlər və xəritə</strong><span class="small muted">{counts.yer} yer</span></span></a></li>
+        <li><a href={url('xronologiya/')}><Icon name="timeline" /><span><strong>Xronologiya</strong><span class="small muted">{counts.hadise} hadisə, hicri təqvim</span></span></a></li>
+        <li><a href={url('fleskartlar/')}><Icon name="cards" /><span><strong>Fləşkartlar</strong><span class="small muted">Aralıqlı təkrar</span></span></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3rem; align-items: end; padding: 3rem 0 2.5rem; }
+  .mihrab { color: var(--accent); max-width: 25rem; justify-self: center; width: 100%; }
+  .mihrab svg { display: block; width: 100%; }
+  .arch-outer, .arch-inner, .lamp { fill: none; stroke: currentColor; stroke-linecap: round; }
+  .arch-outer { stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s cubic-bezier(.6, 0, .2, 1) forwards; }
+  .arch-inner { stroke-width: 1.2; opacity: 0.6; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s 0.35s cubic-bezier(.6, 0, .2, 1) forwards; }
+  .star path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .star circle { fill: currentColor; }
+  .star, .lamp { opacity: 0; animation: glow 1.2s 1.6s ease-out forwards; }
+  .lamp { stroke-width: 1.5; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes glow { to { opacity: 1; } }
+  .hero-date { font-family: var(--f-display); font-size: 1.35rem; color: var(--accent); margin: 0 0 0.2rem; min-height: 1.6em; }
+  .hero h1 { font-size: clamp(3.4rem, 11vw, 7rem); line-height: 0.95; margin: 0 0 1.2rem; letter-spacing: -0.02em; font-weight: 600; }
+  .hero-lead { font-size: 1.18em; max-width: 34ch; color: var(--muted); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
+  .today { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+  .today-card { padding: 1.3rem 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-arch); border-radius: 18px; }
+  .today-card a { text-decoration: none; color: var(--ink); display: block; }
+  .today-card a:hover h2 { color: var(--accent); }
+  .today-card h2 { margin: 0.2rem 0 0.3rem; font-size: 1.7rem; }
+  .today-card p { margin: 0; }
+  .today-card > p:last-child { margin-top: 0.8rem; }
+  .block { margin-top: 4.5rem; }
+  .block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.6rem; margin-bottom: 1.4rem; }
+  .block-head h2 { margin: 0; font-size: var(--step-3); }
+  .cildler { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.3rem; }
+  .cild-count { font-size: 0.9rem; opacity: 0.8; margin-top: 0.6rem; }
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; }
+  .recent { list-style: none; padding: 0; margin: 0; }
+  .recent a { display: flex; flex-direction: column; padding: 0.8rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .r-title { font-family: var(--f-display); font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
+  .recent a:hover .r-title { color: var(--accent); }
+  .bases { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem; }
+  .bases a { display: flex; gap: 0.9rem; align-items: center; padding: 0.7rem 0.4rem; border-radius: var(--r-s); text-decoration: none; color: var(--ink); }
+  .bases a:hover { background: var(--surface); }
+  .bases a > :global(svg) { color: var(--accent); flex: none; }
+  .bases span span { display: block; }
+  .bases strong { font-weight: 600; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 0; padding-top: 1.5rem; }
+    .mihrab { max-width: 11rem; justify-self: start; margin-bottom: 0.5rem; }
+    .two { grid-template-columns: 1fr; }
+  }
+</style>

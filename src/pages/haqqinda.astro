@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, SITE } from '../lib/site';
+---
+<Base title="Haqqında" description="İslami bilik portalı nədir və necə qurulub.">
+  <article class="wrap-narrow page" data-pagefind-body>
+    <h1>Haqqında</h1>
+    <p class="lead">İslami bilik Azərbaycan dilində İslam elmləri, tarixi və fəlsəfi düşüncə üzrə bir portaldır. Məqsəd bilik toplamaq deyil, bilikləri bir-birinə bağlamaqdır.</p>
+    <h2>Portalda nə var</h2>
+    <ul>
+      <li><a href={url('kitabxana/')}>Kitabxana</a>: məqalələr, kitablar və fəsillər.</li>
+      <li><a href={url('silsileler/')}>Silsilələr</a>: Siyər-i Nəbi və Cahiliyyə kimi interaktiv kolleksiyalar.</li>
+      <li><a href={url('qeydler/')}>Düşüncə dəftəri</a>: fəlsəfi qeydlər və açıq suallar.</li>
+      <li>Ortaq bazalar: <a href={url('lugat/')}>lüğət</a>, <a href={url('sexsiyyetler/')}>şəxsiyyətlər</a>, <a href={url('yerler/')}>yerlər</a>, <a href={url('xronologiya/')}>xronologiya</a>, <a href={url('menbeler/')}>mənbələr</a>.</li>
+    </ul>
+    <h2>Mətnin quruluşu</h2>
+    <p>Klassik İslam kitablarında olduğu kimi, mətn üç təbəqədən ibarətdir: əsas mətn, müəllifin şərhi və kənar haşiyə. Rəvayət, şərh və fəlsəfi fikir fərqli rənglə işarələnir ki, oxucu nəqli şəxsi rəydən dərhal ayırsın.</p>
+    <h2>Telefona quraşdırmaq</h2>
+    <p>Portalı telefonunuza tətbiq kimi əlavə edə bilərsiniz. Brauzer menyusunda “Ana ekrana əlavə et” seçin. Oxuduğunuz səhifələr internetsiz də açılır.</p>
+    <h2>Açıq mənbə</h2>
+    <p>Portalın kodu və bütün məzmunu <a href={SITE.repo} rel="noopener">GitHub-da</a> açıqdır. Səhv görsəniz, hər səhifənin sonundakı “Düzəliş təklif et” linkindən istifadə edin.</p>
+  </article>
+</Base>
+<style>.page { padding-top: 3rem; } h1 { font-size: var(--step-5); } .lead { font-size: 1.2em; color: var(--muted); }</style>

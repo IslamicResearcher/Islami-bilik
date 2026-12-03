@@ -1,0 +1,38 @@
+# İslami bilik
+
+Azərbaycan dilində İslami bilik portalı: məqalələr, kitablar, interaktiv silsilələr (Siyər-i Nəbi, Cahiliyyə), fəlsəfi qeydlər və ortaq bilik bazaları (lüğət, şəxsiyyətlər, yerlər, xronologiya).
+
+**Sayt:** https://islamicresearcher.github.io/Islami-bilik/
+
+## Necə işləyir
+
+- [Astro](https://astro.build) ilə qurulmuş statik saytdır, GitHub Pages-də pulsuz yayımlanır.
+- `main` şaxəsinə hər dəyişiklik GitHub Actions ilə avtomatik yayımlanır (2–3 dəqiqə).
+- Server, verilənlər bazası və istifadəçi girişi yoxdur. Əlfəcin, tərəqqi və qeydlər oxucunun brauzerində saxlanılır.
+
+## Məzmun əlavə etmək
+
+| Nə | Harada |
+|---|---|
+| Məqalə | `src/content/meqaleler/*.md` |
+| Kitab və fəsilləri | `src/content/kitablar/*.md`, `src/content/fesiller/<kitab>/*.md` |
+| Silsilə və fəsilləri | `src/content/silsileler/*.md`, `src/content/fesiller/<silsilə>/*.md` |
+| Fəlsəfi qeyd | `src/content/qeydler/*.md` |
+| Öyrənmə yolu | `src/content/yollar/*.md` |
+| Lüğət, şəxslər, yerlər, hadisələr, mənbələr, hədislər | `src/data/*.json` |
+
+Hazır şablonlar: `docs/sablonlar/`. Ətraflı təlimat: `docs/yazi-telimati.md` və saytdakı “Yazı bələdçisi” kitabı.
+
+## Kompüterdə işə salmaq
+
+```bash
+npm install
+npm run dev      # http://localhost:4321/Islami-bilik/
+npm run build    # dist/ qovluğu + axtarış indeksi
+```
+
+## Lisenziyalar
+
+- Qurani-Kərim mətni: The Noble Qur'an Encyclopedia (QuranEnc), [quran-json](https://github.com/risan/quran-json) paketi vasitəsilə, CC-BY-4.0.
+- Şriftlər: Cormorant Garamond, Source Serif 4, Amiri (SIL Open Font License).
+- Dizayn dili: `DESIGN.md`.

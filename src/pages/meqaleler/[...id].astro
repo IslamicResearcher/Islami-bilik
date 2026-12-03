@@ -1,0 +1,14 @@
+---
+import { getCollection, render } from 'astro:content';
+import Read from '../../layouts/Read.astro';
+import { url, oxuVaxti, sonYenilenme } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await getCollection('meqaleler')).map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+---
+<Read basliq={e.data.basliq} tesvir={e.data.tesvir} nov="Məqalə" kicker={{ ad: e.data.kateqoriya, link: url(`kitabxana/?k=${encodeURIComponent(e.data.kateqoriya)}`) }}
+  oxuVaxti={oxuVaxti(e.body)} yenilenme={sonYenilenme(e.filePath, e.data.yenilenme ?? e.data.tarix)} filePath={e.filePath} body={e.body} numune={e.data.numune} suallar={e.data.suallar}>
+  <Content />
+</Read>

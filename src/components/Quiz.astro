@@ -1,0 +1,33 @@
+---
+interface Props { suallar: { sual: string; cavablar: string[]; dogru: number }[] }
+const { suallar } = Astro.props;
+---
+{suallar.length > 0 && (
+  <form class="quiz" data-quiz>
+    <h2>Özünüzü yoxlayın</h2>
+    <p class="muted small">Nəticə yalnız sizə görünür.</p>
+    {suallar.map((s, i) => (
+      <fieldset data-dogru={String(s.dogru)}>
+        <legend>{i + 1}. {s.sual}</legend>
+        {s.cavablar.map((c, j) => (
+          <label><input type="radio" name={`q${i}`} value={String(j)} /> <span>{c}</span></label>
+        ))}
+        <p class="quiz-fb" aria-live="polite"></p>
+      </fieldset>
+    ))}
+    <button class="btn" type="submit">Cavabları yoxla</button>
+    <output aria-live="polite"></output>
+  </form>
+)}
+<style>
+  .quiz { margin: 3rem 0 0; padding: 1.4rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+  .quiz h2 { margin: 0; font-size: var(--step-2); }
+  fieldset { border: 0; padding: 0; margin: 1.2rem 0; }
+  legend { font-weight: 600; margin-bottom: 0.4rem; }
+  label { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.35rem 0; cursor: pointer; }
+  input { accent-color: var(--accent); }
+  fieldset[data-netice='dogru'] legend::after { content: '  Düzgündür'; color: var(--c-felsefe); font-weight: 400; }
+  fieldset[data-netice='sehv'] legend::after { content: '  Yenidən baxın'; color: var(--c-cahiliyye); font-weight: 400; }
+  fieldset[data-netice='bos'] legend::after { content: '  Cavab seçilməyib'; color: var(--muted); font-weight: 400; }
+  output { display: block; margin-top: 0.8rem; font-weight: 600; }
+</style>

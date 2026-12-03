@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { url, SITE } from '../lib/site';
+const path = Astro.url.pathname;
+const nav = [
+  { href: url('kitabxana/'), ad: 'Kitabxana' },
+  { href: url('silsileler/'), ad: 'Silsilələr' },
+  { href: url('qeydler/'), ad: 'Düşüncə dəftəri' },
+  { href: url('lugat/'), ad: 'Lüğət' },
+  { href: url('yerler/'), ad: 'Xəritə' },
+];
+const cur = (h: string) => (path.startsWith(h) ? 'page' : undefined);
+---
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href={url()} aria-label={`${SITE.ad}: ana səhifə`}>
+      <svg class="brand-mark" viewBox="0 0 40 44" aria-hidden="true"><path d="M6 43V19C6 9 12.5 3 20 1c7.5 2 14 8 14 18v24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.5 43V22a7.5 7.5 0 0 1 15 0v21" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 12.5l1.4 2 2.4-.7-.7 2.4 2 1.4-2 1.4.7 2.4-2.4-.7-1.4 2-1.4-2-2.4.7.7-2.4-2-1.4 2-1.4-.7-2.4 2.4.7z" fill="currentColor"/></svg>
+      <span class="brand-name">{SITE.ad}</span>
+    </a>
+    <nav class="main-nav" aria-label="Əsas bölmələr">
+      {nav.map((n) => <a href={n.href} aria-current={cur(n.href)}>{n.ad}</a>)}
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn" href={url('axtaris/')} aria-label="Axtarış"><Icon name="search" /></a>
+      <a class="icon-btn hide-mobile" href={url('refim/')} aria-label="Rəfim: əlfəcinlər və tərəqqi"><Icon name="shelf" /></a>
+      <button class="icon-btn" type="button" data-open-settings aria-label="Oxu ayarları" aria-haspopup="dialog"><Icon name="settings" /></button>
+    </div>
+  </div>
+</header>
+<nav class="bottom-nav" aria-label="Sürətli keçid">
+  <a href={url()} aria-current={path === url() ? 'page' : undefined}><Icon name="home" /><span>Ana səhifə</span></a>
+  <a href={url('kitabxana/')} aria-current={cur(url('kitabxana/'))}><Icon name="library" /><span>Kitabxana</span></a>
+  <a href={url('silsileler/')} aria-current={cur(url('silsileler/'))}><Icon name="layers" /><span>Silsilələr</span></a>
+  <a href={url('qeydler/')} aria-current={cur(url('qeydler/'))}><Icon name="notebook" /><span>Dəftər</span></a>
+  <a href={url('refim/')} aria-current={cur(url('refim/'))}><Icon name="shelf" /><span>Rəfim</span></a>
+</nav>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .header-in { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; }
+  .brand-mark { width: 28px; height: 31px; color: var(--accent); }
+  .brand-name { font-family: var(--f-display); font-size: 1.45rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+  .main-nav { display: flex; gap: 1.4rem; margin-inline: auto; }
+  .main-nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
+  .main-nav a:hover, .main-nav a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--accent); }
+  .header-tools { display: flex; gap: 0.5rem; margin-left: auto; }
+  .main-nav + .header-tools { margin-left: 0; }
+  .bottom-nav { display: none; }
+  @media (max-width: 920px) {
+    .main-nav, .hide-mobile { display: none; }
+    .bottom-nav {
+      display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0 0; z-index: 40;
+      background: var(--surface); border-top: 1px solid var(--line); padding: 0.3rem 0 calc(0.3rem + env(safe-area-inset-bottom));
+    }
+    .bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.35rem 0; color: var(--muted); text-decoration: none; font-size: 0.72rem; min-height: 48px; }
+    .bottom-nav a[aria-current='page'] { color: var(--accent); }
+  }
+</style>

@@ -1,0 +1,16 @@
+// Brauzer yaddaşı: bütün oxu/yazı try/catch ilə, yaddaş bağlı olsa da sayt işləyir.
+export function get<T>(key: string, fallback: T): T {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? (JSON.parse(v) as T) : fallback;
+  } catch { return fallback; }
+}
+export function set(key: string, value: unknown) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+}
+
+export type Progress = Record<string, { basliq: string; nov: string; faiz: number; t: number }>;
+export type Bookmarks = Record<string, { basliq: string; nov: string; t: number }>;
+export type Notes = Record<string, { basliq: string; metn: string; t: number }>;
+
+export const KEYS = { settings: 'ib:settings', progress: 'ib:progress', bookmarks: 'ib:bookmarks', notes: 'ib:notes', cards: 'ib:cards', quiz: 'ib:quiz' };

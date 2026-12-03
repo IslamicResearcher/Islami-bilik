@@ -1,0 +1,23 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Read from '../../layouts/Read.astro';
+import { url, oxuVaxti, sonYenilenme, fesilleri } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await getCollection('fesiller')).map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+const parentId = e.data.kitab ?? e.data.silsile;
+const parent = e.data.kitab ? await getEntry('kitablar', e.data.kitab) : e.data.silsile ? await getEntry('silsileler', e.data.silsile) : undefined;
+const parentLink = e.data.kitab ? url(`kitablar/${parentId}/`) : url(`silsileler/${parentId}/`);
+const siblings = await fesilleri((f) => (e.data.kitab ? f.data.kitab === e.data.kitab : f.data.silsile === e.data.silsile));
+const i = siblings.findIndex((s) => s.id === e.id);
+const nav = (s?: typeof e) => (s ? { basliq: s.data.basliq, link: url(`fesiller/${s.id}/`) } : undefined);
+const vurgu = parent && 'vurgu' in parent.data ? parent.data.vurgu : undefined;
+const ust = [e.data.il ? `${e.data.il}-ci il` : '', e.data.dovr ?? ''].filter(Boolean).join(', ');
+---
+<Read basliq={e.data.basliq} nov={`Fəsil ${e.data.sira}`} kicker={parent ? { ad: parent.data.basliq, link: parentLink } : undefined} vurgu={vurgu}
+  sitat={e.data.sitat} ustSetir={ust || undefined} oxuVaxti={oxuVaxti(e.body)} yenilenme={sonYenilenme(e.filePath)} filePath={e.filePath} body={e.body}
+  numune={e.data.numune} tamMetn={e.data.tamMetn} suallar={e.data.suallar} evvel={nav(siblings[i - 1])} sonra={nav(siblings[i + 1])}>
+  <Content />
+</Read>

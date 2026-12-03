@@ -1,0 +1,33 @@
+---
+import { SITE } from '../lib/site';
+const g = SITE.giscus;
+const ready = Boolean(g.repoId && g.categoryId);
+---
+<section class="giscus-box" aria-labelledby="serhler-h">
+  <h2 id="serhler-h">Şərhlər</h2>
+  {ready ? (
+    <div class="giscus" data-repo={g.repo} data-repo-id={g.repoId} data-category={g.category} data-category-id={g.categoryId}></div>
+  ) : (
+    <p class="muted">Şərhlər bölməsi hələ aktiv edilməyib. Aktiv olanda burada GitHub hesabı ilə şərh yazmaq mümkün olacaq.</p>
+  )}
+</section>
+{ready && (
+  <script>
+    const box = document.querySelector<HTMLElement>('.giscus');
+    if (box) {
+      const theme = () => (document.documentElement.dataset.theme === 'gece' ? 'dark_dimmed' : 'light');
+      const s = document.createElement('script');
+      s.src = 'https://giscus.app/client.js';
+      Object.entries({ 'data-repo': box.dataset.repo, 'data-repo-id': box.dataset.repoId, 'data-category': box.dataset.category, 'data-category-id': box.dataset.categoryId,
+        'data-mapping': 'pathname', 'data-strict': '1', 'data-reactions-enabled': '1', 'data-emit-metadata': '0', 'data-input-position': 'top', 'data-theme': theme(), 'data-lang': 'tr', 'data-loading': 'lazy' })
+        .forEach(([k, v]) => s.setAttribute(k, String(v)));
+      s.crossOrigin = 'anonymous';
+      s.async = true;
+      box.appendChild(s);
+    }
+  </script>
+)}
+<style>
+  .giscus-box { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .giscus-box h2 { margin-top: 0; font-size: var(--step-2); }
+</style>
