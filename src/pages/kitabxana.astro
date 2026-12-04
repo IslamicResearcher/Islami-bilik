@@ -3,7 +3,7 @@ import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import { hamisi, KATEQORIYALAR, tarixYaz } from '../lib/site';
 const all = (await hamisi()).sort((a, b) => (+(b.tarix ?? 0)) - (+(a.tarix ?? 0)));
-const novler = ['Məqalə', 'Kitab', 'Fəsil', 'Silsilə', 'Qeyd', 'Sual'].filter((n) => all.some((x) => x.nov === n));
+const novler = ['Məqalə', 'Kitab', 'Fəsil', 'Silsilə', 'Şərh', 'Sual'].filter((n) => all.some((x) => x.nov === n));
 const kats = KATEQORIYALAR.filter((k) => all.some((x) => x.kateqoriya === k));
 ---
 <Base title="Kitabxana" description="Portaldakı bütün məqalələr, kitablar, fəsillər, silsilələr və qeydlər.">

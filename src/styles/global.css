@@ -235,6 +235,8 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border
 .ayah::after { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(242, 179, 61, 0.35); border-radius: 14px; pointer-events: none; }
 .ayah blockquote, .hedis blockquote { margin: 0; padding: 0; border: 0; font-style: normal; color: #fff; font-size: 1.55em; text-align: center; line-height: 2.2; }
 .ayah-no { color: var(--zeferan); font-size: 0.8em; }
+.ayah-az { margin: 1.1rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(242, 179, 61, 0.25); max-width: 62ch; font-family: var(--f-text); font-size: 1em; line-height: 1.7; color: #dfe6fb; text-align: center; }
+.ayah-no-az { color: var(--zeferan); font-size: 0.78em; font-family: var(--f-ui); }
 .ayah figcaption, .hedis figcaption { margin-top: 0.9rem; font-family: var(--f-ui); font-size: 0.84em; color: #b9c4e6; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; }
 .ayah figcaption a { color: var(--zeferan); }
 .ayah-src { font-weight: 650; color: #fff; }

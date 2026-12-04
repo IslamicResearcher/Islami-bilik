@@ -11,7 +11,7 @@ const { Content } = await render(e);
 const y = YETKINLIK[e.data.yetkinlik];
 const related = all.filter((q) => e.data.elaqeli.includes(q.id) || q.data.elaqeli.includes(e.id));
 ---
-<Read basliq={e.data.basliq} tesvir={e.data.tesvir} nov={e.data.nov === 'sual' ? 'Açıq sual' : 'Qeyd'} kicker={{ ad: 'Düşüncə dəftəri', link: url('qeydler/') }} vurgu="felsefe"
+<Read basliq={e.data.basliq} tesvir={e.data.tesvir} nov={e.data.nov === 'sual' ? 'Açıq sual' : 'Şərh'} kicker={{ ad: 'Düşüncə dəftəri', link: url('qeydler/') }} vurgu="felsefe" ustSetir={[e.data.movzu, e.data.mutefekkirler.join(', ')].filter(Boolean).join(' · ') || undefined}
   ustSetir={`${y.isare} ${y.ad}: ${y.izah.toLowerCase()}`} oxuVaxti={oxuVaxti(e.body)} yenilenme={sonYenilenme(e.filePath, e.data.tarix)} filePath={e.filePath} body={e.body} numune={e.data.numune}>
   <Content />
   {related.length > 0 && (

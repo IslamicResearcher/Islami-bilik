@@ -14,6 +14,7 @@ export function loadData() {
   const yer = readJson('src/data/yerler.json');
   const hedis = readJson('src/data/hedisler.json');
   const quran = readJson('node_modules/quran-json/dist/quran.json');
+  const meal = readJson('src/data/meal-az.json');
   const index = (items, nameKey) => {
     const m = new Map();
     for (const it of items) {
@@ -22,7 +23,7 @@ export function loadData() {
     return m;
   };
   cache = {
-    lugat, sexs, yer, hedis, quran,
+    lugat, sexs, yer, hedis, quran, meal,
     idx: { lugat: index(lugat, 'termin'), sexs: index(sexs, 'ad'), yer: index(yer, 'ad') },
   };
   return cache;

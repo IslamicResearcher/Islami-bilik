@@ -9,7 +9,7 @@ const ch = await getCollection('fesiller');
 <Base title="Kitablar" description="Portaldakı kitablar: fəsil-fəsil oxu və qaldığınız yerdən davam.">
   <PageHead title="Kitablar">Kitablar fəsil-fəsil oxunur. Qaldığınız yer bu cihazda yadda saxlanılır.</PageHead>
   <section class="wrap shelf">
-    {books.length === 0 && <p class="empty">Hələ kitab əlavə olunmayıb. Yazı bələdçisində kitab əlavə etməyin qaydası var.</p>}
+    {books.length === 0 && <p class="empty">Hələ kitab əlavə olunmayıb.</p>}
     {books.map((b, i) => (
       <a class="spine-card" href={url(`kitablar/${b.id}/`)} style={`--hue:${(i * 47) % 360}`}>
         <span class="spine" aria-hidden="true"><span>{b.data.basliq}</span></span>

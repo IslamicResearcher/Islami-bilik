@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 const { e } = Astro.props;
 const { Content } = await render(e);
 ---
-<Read basliq={e.data.basliq} tesvir={e.data.tesvir} nov="Məqalə" kicker={{ ad: e.data.kateqoriya, link: url(`kitabxana/?k=${encodeURIComponent(e.data.kateqoriya)}`) }}
+<Read basliq={e.data.basliq} tesvir={e.data.tesvir} nov="Məqalə" muellif={e.data.kateqoriya === 'Portal' ? undefined : e.data.muellif} kicker={{ ad: 'Məqalələr', link: url('meqaleler/') }}
   oxuVaxti={oxuVaxti(e.body)} yenilenme={sonYenilenme(e.filePath, e.data.yenilenme ?? e.data.tarix)} filePath={e.filePath} body={e.body} numune={e.data.numune} suallar={e.data.suallar}>
   <Content />
 </Read>

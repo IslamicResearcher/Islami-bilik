@@ -8,7 +8,7 @@ import { fold } from '../lib/text.mjs';
 
 interface Nav { basliq: string; link: string }
 interface Props {
-  basliq: string; tesvir?: string; nov: string; kicker?: { ad: string; link: string }; vurgu?: string;
+  basliq: string; tesvir?: string; nov: string; muellif?: string; kicker?: { ad: string; link: string }; vurgu?: string;
   yenilenme?: Date; oxuVaxti?: number; filePath?: string; numune?: boolean; tamMetn?: boolean;
   suallar?: { sual: string; cavablar: string[]; dogru: number }[]; body?: string; evvel?: Nav; sonra?: Nav; ustSetir?: string; sitat?: string;
 }
@@ -29,6 +29,7 @@ const vt = path.replace(/\/+$/, '').split('/').pop()!.replace(/[^a-z0-9-]/gi, '-
         {p.tesvir && !p.sitat && <p class="lead">{p.tesvir}</p>}
         <div class="meta">
           <span class="tag">{p.nov}</span>
+          {p.muellif && <span class="author">{p.muellif}</span>}
           {p.oxuVaxti && <span><Icon name="clock" size={16} /> {p.oxuVaxti} dəq oxu</span>}
           {p.yenilenme && <span>Son yenilənmə: <a href={tarixceLink(p.filePath)} rel="noopener">{tarixYaz(p.yenilenme)}</a></span>}
         </div>
@@ -89,6 +90,7 @@ const vt = path.replace(/\/+$/, '').split('/').pop()!.replace(/[^a-z0-9-]/gi, '-
   .lead { font-size: 1.12em; color: #c3cdec; }
   .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; font-size: 0.88rem; color: #c3cdec; margin-top: 1.2rem; }
   .meta span { display: inline-flex; gap: 0.3rem; align-items: center; }
+  .meta .author { font-weight: 650; color: #fff; }
   .meta .tag { background: rgba(46, 196, 182, 0.18); color: var(--firuze); }
   .reader-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.4rem 0 0; }
   .notices { margin-top: 1.6rem; }

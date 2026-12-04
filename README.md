@@ -21,7 +21,7 @@ Azərbaycan dilində İslami bilik portalı: məqalələr, kitablar, interaktiv 
 | Öyrənmə yolu | `src/content/yollar/*.md` |
 | Lüğət, şəxslər, yerlər, hadisələr, mənbələr, hədislər | `src/data/*.json` |
 
-Hazır şablonlar: `docs/sablonlar/`. Ətraflı təlimat: `docs/yazi-telimati.md` və saytdakı “Yazı bələdçisi” kitabı.
+Hazır şablonlar: `docs/sablonlar/`. Ətraflı təlimat: `docs/yazi-telimati.md` və `docs/yazi-beledcisi.md`.
 
 ## Kompüterdə işə salmaq
 

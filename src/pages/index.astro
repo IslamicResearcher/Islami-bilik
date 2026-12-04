@@ -18,13 +18,14 @@ const counts = {
   lugat: lugat.length, sexs: (await getCollection('sexsiyyetler')).length,
   yer: (await getCollection('yerler')).length, hadise: hadiseler.length, yazi: all.length,
 };
-const vird = all.filter((x) => ['Məqalə', 'Fəsil', 'Qeyd'].includes(x.nov)).map((x) => ({ basliq: x.basliq, link: x.link, nov: x.nov, tesvir: x.tesvir }));
+const vird = all.filter((x) => ['Məqalə', 'Fəsil', 'Şərh'].includes(x.nov)).map((x) => ({ basliq: x.basliq, link: x.link, nov: x.nov, tesvir: x.tesvir }));
 const son = all.filter((x) => x.tarix).sort((a, b) => +b.tarix! - +a.tarix!).slice(0, 5);
 const first = vird[0];
 
 // Nur ayəsi (24:35), ərəb mətni QuranEnc-dən
 const quran = JSON.parse(readFileSync('node_modules/quran-json/dist/quran.json', 'utf8'));
 const nur = quran[23].verses[34].text as string;
+const nurAz = JSON.parse(readFileSync('src/data/meal-az.json', 'utf8')).sureler[23][34] as string;
 
 // Rəf: silsilələr, kitablar və düşüncə dəftəri
 const vt = (s: string) => s.replace(/[^a-z0-9-]/gi, '-');
@@ -40,7 +41,7 @@ const shelf = [
     key: `kitab-${vt(k.id)}`, tema: 'kitab', nov: 'Kitab', basliq: k.data.basliq, alt: k.data.muellif ?? 'İslami bilik', sitat: undefined, tesvir: k.data.tesvir,
     stat: `${fesiller.filter((f) => f.data.kitab === k.id).length} fəsil`, href: url(`kitablar/${k.id}/`),
   })),
-  { key: 'defter', tema: 'felsefe', nov: 'Dəftər', basliq: 'Düşüncə dəftəri', alt: 'Fəlsəfi qeydlər', sitat: 'Toxumdan ağaca', tesvir: 'Bir-birinə bağlanan, zamanla böyüyən qeydlər: iddia, etiraz və cavab.', stat: `${qeydler.length} qeyd`, href: url('qeydler/') },
+  { key: 'defter', tema: 'felsefe', nov: 'Dəftər', basliq: 'Düşüncə dəftəri', alt: 'İslam fəlsəfəsinə dair şərhlər', sitat: 'Toxumdan ağaca', tesvir: 'Varlıq, bilik, kəlam və hikmət üzərinə şərhlər: iddia, etiraz və cavab.', stat: `${qeydler.length} şərh`, href: url('qeydler/') },
 ];
 
 const KCLASS: Record<string, string> = { 'Əqidə': 'eqide', Fiqh: 'fiqh', 'Təfsir': 'tefsir', 'Hədis': 'hedis', 'Siyər': 'siyer', Tarix: 'tarix', 'Fəlsəfə': 'felsefe', 'Əxlaq': 'exlaq' };
@@ -59,7 +60,7 @@ const ticker = lugat.map((l) => ({ t: l.data.termin, ar: l.data.ereb }));
       <div class="hero-text">
         <p class="hero-date"><span class="hd-dot" aria-hidden="true"></span><span data-hijri-today>Hicri təqvim</span></p>
         <h1 class="hero-title"><span class="ht-line"><span>İslami</span></span><span class="ht-line"><span>bilik</span></span></h1>
-        <p class="hero-lead">Məqalələr, kitablar, interaktiv silsilələr və fəlsəfi qeydlər. Hər termin, şəxs və yer bir-birinə bağlıdır.</p>
+        <p class="hero-lead">Müəllifin və İslam mütəfəkkirlərinin məqalələri, interaktiv silsilələr və İslam fəlsəfəsinə dair şərhlər. Hər termin, şəxs və yer bir-birinə bağlıdır.</p>
         <button class="hero-search" type="button" data-open-search>
           <Icon name="search" /><span>Nə öyrənmək istəyirsiniz?</span><kbd>/</kbd>
         </button>
@@ -175,7 +176,8 @@ const ticker = lugat.map((l) => ({ t: l.data.termin, ar: l.data.ereb }));
       <p class="eyebrow">Nur üzərində nur</p>
       <h2 id="nur-h" class="sr-only">Nur surəsi, 35-ci ayə</h2>
       <p class="nur-ar" lang="ar" dir="rtl" data-nur-text>{nur}</p>
-      <p class="nur-cap"><a href={url('meqaleler/portal-nece-oxunur/')}>Nur surəsi (24), ayə 35</a><span>Ərəb mətni: QuranEnc. Azərbaycanca məal hələ əlavə olunmayıb.</span></p>
+      <p class="nur-az" lang="az">{nurAz}</p>
+      <p class="nur-cap"><a href={url('meqaleler/portal-nece-oxunur/')}>Nur surəsi (24), ayə 35</a><span>Ərəb mətni: QuranEnc. Məal: Z. Bünyadov və V. Məmmədəliyev.</span></p>
     </div>
   </section>
 
@@ -375,6 +377,7 @@ const ticker = lugat.map((l) => ({ t: l.data.termin, ar: l.data.ereb }));
   }
 
   /* ---------- 5. Nur ---------- */
+  .nur-az { max-width: 64ch; margin: 1.6rem auto 0; text-align: center; font-family: var(--f-text); line-height: 1.75; color: #cfd8f5; }
   .nur { position: relative; margin-top: 7rem; padding: 6rem 0 5rem; background: #060d33; color: #eaf0ff; overflow: hidden; isolation: isolate; }
   .nur-bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(50rem 26rem at 50% 50%, rgba(242, 179, 61, 0.14), transparent 70%); }
   .nur-bg::after { content: ''; position: absolute; inset: 0; background: var(--naxis) center / 96px 96px; opacity: 0.04; }

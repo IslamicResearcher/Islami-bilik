@@ -13,8 +13,8 @@ const pos = new Map(notes.map((n, i) => {
 const edges = new Set<string>();
 notes.forEach((n) => n.data.elaqeli.forEach((m) => { if (pos.has(m)) edges.add([n.id, m].sort().join('|')); }));
 ---
-<Base title="Düşüncə dəftəri" description="Fəlsəfi qeydlər və açıq suallar: toxumdan ağaca qədər yetişən fikirlər." vurgu="felsefe">
-  <PageHead title="Düşüncə dəftəri">Fəlsəfi qeydlər və açıq suallar. Hər qeydin yetkinlik dərəcəsi var: yarımçıq fikir də dürüstcə paylaşılır.</PageHead>
+<Base title="Düşüncə dəftəri" description="İslam fəlsəfəsinə dair şərhlər: varlıq, bilik, kəlam, hikmət və əxlaq üzərinə." vurgu="felsefe">
+  <PageHead title="Düşüncə dəftəri">İslam fəlsəfəsinə dair şərhlər və açıq suallar: varlıq, bilik, kəlam, hikmət və əxlaq. Hər şərhin yetkinlik dərəcəsi var: yarımçıq fikir də dürüstcə paylaşılır.</PageHead>
   <section class="wrap head">
     <ul class="legend small">
       {Object.values(YETKINLIK).map((y) => <li>{y.isare} <strong>{y.ad}</strong>: {y.izah.toLowerCase()}</li>)}
@@ -25,7 +25,7 @@ notes.forEach((n) => n.data.elaqeli.forEach((m) => { if (pos.has(m)) edges.add([
       {notes.map((n) => (
         <li>
           <a href={url(`qeydler/${n.id}/`)}>
-            <span class="n-top small"><span>{YETKINLIK[n.data.yetkinlik].isare} {YETKINLIK[n.data.yetkinlik].ad}</span><span>{n.data.nov === 'sual' ? 'Açıq sual' : 'Qeyd'}</span><span class="muted">{tarixYaz(n.data.tarix)}</span></span>
+            <span class="n-top small"><span>{YETKINLIK[n.data.yetkinlik].isare} {YETKINLIK[n.data.yetkinlik].ad}</span><span>{n.data.nov === 'sual' ? 'Açıq sual' : 'Şərh'}</span>{n.data.movzu && <span>{n.data.movzu}</span>}<span class="muted">{tarixYaz(n.data.tarix)}</span></span>
             <span class="n-title">{n.data.basliq}</span>
             <span class="muted">{n.data.tesvir}</span>
           </a>

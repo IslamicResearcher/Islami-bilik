@@ -7,6 +7,13 @@
     "url": "https://quranenc.com/"
   },
   {
+    "id": "meal-az",
+    "basliq": "Qurani-Kərim: Azərbaycanca məal",
+    "muellif": "Ziya Bünyadov və Vasim Məmmədəliyev",
+    "nesr": "Tanzil.net layihəsinin tərcümələr bazası vasitəsilə, mətn dəyişdirilmədən, qeyri-kommersiya istifadə şərti ilə",
+    "url": "https://tanzil.net/trans/"
+  },
+  {
     "id": "siyer-app",
     "basliq": "Siyər-i Nəbi Fəsilləri: Məkkədən Mədinəyə",
     "muellif": "Portal sahibi",

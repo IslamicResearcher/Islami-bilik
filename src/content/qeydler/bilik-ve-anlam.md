@@ -3,12 +3,13 @@ basliq: Bilik toplamaq anlamaq deməkdirmi?
 tesvir: Məlumatın çoxluğu ilə anlayışın dərinliyi arasındakı fərq üzərinə qısa münazirə.
 tarix: 2026-12-03
 yetkinlik: fidan
+movzu: Bilik
 nov: qeyd
 elaqeli: [bilik-ve-hikmet]
 numune: true
 ---
 
-Bu qeyd Düşüncə dəftərinin münazirə quruluşunu göstərmək üçün yazılıb.
+Bu şərh Düşüncə dəftərinin münazirə quruluşunu (iddia, etiraz, cavab) göstərmək üçün yazılmış nümunədir. Klassik İslam fəlsəfəsi və kəlam kitablarında məsələ məhz belə qoyulur.
 
 :::iddia
 Bir mövzu haqqında nə qədər çox məlumat toplasaq, onu bir o qədər yaxşı anlayarıq.

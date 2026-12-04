@@ -18,6 +18,11 @@ export function url(p = '') {
 }
 
 export const KATEQORIYALAR = ['Əqidə', 'Fiqh', 'Təfsir', 'Hədis', 'Siyər', 'Tarix', 'Fəlsəfə', 'Əxlaq', 'Portal'];
+export const MUELLIF_NOV = {
+  muellif: { ad: 'Müəllif', cem: 'Müəllifin yazıları' },
+  mutefekkir: { ad: 'Mütəfəkkir', cem: 'İslam mütəfəkkirləri' },
+  tedqiqatci: { ad: 'Tədqiqatçı', cem: 'Tədqiqatçılar' },
+} as const;
 export const YETKINLIK = {
   toxum: { ad: 'Toxum', isare: '🌱', izah: 'İlk fikir' },
   fidan: { ad: 'Fidan', isare: '🌿', izah: 'İşlənir' },
@@ -71,7 +76,7 @@ export async function hamisi(): Promise<Oxunan[]> {
     ...m.map((e) => ({ id: e.id, nov: 'Məqalə', basliq: e.data.basliq, tesvir: e.data.tesvir, link: url(`meqaleler/${e.id}/`), tarix: e.data.tarix, kateqoriya: e.data.kateqoriya, body: e.body })),
     ...k.map((e) => ({ id: e.id, nov: 'Kitab', basliq: e.data.basliq, tesvir: e.data.tesvir, link: url(`kitablar/${e.id}/`), tarix: e.data.tarix, kateqoriya: e.data.kateqoriya, body: e.body })),
     ...f.map((e) => ({ id: e.id, nov: 'Fəsil', basliq: e.data.basliq, tesvir: e.data.sitat, link: url(`fesiller/${e.id}/`), kateqoriya: e.data.silsile ? 'Siyər' : 'Portal', body: e.body })),
-    ...q.map((e) => ({ id: e.id, nov: e.data.nov === 'sual' ? 'Sual' : 'Qeyd', basliq: e.data.basliq, tesvir: e.data.tesvir, link: url(`qeydler/${e.id}/`), tarix: e.data.tarix, kateqoriya: 'Fəlsəfə', body: e.body })),
+    ...q.map((e) => ({ id: e.id, nov: e.data.nov === 'sual' ? 'Sual' : 'Şərh', basliq: e.data.basliq, tesvir: e.data.tesvir, link: url(`qeydler/${e.id}/`), tarix: e.data.tarix, kateqoriya: 'Fəlsəfə', body: e.body })),
     ...s.map((e) => ({ id: e.id, nov: 'Silsilə', basliq: e.data.basliq, tesvir: e.data.tesvir, link: url(`silsileler/${e.id}/`), kateqoriya: e.data.vurgu === 'siyer' ? 'Siyər' : 'Tarix', body: e.body })),
   ];
 }
