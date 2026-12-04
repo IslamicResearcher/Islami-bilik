@@ -23,18 +23,22 @@ function warn(file, msg) {
 }
 
 function ayahHtml(r, base, block) {
-  const { quran } = loadData();
+  const { quran, meal } = loadData();
   const ch = quran[r.surah - 1];
   if (!ch || r.from < 1 || r.to > ch.total_verses || r.to < r.from) return null;
   const ref = `${ch.transliteration} (${r.surah}), ayə ${r.from}${r.to !== r.from ? '–' + r.to : ''}`;
   if (!block) {
-    return `<a class="ayah-ref" href="https://quran.com/${r.surah}/${r.from}" rel="noopener" lang="az">${esc(r.display || ref)}</a>`;
+    const title = meal.sureler[r.surah - 1].slice(r.from - 1, r.to).join(' ');
+    return `<a class="ayah-ref" href="https://quran.com/${r.surah}/${r.from}" rel="noopener" lang="az" title="${esc(title)}">${esc(r.display || ref)}</a>`;
   }
   const verses = ch.verses.slice(r.from - 1, r.to)
     .map((v) => `${esc(v.text)} <span class="ayah-no">﴿${v.id.toLocaleString('ar-EG')}﴾</span>`).join(' ');
+  const az = meal.sureler[r.surah - 1].slice(r.from - 1, r.to)
+    .map((t, i) => `${esc(t)}${r.to !== r.from ? ` <span class="ayah-no-az">(${r.from + i})</span>` : ''}`).join(' ');
   return `<figure class="ayah"><blockquote lang="ar" dir="rtl">${verses}</blockquote>`
+    + `<p class="ayah-az" lang="az">${az}</p>`
     + `<figcaption><span class="ayah-src">${esc(ref)}</span>`
-    + `<span class="ayah-meal">Azərbaycanca məal hələ əlavə olunmayıb.</span></figcaption></figure>`;
+    + `<span class="ayah-meal">Məal: Z. Bünyadov və V. Məmmədəliyev</span></figcaption></figure>`;
 }
 
 function hedisHtml(r, base) {
