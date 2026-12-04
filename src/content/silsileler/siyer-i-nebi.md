@@ -6,7 +6,7 @@ tesvir: Peyğəmbərimiz Məhəmməd (s.a.s)-in müqəddəs həyatı, İslamın 
 vurgu: siyer
 sira: 1
 umumiFesil: 37
-dovrler: [Məkkə dövrü, Mədinə dövrü]
+dovrler: [Məkkə dövrü, Mədinə dövrü, Peyğəmbərin şəxsiyyəti]
 aletler: [fesiller, xerite, xronologiya, sexsler, lugat, fleskartlar]
 xerite:
   basliq: Diplomatik coğrafiya xəritəsi
@@ -17,4 +17,6 @@ xerite:
     - { ad: "Yəmamə hökmdarı Hovda ibn Aliyə məktub", noqteler: [medine, yemame], nov: mektub }
 ---
 
-Bu silsilə əvvəlki "Siyər-i Nəbi Fəsilləri" tətbiqindən portala köçürülür. Fəsillər tam mətnləri ilə mərhələli şəkildə əlavə olunacaq.
+Fəsillər Səfiyyurrəhman Mübarəkfurinin **“ər-Rəhiqul-Məxtum”** (Möhürlənmiş nektar) əsərinin ardıcıllığı ilə yazılıb: Peyğəmbər (s.a.s)-in nəsəbindən vəfatına qədər, sonda isə ailəsi və əxlaqı. Mətnlər kitabın sözbəsöz tərcüməsi deyil, Azərbaycan dilində xülasəsidir. Hər fəslin sonunda kitabın müvafiq bölməsi göstərilir. Ayələr Quran bazasından ərəbcə orijinalı ilə verilir.
+
+Kitabın ərəb yarımadası, qəbilələr, dinlər və cahiliyyə cəmiyyətinə həsr olunmuş giriş fəsilləri ayrıca [Cahiliyyə](../cahiliyye/) silsiləsindədir.

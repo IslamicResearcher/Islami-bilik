@@ -1,6 +1,6 @@
 [
   { "id": "mehemmed", "ad": "Məhəmməd (s.a.s)", "ereb": "محمد", "variantlar": ["Məhəmməd", "Muhammed", "Muhammad", "Mehemmed", "Peyğəmbər"], "rollar": ["Peyğəmbər"], "qisa": "Allahın Rəsulu. Siyər-i Nəbi silsiləsinin mərkəzi şəxsiyyəti.", "dogum": { "miladi": 570, "qeyd": "Fil ili, Məkkə" } },
-  { "id": "xedice", "ad": "Xədicə (r.a.)", "ereb": "خديجة", "variantlar": ["Xədicə", "Hatice", "Khadija"], "rollar": ["Möminlərin anası"], "qisa": "Peyğəmbər (s.a.s)-in həyat yoldaşı. Evlilikləri Siyər-i Nəbi silsiləsinin 3-cü fəslində anlatılır." },
+  { "id": "xedice", "ad": "Xədicə (r.a.)", "ereb": "خديجة", "variantlar": ["Xədicə", "Hatice", "Khadija"], "rollar": ["Möminlərin anası"], "qisa": "Peyğəmbər (s.a.s)-in həyat yoldaşı. Evlilikləri Siyər-i Nəbi silsiləsinin 4-cü fəslində anlatılır." },
   { "id": "heraklius", "ad": "Heraklius", "variantlar": ["Herakl", "Heraclius", "Hirakl"], "rollar": ["Bizans qeysəri"], "qisa": "Bizans İmperiyasının (Şərqi Roma) qeysəri. Hicri 7 / Miladi 628-ci ildə dəvət məktubunu ehtiramla qarşıladığı nəql olunur." },
   { "id": "munzir-ibn-sava", "ad": "Munzir ibn Sava", "variantlar": ["Münzir ibn Sava", "Munzir"], "rollar": ["Bəhreyn hökmdarı"], "qisa": "Bəhreyn və Körfəz bölgəsinin hökmdarı. Nübüvvət diplomatiyası çərçivəsində dəvət məktubu göndərilən hökmdarlardandır." },
   { "id": "hovda-ibn-ali", "ad": "Hovda ibn Ali", "variantlar": ["Hovda"], "rollar": ["Yəmamə hökmdarı"], "qisa": "Yəmamə (Mərkəzi Ərəbistan) hökmdarı. Dəvət məktubu göndərilən hökmdarlardandır." }

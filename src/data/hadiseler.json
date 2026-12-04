@@ -1,6 +1,313 @@
 [
-  { "id": "dogum", "basliq": "Peyğəmbər (s.a.s)-in doğumu", "miladi": 570, "qeyd": "Fil ilində, Məkkədə", "yer": "mekke", "sexsler": ["mehemmed"], "silsile": "siyer-i-nebi", "fesil": "siyer-i-nebi/01-dogum-ve-neseb" },
-  { "id": "usaqliq", "basliq": "Uşaqlıq və yetimlik illəri", "miladi": 576, "qeyd": "Anasını, sonra babasını itirən körpə əmisinin himayəsində", "yer": "mekke", "sexsler": ["mehemmed"], "silsile": "siyer-i-nebi", "fesil": "siyer-i-nebi/02-usaqliq-ve-yetimlik" },
-  { "id": "xedice-evlilik", "basliq": "Xədicə (r.a.) ilə evlilik", "miladi": 595, "qeyd": "“Əl-Əmin” ləqəbini qazanan dürüst tacir", "yer": "mekke", "sexsler": ["mehemmed", "xedice"], "silsile": "siyer-i-nebi", "fesil": "siyer-i-nebi/03-genclik-ve-xedice" },
-  { "id": "heraklius-mektub", "basliq": "Bizans qeysəri Herakliusa dəvət məktubu", "miladi": 628, "hicri": 7, "qeyd": "Ehtiramla qarşıladı", "yer": "bizans", "sexsler": ["heraklius"], "silsile": "siyer-i-nebi" }
+  {
+    "id": "fil",
+    "basliq": "Fil hadisəsi",
+    "miladi": 571,
+    "qeyd": "Əbrəhənin ordusu Kəbəyə çatmadan məhv oldu",
+    "yer": "mekke",
+    "sexsler": [],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/01-neseb-ve-hasimi-aile"
+  },
+  {
+    "id": "dogum",
+    "basliq": "Peyğəmbər (s.a.s)-in doğumu",
+    "miladi": 571,
+    "qeyd": "Rəbiüləvvəlin 9-u, bazar ertəsi, Məkkədə",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/02-dogum-ve-sud-anasi"
+  },
+  {
+    "id": "usaqliq",
+    "basliq": "Anasının və babasının vəfatı",
+    "miladi": 577,
+    "qeyd": "Altı yaşında anası Amina, səkkiz yaşında babası Əbdülmüttəlib vəfat etdi",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/03-yetimlik-ve-behira"
+  },
+  {
+    "id": "xedice-evlilik",
+    "basliq": "Xədicə (r.a.) ilə evlilik",
+    "miladi": 596,
+    "qeyd": "İyirmi beş yaşında, Şam ticarət səfərindən sonra",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed",
+      "xedice"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/04-genclik-ve-xedice"
+  },
+  {
+    "id": "kebe-temir",
+    "basliq": "Kəbənin təmiri və Həcərül-Əsvəd hökmü",
+    "miladi": 606,
+    "qeyd": "“Əl-Əmin”in hikməti qan tökülməsinin qarşısını aldı",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/05-kebenin-temiri-ve-el-emin"
+  },
+  {
+    "id": "ilk-vehy",
+    "basliq": "Hira mağarasında ilk vəhy",
+    "miladi": 610,
+    "qeyd": "Ramazanın 21-i gecəsi, Ələq surəsinin ilk ayələri",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed",
+      "xedice"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/06-hira-ve-ilk-vehy"
+  },
+  {
+    "id": "aciq-devet",
+    "basliq": "Açıq dəvətin başlanması",
+    "miladi": 613,
+    "qeyd": "Səfa təpəsində çağırış",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/09-aciq-devet"
+  },
+  {
+    "id": "hebesistan",
+    "basliq": "Həbəşistana birinci hicrət",
+    "miladi": 615,
+    "qeyd": "On iki kişi, dörd qadın",
+    "yer": "habesistan",
+    "sexsler": [],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/10-teqibler-ve-hebesistan"
+  },
+  {
+    "id": "boykot",
+    "basliq": "Əbu Talib dərəsində boykot",
+    "miladi": 617,
+    "qeyd": "Üç il davam etdi",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/12-boykot"
+  },
+  {
+    "id": "huzn-ili",
+    "basliq": "Hüzn ili və Taif səfəri",
+    "miladi": 619,
+    "qeyd": "Əbu Talib və Xədicə (r.a.) vəfat etdi",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed",
+      "xedice"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/13-huzn-ili-ve-taif"
+  },
+  {
+    "id": "eqebe",
+    "basliq": "İkinci Əqəbə beyəti",
+    "miladi": 622,
+    "qeyd": "Yetmiş üç kişi, iki qadın",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/15-eqebe-beyetleri"
+  },
+  {
+    "id": "hicret",
+    "basliq": "Hicrət və Qubaya gəliş",
+    "miladi": 622,
+    "hicri": 1,
+    "qeyd": "Rəbiüləvvəlin 8-i Qubaya çatdı",
+    "yer": "medine",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/16-hicret"
+  },
+  {
+    "id": "bedr",
+    "basliq": "Bədr döyüşü",
+    "miladi": 624,
+    "hicri": 2,
+    "qeyd": "Ramazanın 17-si",
+    "yer": "medine",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/19-bedr"
+  },
+  {
+    "id": "uhud",
+    "basliq": "Uhud döyüşü",
+    "miladi": 625,
+    "hicri": 3,
+    "qeyd": "Şəvval ayında",
+    "yer": "medine",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/21-uhud"
+  },
+  {
+    "id": "xendek",
+    "basliq": "Xəndək (Əhzab) döyüşü",
+    "miladi": 627,
+    "hicri": 5,
+    "qeyd": "Bir aydan artıq mühasirə",
+    "yer": "medine",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/23-xendek"
+  },
+  {
+    "id": "hudeybiye",
+    "basliq": "Hüdeybiyə sülhü",
+    "miladi": 628,
+    "hicri": 6,
+    "qeyd": "Zülqədə ayında",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/26-hudeybiye"
+  },
+  {
+    "id": "heraklius-mektub",
+    "basliq": "Herakliusa dəvət məktubu",
+    "miladi": 628,
+    "hicri": 7,
+    "qeyd": "Dihyə əl-Kəlbi apardı",
+    "yer": "bizans",
+    "sexsler": [
+      "heraklius"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/27-hokmdarlara-mektublar"
+  },
+  {
+    "id": "munzir-mektub",
+    "basliq": "Munzir ibn Savaya məktub",
+    "miladi": 628,
+    "hicri": 7,
+    "qeyd": "Bəhreyn hökmdarı İslamı qəbul etdi",
+    "yer": "behreyn",
+    "sexsler": [
+      "munzir-ibn-sava"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/27-hokmdarlara-mektublar"
+  },
+  {
+    "id": "hovda-mektub",
+    "basliq": "Hovda ibn Aliyə məktub",
+    "miladi": 628,
+    "hicri": 7,
+    "qeyd": "Hakimiyyətə ortaqlıq şərti rədd edildi",
+    "yer": "yemame",
+    "sexsler": [
+      "hovda-ibn-ali"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/27-hokmdarlara-mektublar"
+  },
+  {
+    "id": "xeyber",
+    "basliq": "Xeybərin fəthi",
+    "miladi": 628,
+    "hicri": 7,
+    "qeyd": "Məhərrəm ayında",
+    "yer": "medine",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/28-xeyber"
+  },
+  {
+    "id": "mute",
+    "basliq": "Mutə döyüşü",
+    "miladi": 629,
+    "hicri": 8,
+    "qeyd": "Üç min müsəlman Bizans ordusuna qarşı",
+    "yer": "sam",
+    "sexsler": [],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/29-qeza-umresi-ve-mute"
+  },
+  {
+    "id": "fetih",
+    "basliq": "Məkkənin fəthi",
+    "miladi": 630,
+    "hicri": 8,
+    "qeyd": "Ramazan ayında",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/30-mekkenin-fethi"
+  },
+  {
+    "id": "tebuk",
+    "basliq": "Təbuk səfəri",
+    "miladi": 630,
+    "hicri": 9,
+    "qeyd": "Rəcəb ayında, “çətinlik ordusu”",
+    "yer": "sam",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/32-tebuk"
+  },
+  {
+    "id": "vida",
+    "basliq": "Vida həcci",
+    "miladi": 632,
+    "hicri": 10,
+    "qeyd": "Ərəfat xütbəsi",
+    "yer": "mekke",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/34-vida-hecci"
+  },
+  {
+    "id": "vefat",
+    "basliq": "Peyğəmbər (s.a.s)-in vəfatı",
+    "miladi": 632,
+    "hicri": 11,
+    "qeyd": "Rəbiüləvvəlin 12-si, bazar ertəsi",
+    "yer": "medine",
+    "sexsler": [
+      "mehemmed"
+    ],
+    "silsile": "siyer-i-nebi",
+    "fesil": "siyer-i-nebi/35-son-gunler-ve-vefat"
+  }
 ]
