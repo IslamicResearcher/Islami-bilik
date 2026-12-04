@@ -6,7 +6,7 @@ type Settings = { theme?: string; fs?: string; lh?: string; serh?: boolean; hasi
 
 /* ---------- Oxu ayarları ---------- */
 function applySettings(s: Settings) {
-  root.dataset.theme = s.theme || root.dataset.theme || 'kagiz';
+  root.dataset.theme = s.theme || root.dataset.theme || 'cini';
   s.fs && s.fs !== 'orta' ? (root.dataset.fs = s.fs) : delete root.dataset.fs;
   s.lh && s.lh !== 'orta' ? (root.dataset.lh = s.lh) : delete root.dataset.lh;
   s.serh === false ? (root.dataset.serh = 'off') : delete root.dataset.serh;
@@ -228,3 +228,6 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   const base = (document.querySelector('link[rel=manifest]') as HTMLLinkElement | null)?.getAttribute('href')?.replace('manifest.webmanifest', '') || '/';
   navigator.serviceWorker.register(`${base}sw.js`, { scope: base }).catch(() => {});
 }
+
+/* ---------- Hərəkət qatı ---------- */
+import './motion';

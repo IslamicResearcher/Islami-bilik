@@ -1,12 +1,16 @@
 ---
-// Kolleksiya cildi: hər silsilə öz rənglərini rejimdən asılı olmayaraq saxlayır
-interface Props { vurgu: string; basliq: string; altbasliq: string; sitat?: string; href?: string; tag?: string; boyuk?: boolean }
-const { vurgu, basliq, altbasliq, sitat, href, boyuk = false } = Astro.props;
+// Kolleksiya cildi: hər silsilə öz rənglərini rejimdən asılı olmayaraq saxlayır.
+// Ulduz bölməsi silsilə səhifəsinin başlığına "uçur" (view-transition-name).
+interface Props { vurgu: string; basliq: string; altbasliq: string; sitat?: string; href?: string; id?: string }
+const { vurgu, basliq, altbasliq, sitat, href, id } = Astro.props;
 const El = href ? 'a' : 'div';
+const vt = id ? `cild-${id.replace(/[^a-z0-9-]/gi, '-')}` : undefined;
 ---
-<El class:list={['cild', `cild-${vurgu}`, { 'cild-boyuk': boyuk }]} href={href}>
-  <span class="cild-frame" aria-hidden="true"></span>
-  <svg class="cild-star" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-35-35H35V35H-35Z" /><path d="M0-49.5 49.5 0 0 49.5-49.5 0Z" /><path d="M-24-24H24V24H-24Z" /><path d="M0-34 34 0 0 34-34 0Z" /><path d="M0-12 8.5-8.5 12 0 8.5 8.5 0 12-8.5 8.5-12 0-8.5-8.5Z" /></svg>
+<El class:list={['cild', `cild-${vurgu}`]} href={href}>
+  <span class="cild-pat" aria-hidden="true"></span>
+  <span class="cild-art" aria-hidden="true" style={vt ? `view-transition-name:${vt}` : undefined}>
+    <svg viewBox="-50 -50 100 100"><path d="M0-46 13-31 32-32 31-13 46 0 31 13 32 32 13 31 0 46-13 31-32 32-31 13-46 0-31-13-32-32-13-31Z" /><path d="M0-30 8.5-20.5 21-21 20.5-8.5 30 0 20.5 8.5 21 21 8.5 20.5 0 30-8.5 20.5-21 21-20.5 8.5-30 0-20.5-8.5-21-21-8.5-20.5Z" /><circle r="8" /></svg>
+  </span>
   <span class="cild-alt">{altbasliq}</span>
   <span class="cild-ad">{basliq}</span>
   {sitat && <span class="cild-sitat">{sitat}</span>}
@@ -15,19 +19,23 @@ const El = href ? 'a' : 'div';
 <style>
   .cild {
     --bg: var(--cild-siyer-bg); --ink: var(--cild-siyer-ink); --acc: var(--cild-siyer-acc);
-    position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.3rem; min-height: 16rem; padding: 2rem 1.8rem;
-    background: var(--bg); color: var(--ink); border-radius: var(--r-m); text-decoration: none; overflow: hidden; isolation: isolate;
+    position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem; min-height: 22rem; padding: 8.5rem 1.8rem 2rem;
+    background: var(--bg); color: var(--ink); border-radius: var(--r-l); text-decoration: none; overflow: hidden; isolation: isolate;
+    box-shadow: var(--shadow-lg); transition: transform var(--t-slow) var(--ease-in);
   }
-  .cild-cahiliyye { --bg: var(--cild-cahiliyye-bg); --ink: var(--cild-cahiliyye-ink); --acc: var(--cild-cahiliyye-acc); border: 1px solid #d6c5a4; }
+  .cild-cahiliyye { --bg: var(--cild-cahiliyye-bg); --ink: var(--cild-cahiliyye-ink); --acc: var(--cild-cahiliyye-acc); }
   .cild-felsefe { --bg: var(--cild-felsefe-bg); --ink: var(--cild-felsefe-ink); --acc: var(--cild-felsefe-acc); }
-  .cild-star { position: absolute; right: -3.5rem; top: -3.5rem; width: 13rem; height: 13rem; color: var(--acc); opacity: 0.2; z-index: -1; pointer-events: none; }
-  .cild-star path { fill: none; stroke: currentColor; stroke-width: 1.2; }
-  .cild-siyer { border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent); }
-  .cild-frame { position: absolute; inset: 10px; border: 1px solid var(--acc); border-radius: 8px; opacity: 0.45; pointer-events: none; }
-  .cild-alt { font-size: 0.95rem; color: var(--acc); }
-  .cild-ad { font-family: var(--f-display); font-size: 2.3rem; font-weight: 600; line-height: 1.05; }
-  .cild-boyuk .cild-ad { font-size: clamp(2.6rem, 8vw, 4.6rem); }
-  .cild-sitat { font-family: var(--f-display); font-style: italic; font-size: 1.3rem; color: var(--acc); }
-  a.cild:hover .cild-frame { opacity: 0.9; }
+  .cild-pat { position: absolute; inset: -20%; z-index: -1; background: var(--naxis) 0 0 / 64px 64px; opacity: 0.1; transition: transform 1.2s var(--ease-in); }
+  .cild-art { position: absolute; top: 1.3rem; right: 1.3rem; width: 6.5rem; color: var(--acc); transition: transform 1.2s var(--ease-in); }
+  .cild-art svg { display: block; width: 100%; }
+  .cild-art path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .cild-art path + path { stroke-width: 1; opacity: 0.6; }
+  .cild-art circle { fill: currentColor; }
+  .cild-alt { font-size: 0.92rem; font-weight: 600; color: var(--acc); }
+  .cild-ad { font-family: var(--f-display); font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; }
+  .cild-sitat { font-family: var(--f-text); font-style: italic; font-size: 1.12rem; color: var(--acc); }
+  a.cild:hover { transform: translateY(-6px); }
+  a.cild:hover .cild-art { transform: rotate(45deg) scale(1.08); }
+  a.cild:hover .cild-pat { transform: translate(32px, 32px); }
   a.cild:focus-visible { outline-offset: 4px; }
 </style>

@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/site';
+const quick = [
+  { ad: 'Siyər-i Nəbi', href: url('silsileler/siyer-i-nebi/') },
+  { ad: 'Cahiliyyə', href: url('silsileler/cahiliyye/') },
+  { ad: 'Lüğət', href: url('lugat/') },
+  { ad: 'Xronologiya', href: url('xronologiya/') },
+  { ad: 'Xəritə', href: url('yerler/') },
+];
+---
+<dialog class="palette" id="palette" aria-label="Axtarış">
+  <div class="pal-in">
+    <form class="pal-form" role="search" data-pal-form action={url('axtaris/')}>
+      <Icon name="search" />
+      <label class="sr-only" for="pal-q">Axtarılacaq söz</label>
+      <input id="pal-q" name="q" type="search" placeholder="Mövzu, termin, şəxs, yer…" autocomplete="off" />
+      <button class="pal-esc" type="button" data-pal-close aria-label="Bağla">Esc</button>
+    </form>
+    <div class="pal-body">
+      <div class="pal-quick" data-pal-quick>
+        <p class="pal-h">Tez keçid</p>
+        <div class="pal-chips">{quick.map((q) => <a class="chip" href={q.href}>{q.ad}</a>)}</div>
+        <p class="pal-hint">“Mehemmed” yazsanız da “Məhəmməd” tapılır.</p>
+      </div>
+      <p class="pal-status" aria-live="polite" data-pal-status></p>
+      <ol class="pal-results" data-pal-results></ol>
+    </div>
+  </div>
+</dialog>
+<script>
+  import { search } from '../scripts/search';
+  const dlg = document.getElementById('palette') as HTMLDialogElement;
+  const input = dlg.querySelector('input')!;
+  const list = dlg.querySelector<HTMLOListElement>('[data-pal-results]')!;
+  const status = dlg.querySelector<HTMLElement>('[data-pal-status]')!;
+  const quick = dlg.querySelector<HTMLElement>('[data-pal-quick]')!;
+  let timer: number | undefined;
+  let token = 0;
+
+  const open = () => { if (!dlg.open) { dlg.showModal(); input.select(); } };
+  document.querySelectorAll('[data-open-search]').forEach((b) => b.addEventListener('click', open));
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    const typing = t.closest('input, textarea, select, [contenteditable]');
+    if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); open(); }
+  });
+  dlg.querySelector('[data-pal-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  async function run(q: string) {
+    const my = ++token;
+    list.innerHTML = '';
+    quick.hidden = Boolean(q.trim());
+    if (!q.trim()) { status.textContent = ''; return; }
+    status.textContent = 'Axtarılır…';
+    const hits = await search(q, 8);
+    if (my !== token) return;
+    if (!hits) { status.textContent = 'Axtarış indeksi tapılmadı. Sayt tam qurulandan sonra axtarış işləyəcək.'; return; }
+    status.textContent = hits.length ? `${hits.length} nəticə` : `“${q}” üçün nəticə tapılmadı. Daha qısa söz yoxlayın.`;
+    hits.slice(0, 8).forEach((h, i) => {
+      const li = document.createElement('li');
+      li.style.setProperty('--i', String(i));
+      li.innerHTML = `<a href="${h.url}"><span class="pr-t"></span><span class="pr-x"></span></a>`;
+      li.querySelector('.pr-t')!.textContent = h.title;
+      li.querySelector('.pr-x')!.innerHTML = h.excerpt;
+      list.appendChild(li);
+    });
+  }
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => run(input.value), 180); });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); list.querySelector<HTMLAnchorElement>('a')?.focus(); }
+  });
+  list.addEventListener('keydown', (e) => {
+    const links = [...list.querySelectorAll<HTMLAnchorElement>('a')];
+    const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); links[Math.min(i + 1, links.length - 1)]?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); i <= 0 ? input.focus() : links[i - 1].focus(); }
+  });
+</script>
+<style>
+  .palette { padding: 0; border: 0; background: transparent; width: min(40rem, calc(100vw - 1.5rem)); max-height: min(36rem, 80vh); margin: 12vh auto auto; overflow: visible; }
+  .palette::backdrop { background: rgba(8, 17, 58, 0.55); backdrop-filter: blur(6px); }
+  .palette[open] .pal-in { animation: pal-in 320ms var(--ease-in) both; }
+  .palette[open]::backdrop { animation: fade 240ms var(--ease) both; }
+  @keyframes pal-in { from { opacity: 0; transform: translateY(-14px) scale(0.97); } }
+  @keyframes fade { from { opacity: 0; } }
+  .pal-in { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-lg); overflow: hidden; }
+  .pal-form { display: flex; align-items: center; gap: 0.7rem; padding: 0.4rem 0.8rem 0.4rem 1.2rem; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .pal-form input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 1.15rem; padding: 0.9rem 0; }
+  .pal-form input::-webkit-search-cancel-button { display: none; }
+  .pal-esc { font: inherit; font-size: 0.78rem; padding: 0.25rem 0.55rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); cursor: pointer; }
+  .pal-body { padding: 1rem 1.2rem 1.2rem; max-height: calc(min(36rem, 80vh) - 4rem); overflow-y: auto; }
+  .pal-h { font-weight: 650; font-size: 0.88rem; margin: 0 0 0.6rem; color: var(--muted); }
+  .pal-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pal-hint { font-size: 0.85rem; color: var(--muted); margin: 1rem 0 0; }
+  .pal-status { font-size: 0.85rem; color: var(--muted); margin: 0; }
+  .pal-results { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+  .pal-results :global(li) { animation: res-in 360ms calc(var(--i) * 35ms) var(--ease-in) both; }
+  @keyframes res-in { from { opacity: 0; transform: translateY(8px); } }
+  .pal-results :global(a) { display: block; padding: 0.75rem 0.9rem; border-radius: 14px; text-decoration: none; color: var(--ink); outline: none; }
+  .pal-results :global(a:hover), .pal-results :global(a:focus-visible) { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .pal-results :global(.pr-t) { display: block; font-weight: 650; }
+  .pal-results :global(.pr-x) { display: block; font-size: 0.87rem; color: var(--muted); margin-top: 0.15rem; }
+  .pal-results :global(mark) { background: var(--mark); color: inherit; border-radius: 3px; }
+</style>

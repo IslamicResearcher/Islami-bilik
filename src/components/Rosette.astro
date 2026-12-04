@@ -1,0 +1,87 @@
+---
+// Səkkizqat simmetriyalı girih rozetkası. Həndəsə qurulma zamanı hesablanır,
+// cizgilər mərkəzdən çölə doğru çəkilir, sonra kaşı ləçəkləri yerinə oturur.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const P = (r: number, a: number) => [r * Math.cos(a), r * Math.sin(a)].map((v) => +v.toFixed(2));
+const D = Math.PI / 180;
+/** {n/k} ulduz çoxbucaqlısı: hər nöqtə k addım irəlidəki ilə birləşir */
+function star(n: number, k: number, r: number, rot = -90) {
+  const pts = Array.from({ length: n }, (_, i) => P(r, (rot + (360 / n) * i) * D));
+  return pts.map((p, i) => { const q = pts[(i + k) % n]; return `M${p[0]} ${p[1]}L${q[0]} ${q[1]}`; }).join('');
+}
+const circle = (r: number) => `M${r} 0A${r} ${r} 0 1 1 ${-r} 0A${r} ${r} 0 1 1 ${r} 0`;
+const spokes = (n: number, r1: number, r2: number, rot = -90) =>
+  Array.from({ length: n }, (_, i) => { const a = (rot + (360 / n) * i) * D; const p = P(r1, a), q = P(r2, a); return `M${p[0]} ${p[1]}L${q[0]} ${q[1]}`; }).join('');
+const kite = (r1: number, r2: number, r3: number, a: number, w: number) => {
+  const p = [P(r1, a * D), P(r2, (a + w) * D), P(r3, a * D), P(r2, (a - w) * D)];
+  return `M${p.map((x) => x.join(' ')).join('L')}Z`;
+};
+const layers = [
+  { d: circle(44), cls: 'thin' },
+  { d: star(8, 3, 96), cls: 'main' },
+  { d: star(8, 2, 96, -67.5), cls: 'main soft' },
+  { d: circle(150), cls: 'thin' },
+  { d: star(16, 6, 152), cls: 'main' },
+  { d: spokes(16, 152, 214, -78.75), cls: 'thin' },
+  { d: star(16, 7, 214, -78.75), cls: 'main soft' },
+  { d: circle(262), cls: 'thin' },
+  { d: star(32, 13, 262), cls: 'hair' },
+];
+const petals = Array.from({ length: 16 }, (_, i) => ({ d: kite(158, 186, 210, -90 + 22.5 * i + 11.25, 5.4), c: i % 2 ? 'p-zeferan' : 'p-firuze', i }));
+const inner = Array.from({ length: 8 }, (_, i) => ({ d: kite(46, 66, 90, -90 + 45 * i, 11), i }));
+---
+<div class:list={['rosette', cls]} data-rosette aria-hidden="true">
+  <svg viewBox="-300 -300 600 600">
+    <defs>
+      <radialGradient id="ros-glow"><stop offset="0" stop-color="#2ec4b6" stop-opacity="0.45" /><stop offset="0.6" stop-color="#1d3fa8" stop-opacity="0.15" /><stop offset="1" stop-color="#1d3fa8" stop-opacity="0" /></radialGradient>
+    </defs>
+    <circle r="300" fill="url(#ros-glow)" class="glow" />
+    <g class="spin-slow">
+      {layers.map((l, i) => <path d={l.d} class:list={['draw', l.cls]} pathLength="1" style={`--i:${i}`} />)}
+    </g>
+    <g class="petals">
+      {petals.map((p) => <path d={p.d} class:list={['petal', p.c]} style={`--i:${p.i}`} />)}
+      {inner.map((p) => <path d={p.d} class="petal p-nar" style={`--i:${p.i + 4}`} />)}
+    </g>
+    <g class="core">
+      <path d={`${star(8, 3, 26)}`} class="core-star" />
+      <circle r="7" class="core-dot" />
+    </g>
+  </svg>
+</div>
+<style>
+  .rosette { position: relative; width: 100%; aspect-ratio: 1; }
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .draw { fill: none; stroke: #cfe0ff; stroke-linecap: round; }
+  .main { stroke-width: 1.6; stroke: #e8eeff; }
+  .soft { stroke: var(--firuze); stroke-width: 1.2; }
+  .thin { stroke-width: 0.8; opacity: 0.45; }
+  .hair { stroke-width: 0.5; opacity: 0.35; stroke: var(--zeferan); }
+  .petal { transform-box: fill-box; transform-origin: center; }
+  .p-firuze { fill: var(--firuze); opacity: 0.85; }
+  .p-zeferan { fill: var(--zeferan); opacity: 0.9; }
+  .p-nar { fill: var(--nar); opacity: 0.85; }
+  .core-star { fill: none; stroke: var(--zeferan); stroke-width: 2; }
+  .core-dot { fill: var(--zeferan); }
+  .core { transform-box: fill-box; transform-origin: center; }
+
+  /* Bir dəfəlik orkestr: cizgilər çəkilir → ləçəklər oturur → mərkəz yanır */
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.5s calc(0.15s + var(--i) * 0.09s) cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+  .petal { opacity: 0; transform: scale(0.3) rotate(-45deg); animation: petal 0.7s calc(1.05s + var(--i) * 0.035s) cubic-bezier(0.05, 0.7, 0.1, 1) forwards; }
+  .core { opacity: 0; transform: scale(0.4); animation: core 0.8s 1.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+  .glow { opacity: 0; animation: glow 2.4s 0.2s ease-out forwards; }
+  /* Fon həyatı: çox yavaş fırlanma */
+  .spin-slow { transform-origin: 0 0; animation: spin 240s linear infinite; }
+  .petals { transform-origin: 0 0; animation: spin 360s linear infinite reverse; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes petal { to { opacity: var(--o, 0.88); transform: none; } }
+  @keyframes core { to { opacity: 1; transform: none; } }
+  @keyframes glow { to { opacity: 1; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .draw { stroke-dashoffset: 0; animation: none; }
+    .petal, .core, .glow { opacity: 0.88; transform: none; animation: none; }
+    .spin-slow, .petals { animation: none; }
+  }
+</style>

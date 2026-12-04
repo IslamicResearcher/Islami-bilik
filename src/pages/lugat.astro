@@ -1,4 +1,5 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { url, geriBaglantilar } from '../lib/site';
@@ -8,9 +9,8 @@ const menbeler = await getCollection('menbeler');
 const back = Object.fromEntries(await Promise.all(terms.map(async (t) => [t.id, await geriBaglantilar('lugat', t.id)])));
 ---
 <Base title="Lüğət" description="İslam elmləri və tarixində keçən terminlərin izahlı lüğəti.">
+  <PageHead title="Lüğət">Portalın bütün bölmələri üçün ortaq lüğət. Mətndə nöqtəli xəttlə göstərilən sözlərə toxunanda izah buradan gəlir.</PageHead>
   <section class="wrap-narrow head">
-    <h1>Lüğət</h1>
-    <p class="muted">Portalın bütün bölmələri üçün ortaq lüğət. Mətndə nöqtəli xəttlə göstərilən sözlərə toxunanda izah buradan gəlir.</p>
     <label class="sr-only" for="lq">Termin və ya izah üzrə axtar</label>
     <input id="lq" class="filter-input" type="search" placeholder="Termin və ya izah üzrə axtar…" autocomplete="off" />
     <p class="small muted" aria-live="polite" data-lcount>{terms.length} termin</p>
@@ -44,13 +44,13 @@ const back = Object.fromEntries(await Promise.all(terms.map(async (t) => [t.id, 
   if (location.hash) document.querySelector(location.hash)?.classList.add('is-target');
 </script>
 <style>
-  .head { padding: 3rem 0 1rem; }
+  .head { padding: 0 0 1rem; }
   .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
   .filter-input { width: 100%; font: inherit; padding: 0.8rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); margin-top: 0.5rem; }
   .terms > div { padding: 1.2rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
   .terms > div.is-target, .terms > div:target { background: var(--mark); margin-inline: -0.8rem; padding-inline: 0.8rem; border-radius: var(--r-s); }
   dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; }
-  .t-name { font-family: var(--f-display); font-size: 1.9rem; font-weight: 600; }
+  .t-name { font-family: var(--f-ui); font-size: 1.52rem; font-weight: 650; letter-spacing: -0.01em; }
   .t-tr { font-style: italic; color: var(--muted); }
   .t-ar { margin-left: auto; font-size: 1.6rem; color: var(--accent); }
   dd { margin: 0.3rem 0 0; }

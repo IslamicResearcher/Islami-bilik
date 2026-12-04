@@ -14,28 +14,36 @@ interface Props {
 }
 const p = Astro.props;
 const path = Astro.url.pathname;
+const vt = path.replace(/\/+$/, '').split('/').pop()!.replace(/[^a-z0-9-]/gi, '-');
 ---
 <Base title={p.basliq} description={p.tesvir} vurgu={p.vurgu}>
   <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
   <article class="read" data-page data-basliq={p.basliq} data-nov={p.nov}>
-    <header class="read-head wrap-narrow">
-      {p.kicker && <a class="kicker" href={p.kicker.link}>{p.kicker.ad}</a>}
-      {p.ustSetir && <p class="ust">{p.ustSetir}</p>}
-      <h1>{p.basliq}</h1>
-      {p.sitat && <p class="sitat">{p.sitat}</p>}
-      {p.tesvir && !p.sitat && <p class="lead">{p.tesvir}</p>}
-      <div class="meta">
-        <span class="tag">{p.nov}</span>
-        {p.oxuVaxti && <span><Icon name="clock" size={16} /> {p.oxuVaxti} dəq oxu</span>}
-        {p.yenilenme && <span>Son yenilənmə: <a href={tarixceLink(p.filePath)} rel="noopener">{tarixYaz(p.yenilenme)}</a></span>}
+    <header class="read-band band-top">
+      <div class="rb-pat" aria-hidden="true"></div>
+      <div class="read-head wrap-narrow">
+        {p.kicker && <a class="kicker" href={p.kicker.link}><Icon name="arrow" size={16} />{p.kicker.ad}</a>}
+        {p.ustSetir && <p class="ust">{p.ustSetir}</p>}
+        <h1 style={`view-transition-name:t-${vt}`}>{p.basliq}</h1>
+        {p.sitat && <p class="sitat">{p.sitat}</p>}
+        {p.tesvir && !p.sitat && <p class="lead">{p.tesvir}</p>}
+        <div class="meta">
+          <span class="tag">{p.nov}</span>
+          {p.oxuVaxti && <span><Icon name="clock" size={16} /> {p.oxuVaxti} dəq oxu</span>}
+          {p.yenilenme && <span>Son yenilənmə: <a href={tarixceLink(p.filePath)} rel="noopener">{tarixYaz(p.yenilenme)}</a></span>}
+        </div>
+        <div class="reader-tools">
+          <button class="chip" type="button" data-bookmark={path} data-basliq={p.basliq} data-nov={p.nov} aria-pressed="false"><Icon name="bookmark" size={16} /><span class="bm-label">Əlfəcin qoy</span></button>
+          <button class="chip" type="button" data-open-settings aria-haspopup="dialog"><Icon name="settings" size={16} />Oxu ayarları</button>
+        </div>
       </div>
-      <div class="reader-tools">
-        <button class="chip" type="button" data-bookmark={path} data-basliq={p.basliq} data-nov={p.nov} aria-pressed="false"><Icon name="bookmark" size={16} /><span class="bm-label">Əlfəcin qoy</span></button>
-        <button class="chip" type="button" data-open-settings aria-haspopup="dialog"><Icon name="settings" size={16} />Oxu ayarları</button>
-      </div>
-      {p.numune && <p class="notice">Bu səhifə portalın imkanlarını göstərən nümunədir.</p>}
-      {p.tamMetn === false && <p class="notice">Bu fəslin tam mətni hələ köçürülməyib. Hazırda yalnız qısa məlumat göstərilir.</p>}
     </header>
+    {(p.numune || p.tamMetn === false) && (
+      <div class="wrap-narrow notices">
+        {p.numune && <p class="notice">Bu səhifə portalın imkanlarını göstərən nümunədir.</p>}
+        {p.tamMetn === false && <p class="notice">Bu fəslin tam mətni hələ köçürülməyib. Hazırda yalnız qısa məlumat göstərilir.</p>}
+      </div>
+    )}
     <div class="prose" data-article data-pagefind-body>
       <slot />
       {p.body && <div class="sr-only" aria-hidden="true" data-pagefind-weight="0.3">{fold(`${p.basliq} ${p.body}`)}</div>}
@@ -65,21 +73,29 @@ const path = Astro.url.pathname;
 </Base>
 <style>
   .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50; pointer-events: none; }
-  .progress-bar { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
-  .read-head { padding-top: 3rem; }
-  .kicker { display: inline-block; font-size: 0.95rem; color: var(--accent); text-decoration: none; margin-bottom: 0.8rem; }
-  .kicker:hover { text-decoration: underline; }
-  .ust { font-family: var(--f-display); font-size: 1.5rem; color: var(--accent); margin: 0 0 0.2rem; font-variant-numeric: oldstyle-nums; }
-  h1 { font-size: var(--step-5); font-weight: 600; margin-bottom: 0.3em; }
-  .sitat { font-family: var(--f-display); font-style: italic; font-size: var(--step-1); color: var(--accent); }
-  .lead { font-size: 1.15em; color: var(--muted); }
-  .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; font-size: 0.88rem; color: var(--muted); margin-top: 1rem; }
+  .progress-bar { display: block; height: 100%; background: linear-gradient(90deg, var(--firuze), var(--zeferan)); transform-origin: left; transform: scaleX(0); }
+  .read-band { position: relative; padding: 8.5rem 0 3.2rem; background: var(--lajevard); color: #eaf0ff; overflow: hidden; isolation: isolate; }
+  .read-band::after { content: ''; position: absolute; width: 34rem; height: 34rem; right: -10rem; top: -12rem; z-index: -1; background: radial-gradient(closest-side, rgba(46, 196, 182, 0.3), transparent); }
+  :global(body[data-vurgu='cahiliyye']) .read-band { background: #5e2c10; }
+  :global(body[data-vurgu='felsefe']) .read-band { background: #241a5c; }
+  .rb-pat { position: absolute; inset: 0; z-index: -1; background: var(--naxis) 0 0 / 80px 80px; opacity: 0.07; mask-image: linear-gradient(180deg, #000, transparent); }
+  .read-head { --ink: #fff; --muted: #c3cdec; --surface: rgba(255, 255, 255, 0.08); --line: rgba(255, 255, 255, 0.22); --accent: var(--zeferan); --accent-ink: #0c1a4f; }
+  .kicker { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.92rem; font-weight: 600; color: var(--firuze); text-decoration: none; margin-bottom: 1.1rem; }
+  .kicker :global(svg) { transform: rotate(180deg); transition: transform var(--t-std) var(--ease); }
+  .kicker:hover :global(svg) { transform: rotate(180deg) translateX(4px); }
+  .ust { font-family: var(--f-display); font-size: 1.1rem; color: var(--zeferan); margin: 0 0 0.6rem; }
+  h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); font-weight: 500; letter-spacing: -0.035em; margin-bottom: 0.4em; color: #fff; }
+  .sitat { font-family: var(--f-text); font-style: italic; font-size: var(--step-1); color: var(--zeferan); }
+  .lead { font-size: 1.12em; color: #c3cdec; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; font-size: 0.88rem; color: #c3cdec; margin-top: 1.2rem; }
   .meta span { display: inline-flex; gap: 0.3rem; align-items: center; }
-  .reader-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0; }
-  .notice { margin-top: 1.2rem; padding: 0.7rem 1rem; border-radius: var(--r-s); background: var(--surface-2); font-size: 0.92rem; }
+  .meta .tag { background: rgba(46, 196, 182, 0.18); color: var(--firuze); }
+  .reader-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.4rem 0 0; }
+  .notices { margin-top: 1.6rem; }
+  .notice { margin: 0 0 0.6rem; padding: 0.8rem 1rem 0.8rem 1.1rem; border-radius: var(--r-s); background: color-mix(in srgb, var(--zeferan) 16%, var(--surface)); border-left: 4px solid var(--zeferan); font-size: 0.93rem; }
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 3rem 0 0; }
-  .pager a { display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-s); text-decoration: none; color: var(--ink); font-family: var(--f-display); font-size: 1.2rem; }
-  .pager a:hover { border-color: var(--accent); }
+  .pager a { display: flex; flex-direction: column; gap: 0.2rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); text-decoration: none; color: var(--ink); font-weight: 650; font-size: 1.05rem; transition: transform var(--t-std) var(--ease), border-color var(--t-std) var(--ease); }
+  .pager a:hover { border-color: var(--accent); transform: translateY(-3px); }
   .pager .next { text-align: right; grid-column: 2; }
   .notes-box { margin-top: 3rem; }
   .notes-box h2 { font-size: var(--step-2); margin: 0 0 0.3rem; }

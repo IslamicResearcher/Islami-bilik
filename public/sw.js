@@ -1,5 +1,5 @@
 // İslami bilik: oflayn oxu. Səhifələr əvvəlcə şəbəkədən, olmasa yaddaşdan açılır.
-const CACHE = 'islami-bilik-v1';
+const CACHE = 'islami-bilik-v2';
 const BASE = new URL(self.registration.scope).pathname;
 const CORE = [BASE, `${BASE}manifest.webmanifest`, `${BASE}favicon.svg`];
 

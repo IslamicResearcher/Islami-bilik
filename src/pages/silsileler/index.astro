@@ -1,4 +1,5 @@
 ---
+import PageHead from '../../components/PageHead.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Cild from '../../components/Cild.astro';
@@ -7,13 +8,10 @@ const list = (await getCollection('silsileler')).sort((a, b) => a.data.sira - b.
 const ch = await getCollection('fesiller');
 ---
 <Base title="Silsilələr" description="İnteraktiv kolleksiyalar: fəsillər, xəritələr, xronologiya, lüğət və fləşkartlar.">
-  <section class="wrap head">
-    <h1>Silsilələr</h1>
-    <p class="muted lead">Hər silsilə bir cilddir: fəsilləri, xəritəsi, xronologiyası və lüğəti bir yerdə. Bütün cildlər portalın ortaq lüğətinə, şəxsiyyət və yer bazasına bağlıdır.</p>
-  </section>
+  <PageHead title="Silsilələr">Hər silsilə bir cilddir: fəsilləri, xəritəsi, xronologiyası və lüğəti bir yerdə. Bütün cildlər portalın ortaq lüğətinə, şəxsiyyət və yer bazasına bağlıdır.</PageHead>
   <section class="wrap grid">
     {list.map((s) => (
-      <Cild vurgu={s.data.vurgu} basliq={s.data.basliq} altbasliq={s.data.altbasliq} sitat={s.data.sitat} href={url(`silsileler/${s.id}/`)}>
+      <Cild id={s.id} vurgu={s.data.vurgu} basliq={s.data.basliq} altbasliq={s.data.altbasliq} sitat={s.data.sitat} href={url(`silsileler/${s.id}/`)}>
         <span class="info">{s.data.tesvir}</span>
         <span class="count">{ch.filter((c) => c.data.silsile === s.id).length}{s.data.umumiFesil ? ` / ${s.data.umumiFesil}` : ''} fəsil köçürülüb</span>
       </Cild>
@@ -21,7 +19,7 @@ const ch = await getCollection('fesiller');
   </section>
 </Base>
 <style>
-  .head { padding: 3rem 0 1.5rem; }
+  .head { padding: 0 0 1.5rem; }
   .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
   .lead { max-width: 52ch; font-size: 1.1em; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.4rem; }

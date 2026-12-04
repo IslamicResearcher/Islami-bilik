@@ -11,10 +11,12 @@
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.10",
     "@astrojs/sitemap": "3.7.7",
+    "@fontsource-variable/literata": "^5.3.0",
+    "@fontsource-variable/onest": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.0",
     "@fontsource/amiri": "5.3.0",
-    "@fontsource/cormorant-garamond": "5.3.0",
-    "@fontsource/source-serif-4": "5.3.1",
     "astro": "7.4.14",
+    "motion": "^12.43.0",
     "quran-json": "3.1.2",
     "remark-directive": "4.0.0",
     "unist-util-visit": "5.2.0"

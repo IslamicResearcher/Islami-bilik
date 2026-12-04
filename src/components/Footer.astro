@@ -3,12 +3,16 @@ import { url, SITE } from '../lib/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
+  <div class="kasi-border" aria-hidden="true"></div>
   <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-big">Bilik toplamaq üçün yox, <span>bağlamaq</span> üçün.</p>
+      <a class="btn btn-gold" href={url('yollar/portalla-tanisliq/')}>Portalla tanış ol</a>
+    </div>
     <div class="foot-grid">
       <div class="foot-about">
-        <p class="foot-name">{SITE.ad}</p>
-        <p class="muted">Bilik toplamaq üçün yox, bağlamaq üçün qurulmuş kitabxana. Hər termin, şəxs və yer bir-birinə bağlıdır.</p>
-        <a class="btn btn-small btn-ghost" href={url('yollar/portalla-tanisliq/')}>Portalla tanış ol</a>
+        <p class="foot-name">İslami <b>bilik</b></p>
+        <p>Azərbaycan dilində açıq kitabxana. Hər termin, şəxs və yer bir-birinə bağlıdır.</p>
       </div>
       <nav aria-label="Oxu">
         <p class="foot-h">Oxu</p>
@@ -35,23 +39,29 @@ const year = new Date().getFullYear();
         <a href={SITE.repo} rel="noopener">Mənbə kodu</a>
       </nav>
     </div>
-    <p class="foot-legal small muted">
-      Qurani-Kərim mətni: The Noble Qur'an Encyclopedia (QuranEnc), quran-json paketi vasitəsilə, CC-BY-4.0. Şriftlər: Cormorant Garamond, Source Serif 4, Amiri (SIL Open Font License). {year}
+    <p class="foot-legal">
+      Qurani-Kərim mətni: The Noble Qur'an Encyclopedia (QuranEnc), quran-json paketi vasitəsilə, CC-BY-4.0. Şriftlər: Unbounded, Onest, Literata, Amiri (SIL Open Font License). {year}
     </p>
   </div>
 </footer>
 <style>
-  .site-footer { margin-top: 5rem; padding: 3rem 0 2rem; border-top: 1px solid var(--line); background: var(--surface); position: relative; }
-  .site-footer::before { content: ''; position: absolute; left: 50%; top: -9px; width: 120px; height: 18px; transform: translateX(-50%); background: var(--surface) var(--girih) center / 120px 18px no-repeat; }
-  .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 2rem; }
-  .foot-name { font-family: var(--f-display); font-size: 1.6rem; font-weight: 600; margin: 0 0 0.4rem; }
-  .foot-about p { max-width: 30ch; }
-  .foot-h { font-weight: 600; margin: 0 0 0.6rem; }
-  nav a { display: block; color: var(--muted); text-decoration: none; padding: 0.25rem 0; font-size: 0.95rem; }
-  nav a:hover { color: var(--accent); text-decoration: underline; }
-  .foot-legal { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .site-footer { position: relative; margin-top: 6rem; padding: 0 0 2rem; background: var(--lajevard); color: #c3cdec; overflow: hidden; isolation: isolate; }
+  .site-footer::before { content: ''; position: absolute; inset: 0; background: var(--naxis) 0 0 / 80px 80px; opacity: 0.05; z-index: -1; }
+  .kasi-border {
+    height: 28px; margin-bottom: 4rem; background: var(--lajevard-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 17 11 26 14 17 17 14 26 11 17 2 14 11 11Z' fill='%232ec4b6'/%3E%3Ccircle cx='14' cy='14' r='3' fill='%23f2b33d'/%3E%3Cpath d='M0 0h3L0 3zM28 0h-3l3 3zM0 28h3l-3-3zM28 28h-3l3-3z' fill='%23d0414f'/%3E%3C/svg%3E") 0 0 / 28px 28px repeat-x;
+  }
+  .foot-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+  .foot-big { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.7rem, 4.5vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; color: #fff; margin: 0; max-width: 18ch; }
+  .foot-big span { color: var(--firuze); }
+  .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 2rem; padding-top: 2.5rem; }
+  .foot-name { font-family: var(--f-display); font-size: 1.2rem; color: #fff; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .foot-about p:last-child { max-width: 30ch; }
+  .foot-h { font-weight: 650; color: #fff; margin: 0 0 0.7rem; }
+  nav a { display: block; width: fit-content; color: #c3cdec; text-decoration: none; padding: 0.28rem 0; font-size: 0.95rem; transition: color var(--t-quick) var(--ease), transform var(--t-quick) var(--ease); }
+  nav a:hover { color: var(--zeferan); transform: translateX(4px); }
+  .foot-legal { margin: 3rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.82rem; color: #8f9bc4; }
   @media (max-width: 920px) {
-    .site-footer { padding-bottom: 6rem; }
+    .site-footer { padding-bottom: 7rem; }
     .foot-grid { grid-template-columns: 1fr 1fr; }
     .foot-about { grid-column: 1 / -1; }
   }

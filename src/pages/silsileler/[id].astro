@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Cild from '../../components/Cild.astro';
 import Icon from '../../components/Icon.astro';
 import MapView from '../../components/MapView.astro';
 import Timeline from '../../components/Timeline.astro';
@@ -31,20 +30,29 @@ const TABS: Record<string, { ad: string; icon: string }> = {
 const tabs = d.aletler.filter((t) => TABS[t]);
 ---
 <Base title={d.basliq} description={d.tesvir} vurgu={d.vurgu}>
-  <section class="wrap top">
-    <Cild vurgu={d.vurgu} basliq={d.basliq} altbasliq={d.altbasliq} sitat={d.sitat} boyuk>
-      <span class="cild-desc">{d.tesvir}</span>
-    </Cild>
-    {ch.length > 0 && (
-      <div class="progress-box">
-        <span class="small muted">Ümumi tərəqqi</span>
-        <span class="pb-row"><strong data-done-count={paths.join('|')} data-total={String(d.umumiFesil ?? ch.length)}>0 / {d.umumiFesil ?? ch.length}</strong> fəsil oxunub</span>
-        <span class="meter" aria-hidden="true"><span></span></span>
-        {d.umumiFesil && <span class="small muted">Portala köçürülən fəsillər: {ch.length} / {d.umumiFesil}</span>}
+  <section class:list={['s-hero band-top', `s-${d.vurgu}`]}>
+    <div class="s-pat" aria-hidden="true"></div>
+    <div class="wrap s-in">
+      <div class="s-text">
+        <a class="s-kicker" href={url('silsileler/')}>Silsilələr</a>
+        <p class="s-alt">{d.altbasliq}</p>
+        <h1>{d.basliq}</h1>
+        {d.sitat && <p class="s-sitat">{d.sitat}</p>}
+        <p class="s-desc">{d.tesvir}</p>
+        {ch.length > 0 && (
+          <div class="progress-box">
+            <span class="pb-row"><strong data-done-count={paths.join('|')} data-total={String(d.umumiFesil ?? ch.length)}>0 / {d.umumiFesil ?? ch.length}</strong> fəsil oxunub</span>
+            <span class="meter" aria-hidden="true"><span></span></span>
+            {d.umumiFesil && <span class="pb-sub">Portala köçürülən fəsillər: {ch.length} / {d.umumiFesil}</span>}
+          </div>
+        )}
       </div>
-    )}
-    <div class="about small muted" data-pagefind-body><Content /></div>
+      <div class="s-art" aria-hidden="true" style={`view-transition-name:cild-${e.id.replace(/[^a-z0-9-]/gi, '-')}`}>
+        <svg viewBox="-50 -50 100 100"><path d="M0-46 13-31 32-32 31-13 46 0 31 13 32 32 13 31 0 46-13 31-32 32-31 13-46 0-31-13-32-32-13-31Z" /><path d="M0-30 8.5-20.5 21-21 20.5-8.5 30 0 20.5 8.5 21 21 8.5 20.5 0 30-8.5 20.5-21 21-20.5 8.5-30 0-20.5-8.5-21-21-8.5-20.5Z" /><circle r="8" /></svg>
+      </div>
+    </div>
   </section>
+  <section class="wrap about" data-pagefind-body><Content /></section>
 
   <section class="wrap" data-tabs>
     <div class="tabs" role="tablist" aria-label="Silsilə bölmələri">
@@ -71,7 +79,7 @@ const tabs = d.aletler.filter((t) => TABS[t]);
                 <span class="ch-year">{c.data.il ?? ''}</span>
                 <div class="ch-body">
                   <p class="ch-meta small"><span>Fəsil {c.data.sira}</span>{c.data.dovr && <span>{c.data.dovr}</span>}<span class="ch-done">Oxunub</span></p>
-                  <h3><a href={paths[i]}>{c.data.basliq}</a></h3>
+                  <h3><a href={paths[i]} style={`view-transition-name:t-${c.id.split("/").pop()!.replace(/[^a-z0-9-]/gi, "-")}`}>{c.data.basliq}</a></h3>
                   {c.data.sitat && <p class="ch-quote">{c.data.sitat}</p>}
                 </div>
                 <button type="button" class="icon-btn bm" data-bookmark={paths[i]} data-basliq={c.data.basliq} data-nov={`Fəsil ${c.data.sira}`} aria-pressed="false" aria-label={`${c.data.basliq}: əlfəcin`}><Icon name="bookmark" size={18} /></button>
@@ -158,33 +166,52 @@ const tabs = d.aletler.filter((t) => TABS[t]);
   }));
 </script>
 <style>
-  .top { padding-top: 2rem; display: grid; gap: 1.2rem; }
-  .cild-desc { max-width: 52ch; font-size: 1.05rem; opacity: 0.88; margin-top: 0.6rem; }
-  .progress-box { display: grid; gap: 0.4rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
-  .pb-row strong { font-family: var(--f-display); font-size: 1.6rem; color: var(--accent); }
-  .meter { display: block; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-  .meter span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.5s; }
-  .about :global(p) { margin: 0; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2.5rem 0 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  .s-hero { --sb: var(--cild-siyer-bg); --si: var(--cild-siyer-ink); --sa: var(--cild-siyer-acc); position: relative; padding: 8.5rem 0 3.5rem; background: var(--sb); color: var(--si); overflow: hidden; isolation: isolate; }
+  .s-cahiliyye { --sb: var(--cild-cahiliyye-bg); --si: var(--cild-cahiliyye-ink); --sa: var(--cild-cahiliyye-acc); }
+  .s-felsefe { --sb: var(--cild-felsefe-bg); --si: var(--cild-felsefe-ink); --sa: var(--cild-felsefe-acc); }
+  .s-pat { position: absolute; inset: 0; z-index: -1; background: var(--naxis) 0 0 / 72px 72px; opacity: 0.1; mask-image: linear-gradient(90deg, transparent, #000 70%); }
+  .s-in { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); gap: 2rem; align-items: center; }
+  .s-kicker { display: inline-flex; gap: 0.4rem; font-weight: 600; font-size: 0.92rem; color: var(--sa); text-decoration: none; margin-bottom: 1rem; }
+  .s-kicker::before { content: '←'; transition: transform var(--t-std) var(--ease); }
+  .s-kicker:hover::before { transform: translateX(-4px); }
+  .s-alt { font-weight: 600; color: var(--sa); margin: 0 0 0.4rem; }
+  .s-hero h1 { color: inherit; font-size: clamp(2.2rem, 6.4vw, 4.4rem); letter-spacing: -0.045em; margin-bottom: 0.3em; }
+  .s-sitat { font-family: var(--f-text); font-style: italic; font-size: 1.3rem; color: var(--sa); margin-bottom: 0.6rem; }
+  .s-desc { max-width: 54ch; opacity: 0.88; font-size: 1.05rem; }
+  .s-art { justify-self: center; width: min(100%, 20rem); color: var(--sa); }
+  .s-art svg { display: block; width: 100%; animation: s-spin 90s linear infinite; }
+  .s-art path { fill: none; stroke: currentColor; stroke-width: 1.4; }
+  .s-art path + path { stroke-width: 1; opacity: 0.6; }
+  .s-art circle { fill: currentColor; }
+  @keyframes s-spin { to { transform: rotate(360deg); } }
+  .progress-box { display: grid; gap: 0.5rem; max-width: 30rem; margin-top: 1.6rem; padding: 1.1rem 1.2rem; border: 1px solid color-mix(in srgb, var(--si) 22%, transparent); border-radius: var(--r-m); background: color-mix(in srgb, var(--si) 7%, transparent); }
+  .pb-row strong { font-family: var(--f-display); font-size: 1.6rem; font-weight: 500; color: var(--sa); }
+  .pb-sub { font-size: 0.86rem; opacity: 0.75; }
+  .meter { display: block; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--si) 18%, transparent); overflow: hidden; }
+  .meter span { display: block; height: 100%; width: 0; background: var(--sa); transition: width 0.8s var(--ease-in); }
+  .about { margin-top: 2rem; color: var(--muted); }
+  .about :global(p) { margin: 0; max-width: 70ch; }
+  @media (max-width: 760px) { .s-in { grid-template-columns: 1fr; } .s-art { order: -1; width: 8rem; justify-self: start; margin-bottom: -1rem; } }
+  .tabs { position: sticky; top: 84px; z-index: 5; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 1.5rem; padding-top: 0.6rem; background: var(--bg); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
   .panel h2 { margin-top: 0.5rem; }
   .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
   .chapters { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .chapters li { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1.2rem; align-items: start; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
-  .ch-year { font-family: var(--f-display); font-size: 2.6rem; line-height: 1; color: var(--accent); font-variant-numeric: oldstyle-nums; }
+  .chapters li { transition: background var(--t-std) var(--ease), padding var(--t-std) var(--ease); display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1.2rem; align-items: start; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .ch-year { font-family: var(--f-display); font-size: 2.2rem; font-weight: 400; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
   .ch-meta { display: flex; gap: 0.9rem; color: var(--muted); margin: 0 0 0.2rem; }
   .ch-done { display: none; color: var(--c-felsefe); }
   .is-done .ch-done { display: inline; }
-  .ch-body h3 { margin: 0; font-size: 1.75rem; }
+  .ch-body h3 { margin: 0; font-size: 1.4rem; }
   .ch-body h3 a { color: var(--ink); text-decoration: none; }
   .ch-body h3 a:hover { color: var(--accent); text-decoration: underline; }
-  .ch-quote { font-family: var(--f-display); font-style: italic; font-size: 1.2rem; color: var(--accent); margin: 0.3rem 0 0; }
+  .ch-quote { font-family: var(--f-text); font-style: italic; font-size: 1.2rem; color: var(--accent); margin: 0.3rem 0 0; }
   .pending { margin-top: 1rem; }
   .people { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
   .people a { display: flex; flex-direction: column; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: var(--r-s); text-decoration: none; color: var(--ink); }
   .people a:hover { border-color: var(--accent); }
-  .people strong { font-family: var(--f-display); font-size: 1.3rem; }
+  .people strong { font-size: 1.1rem; font-weight: 650; }
   .terms div { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
-  .terms dt { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--f-display); font-size: 1.4rem; font-weight: 600; }
+  .terms dt { display: flex; justify-content: space-between; gap: 1rem; font-size: 1.2rem; font-weight: 650; }
   .terms dt [lang='ar'] { color: var(--accent); font-weight: 400; }
   .terms dd { margin: 0.2rem 0 0; }
   .empty { padding: 1.5rem; border: 1px dashed var(--line); border-radius: var(--r-s); }

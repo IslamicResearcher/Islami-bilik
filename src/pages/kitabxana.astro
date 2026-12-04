@@ -1,4 +1,5 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import { hamisi, KATEQORIYALAR, tarixYaz } from '../lib/site';
 const all = (await hamisi()).sort((a, b) => (+(b.tarix ?? 0)) - (+(a.tarix ?? 0)));
@@ -6,9 +7,8 @@ const novler = ['Məqalə', 'Kitab', 'Fəsil', 'Silsilə', 'Qeyd', 'Sual'].filte
 const kats = KATEQORIYALAR.filter((k) => all.some((x) => x.kateqoriya === k));
 ---
 <Base title="Kitabxana" description="Portaldakı bütün məqalələr, kitablar, fəsillər, silsilələr və qeydlər.">
+  <PageHead title="Kitabxana">Bütün məzmun bir yerdə. Növə və ya mövzuya görə süzün.</PageHead>
   <section class="wrap head">
-    <h1>Kitabxana</h1>
-    <p class="muted lead">Bütün məzmun bir yerdə. Növə və ya mövzuya görə süzün.</p>
     <div class="filters" role="group" aria-label="Növ">
       <button type="button" class="chip" aria-pressed="true" data-f-nov="">Bütün növlər</button>
       {novler.map((n) => <button type="button" class="chip" aria-pressed="false" data-f-nov={n}>{n}</button>)}
@@ -17,7 +17,7 @@ const kats = KATEQORIYALAR.filter((k) => all.some((x) => x.kateqoriya === k));
       <button type="button" class="chip" aria-pressed="true" data-f-kat="">Bütün mövzular</button>
       {kats.map((k) => <button type="button" class="chip" aria-pressed="false" data-f-kat={k}>{k}</button>)}
     </div>
-    <p class="small muted" aria-live="polite" data-count>{all.length} nəticə</p>
+    <p class="small muted" style="margin-top:1rem" aria-live="polite" data-count>{all.length} nəticə</p>
   </section>
   <section class="wrap">
     <ul class="list">
@@ -55,17 +55,25 @@ const kats = KATEQORIYALAR.filter((k) => all.some((x) => x.kateqoriya === k));
   apply();
 </script>
 <style>
-  .head { padding: 3rem 0 1rem; }
+  .head { padding: 0 0 1rem; }
   .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
   .lead { font-size: 1.1em; }
   .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
-  .list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  .list li { display: grid; grid-template-columns: 6rem 1fr auto; gap: 1.2rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
-  .l-type { font-size: 0.85rem; color: var(--accent); }
-  .list a { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 0.15rem; }
-  .l-title { font-family: var(--f-display); font-size: 1.55rem; font-weight: 600; line-height: 1.15; }
+  .list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1rem; }
+  .list li { --k: var(--k-portal); position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.3rem 1.3rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; transition: transform var(--t-std) var(--ease), box-shadow var(--t-std) var(--ease), border-color var(--t-std) var(--ease); }
+  .list li::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--k); }
+  .list li::after { content: ''; position: absolute; right: -36px; top: -36px; width: 110px; height: 110px; background: var(--k); opacity: 0.08; transform: rotate(45deg); border-radius: 14px; transition: transform var(--t-slow) var(--ease-in), opacity var(--t-std) var(--ease); }
+  .list li:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--k) 45%, var(--line)); }
+  .list li:hover::after { transform: rotate(90deg) scale(1.15); opacity: 0.16; }
+  .list li[data-kat='Siyər'] { --k: var(--k-siyer); } .list li[data-kat='Tarix'] { --k: var(--k-tarix); } .list li[data-kat='Fəlsəfə'] { --k: var(--k-felsefe); }
+  .list li[data-kat='Əqidə'] { --k: var(--k-eqide); } .list li[data-kat='Fiqh'] { --k: var(--k-fiqh); } .list li[data-kat='Təfsir'] { --k: var(--k-tefsir); } .list li[data-kat='Hədis'] { --k: var(--k-hedis); } .list li[data-kat='Əxlaq'] { --k: var(--k-exlaq); }
+  .l-type { align-self: flex-start; font-size: 0.78rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; color: var(--k); background: color-mix(in srgb, var(--k) 12%, transparent); }
+  :global([data-theme='gece']) .l-type { color: #fff; background: color-mix(in srgb, var(--k) 55%, transparent); }
+  .list a { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+  .list a::after { content: ''; position: absolute; inset: 0; }
+  .l-title { font-size: 1.15rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
   .list a:hover .l-title { color: var(--accent); }
-  .l-desc { font-size: 0.95rem; }
+  .l-desc { font-size: 0.93rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .l-meta { padding-top: 0.6rem; border-top: 1px solid var(--line); }
   .empty { padding: 1.5rem; border: 1px dashed var(--line); border-radius: var(--r-s); margin-top: 1rem; }
-  @media (max-width: 640px) { .list li { grid-template-columns: 1fr; gap: 0.2rem; } }
 </style>

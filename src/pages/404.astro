@@ -1,11 +1,11 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/site';
 ---
 <Base title="Səhifə tapılmadı" noindex>
+  <PageHead title="Bu səhifə tapılmadı">Ünvan dəyişmiş və ya səhv yazılmış ola bilər. Axtardığınızı aşağıdan tapmağa çalışın.</PageHead>
   <section class="wrap-narrow page">
-    <h1>Bu səhifə tapılmadı</h1>
-    <p class="lead">Ünvan dəyişmiş və ya səhv yazılmış ola bilər. Axtardığınızı aşağıdan tapmağa çalışın.</p>
     <form action={url('axtaris/')} class="sform" role="search">
       <label class="sr-only" for="q404">Axtarış</label>
       <input id="q404" name="q" type="search" placeholder="Nə axtarırdınız?" />

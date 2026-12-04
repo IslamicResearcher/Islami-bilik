@@ -7,23 +7,34 @@ const nav = [
   { href: url('silsileler/'), ad: 'Silsilələr' },
   { href: url('qeydler/'), ad: 'Düşüncə dəftəri' },
   { href: url('lugat/'), ad: 'Lüğət' },
-  { href: url('yerler/'), ad: 'Xəritə' },
+  { href: url('xronologiya/'), ad: 'Xronologiya' },
 ];
 const cur = (h: string) => (path.startsWith(h) ? 'page' : undefined);
 ---
-<header class="site-header">
-  <div class="wrap header-in">
+<header class="site-header" data-header>
+  <div class="header-in">
     <a class="brand" href={url()} aria-label={`${SITE.ad}: ana səhifə`}>
-      <svg class="brand-mark" viewBox="0 0 40 44" aria-hidden="true"><path d="M6 43V19C6 9 12.5 3 20 1c7.5 2 14 8 14 18v24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.5 43V22a7.5 7.5 0 0 1 15 0v21" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 12.5l1.4 2 2.4-.7-.7 2.4 2 1.4-2 1.4.7 2.4-2.4-.7-1.4 2-1.4-2-2.4.7.7-2.4-2-1.4 2-1.4-.7-2.4 2.4.7z" fill="currentColor"/></svg>
-      <span class="brand-name">{SITE.ad}</span>
+      <svg class="brand-mark" viewBox="-20 -20 40 40" aria-hidden="true">
+        <rect x="-13" y="-13" width="26" height="26" rx="3" class="bm-a" />
+        <rect x="-13" y="-13" width="26" height="26" rx="3" class="bm-b" transform="rotate(45)" />
+        <circle r="4.2" class="bm-c" />
+      </svg>
+      <span class="brand-name">İslami <b>bilik</b></span>
     </a>
-    <nav class="main-nav" aria-label="Əsas bölmələr">
+    <nav class="main-nav" aria-label="Əsas bölmələr" data-nav>
+      <span class="nav-ind" aria-hidden="true" data-nav-ind></span>
       {nav.map((n) => <a href={n.href} aria-current={cur(n.href)}>{n.ad}</a>)}
     </nav>
     <div class="header-tools">
-      <a class="icon-btn" href={url('axtaris/')} aria-label="Axtarış"><Icon name="search" /></a>
-      <a class="icon-btn hide-mobile" href={url('refim/')} aria-label="Rəfim: əlfəcinlər və tərəqqi"><Icon name="shelf" /></a>
-      <button class="icon-btn" type="button" data-open-settings aria-label="Oxu ayarları" aria-haspopup="dialog"><Icon name="settings" /></button>
+      <button class="search-trigger" type="button" data-open-search aria-label="Axtarış (klaviaturada / düyməsi)">
+        <Icon name="search" size={18} /><span class="st-text">Axtar</span><kbd>/</kbd>
+      </button>
+      <button class="h-btn" type="button" data-theme-toggle aria-label="Gecə və gündüz rejimini dəyiş">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" /></svg>
+      </button>
+      <a class="h-btn hide-mobile" href={url('refim/')} aria-label="Rəfim: əlfəcinlər və tərəqqi"><Icon name="shelf" size={20} /></a>
+      <button class="h-btn" type="button" data-open-settings aria-label="Oxu ayarları" aria-haspopup="dialog"><Icon name="settings" size={20} /></button>
     </div>
   </div>
 </header>
@@ -35,24 +46,64 @@ const cur = (h: string) => (path.startsWith(h) ? 'page' : undefined);
   <a href={url('refim/')} aria-current={cur(url('refim/'))}><Icon name="shelf" /><span>Rəfim</span></a>
 </nav>
 <style>
-  .site-header { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .header-in { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
-  .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; }
-  .brand-mark { width: 28px; height: 31px; color: var(--accent); }
-  .brand-name { font-family: var(--f-display); font-size: 1.45rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
-  .main-nav { display: flex; gap: 1.4rem; margin-inline: auto; }
-  .main-nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
-  .main-nav a:hover, .main-nav a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--accent); }
-  .header-tools { display: flex; gap: 0.5rem; margin-left: auto; }
-  .main-nav + .header-tools { margin-left: 0; }
-  .bottom-nav { display: none; }
-  @media (max-width: 920px) {
-    .main-nav, .hide-mobile { display: none; }
-    .bottom-nav {
-      display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0 0; z-index: 40;
-      background: var(--surface); border-top: 1px solid var(--line); padding: 0.3rem 0 calc(0.3rem + env(safe-area-inset-bottom));
-    }
-    .bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.35rem 0; color: var(--muted); text-decoration: none; font-size: 0.72rem; min-height: 48px; }
-    .bottom-nav a[aria-current='page'] { color: var(--accent); }
+  .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; padding: 12px var(--gutter) 0; pointer-events: none; }
+  .header-in {
+    pointer-events: auto; width: min(76rem, 100%); margin-inline: auto; display: flex; align-items: center; gap: 1rem;
+    min-height: 60px; padding: 0 0.5rem 0 1rem; border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 78%, transparent); border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: var(--shadow); color: var(--ink);
+    transition: background var(--t-std) var(--ease), border-color var(--t-std) var(--ease), box-shadow var(--t-std) var(--ease), color var(--t-std) var(--ease);
   }
+  /* Tünd zolaqlı səhifələrin üstündə: şəffaf və açıq rəngli */
+  :global(body:has(.band-top)) .site-header:not(.is-scrolled) .header-in {
+    background: rgba(12, 26, 79, 0.25); border-color: rgba(255, 255, 255, 0.14); box-shadow: none; color: #fff;
+    --surface: rgba(255, 255, 255, 0.08); --line: rgba(255, 255, 255, 0.2); --ink: #fff; --muted: #c9d3f2; --accent: var(--zeferan);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; flex: none; }
+  .brand-mark { width: 34px; height: 34px; transition: transform var(--t-slow) var(--ease-in); }
+  .brand:hover .brand-mark { transform: rotate(45deg); }
+  .bm-a { fill: var(--firuze); }
+  .bm-b { fill: var(--lajevard-3); mix-blend-mode: multiply; }
+  :global([data-theme='gece']) .bm-b { mix-blend-mode: screen; fill: var(--lajevard-2); }
+  .bm-c { fill: var(--zeferan); }
+  .brand-name { font-family: var(--f-display); font-size: 1.02rem; font-weight: 400; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand-name b { font-weight: 650; }
+  .main-nav { position: relative; display: flex; gap: 0.2rem; margin-inline: auto; }
+  .main-nav a { position: relative; z-index: 1; color: var(--muted); text-decoration: none; font-size: 0.93rem; font-weight: 500; padding: 0.5rem 0.85rem; border-radius: 999px; transition: color var(--t-quick) var(--ease); }
+  .main-nav a:hover, .main-nav a[aria-current='page'] { color: var(--ink); }
+  .main-nav a[aria-current='page']::after { content: ''; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; background: var(--zeferan); transform: translateX(-50%) rotate(45deg); }
+  .nav-ind { position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); opacity: 0; transition: transform var(--t-std) var(--ease), width var(--t-std) var(--ease), opacity var(--t-quick) var(--ease); }
+  .header-tools { display: flex; align-items: center; gap: 0.35rem; margin-left: auto; }
+  .main-nav + .header-tools { margin-left: 0; }
+  .search-trigger {
+    display: inline-flex; align-items: center; gap: 0.5rem; height: 44px; padding: 0 0.6rem 0 0.9rem; border-radius: 999px; font: inherit; font-size: 0.9rem;
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; transition: border-color var(--t-quick) var(--ease), color var(--t-quick) var(--ease);
+  }
+  .search-trigger:hover { border-color: var(--accent); color: var(--ink); }
+  kbd { font: inherit; font-size: 0.78rem; min-width: 1.6rem; padding: 0.05rem 0.4rem; border-radius: 6px; border: 1px solid var(--line); text-align: center; }
+  .h-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: inherit; cursor: pointer; transition: background var(--t-quick) var(--ease), transform var(--t-std) var(--ease-in); }
+  .h-btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .h-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  [data-theme-toggle] .moon { display: none; }
+  :global([data-theme='gece']) [data-theme-toggle] .moon { display: block; }
+  :global([data-theme='gece']) [data-theme-toggle] .sun { display: none; }
+  [data-theme-toggle]:active { transform: rotate(90deg) scale(0.9); }
+  .bottom-nav { display: none; }
+  @media (max-width: 1020px) {
+    .main-nav { display: none; }
+    .header-tools { margin-left: auto; }
+  }
+  @media (max-width: 920px) {
+    .hide-mobile, .st-text, kbd { display: none; }
+    .search-trigger { width: 44px; padding: 0; justify-content: center; }
+    .bottom-nav {
+      display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 10px calc(10px + env(safe-area-inset-bottom)) 10px; z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line); border-radius: 22px; padding: 0.25rem; box-shadow: var(--shadow-lg);
+    }
+    .bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.35rem 0; color: var(--muted); text-decoration: none; font-size: 0.7rem; font-weight: 500; min-height: 50px; border-radius: 16px; transition: background var(--t-quick) var(--ease), color var(--t-quick) var(--ease); }
+    .bottom-nav a[aria-current='page'] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  }
+  @media (max-width: 380px) { .brand-name { font-size: 0.9rem; } }
 </style>

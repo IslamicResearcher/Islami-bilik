@@ -1,9 +1,10 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Axtarış" description="Portalda axtarış: Azərbaycan hərflərinə və müxtəlif yazılışlara həssas.">
+  <PageHead title="Axtarış"></PageHead>
   <section class="wrap-narrow head">
-    <h1>Axtarış</h1>
     <form class="sform" role="search" data-search-form>
       <label class="sr-only" for="q">Axtarılacaq söz</label>
       <input id="q" name="q" type="search" placeholder="Mövzu, termin, şəxs və ya yer…" autocomplete="off" />
@@ -59,12 +60,12 @@ import Base from '../layouts/Base.astro';
   if (q0) { input.value = q0; run(q0); } else input.focus();
 </script>
 <style>
-  .head { padding: 3rem 0 1rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.3em; }
+  .head { padding: 0 0 1rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.3em; }
   .sform { display: flex; gap: 0.5rem; }
   .sform input { flex: 1; min-width: 0; font: inherit; font-size: 1.1rem; padding: 0.8rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
   .results { list-style: none; padding: 0; }
   .results :global(li) { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .results :global(.r-title) { font-family: var(--f-display); font-size: 1.5rem; font-weight: 600; }
+  .results :global(.r-title) { font-family: var(--f-ui); font-size: 1.2rem; font-weight: 650; letter-spacing: -0.01em; }
   .results :global(.r-ex) { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
   .results :global(mark) { background: var(--mark); color: inherit; }
 </style>

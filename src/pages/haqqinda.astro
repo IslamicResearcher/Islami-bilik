@@ -1,11 +1,11 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import { url, SITE } from '../lib/site';
 ---
 <Base title="Haqqında" description="İslami bilik portalı nədir və necə qurulub.">
+  <PageHead title="Haqqında">İslami bilik Azərbaycan dilində İslam elmləri, tarixi və fəlsəfi düşüncə üzrə bir portaldır. Məqsəd bilik toplamaq deyil, bilikləri bir-birinə bağlamaqdır.</PageHead>
   <article class="wrap-narrow page" data-pagefind-body>
-    <h1>Haqqında</h1>
-    <p class="lead">İslami bilik Azərbaycan dilində İslam elmləri, tarixi və fəlsəfi düşüncə üzrə bir portaldır. Məqsəd bilik toplamaq deyil, bilikləri bir-birinə bağlamaqdır.</p>
     <h2>Portalda nə var</h2>
     <ul>
       <li><a href={url('kitabxana/')}>Kitabxana</a>: məqalələr, kitablar və fəsillər.</li>

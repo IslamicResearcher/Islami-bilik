@@ -1,12 +1,10 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 ---
 <Base title="Rəfim" description="Əlfəcinləriniz, oxu tərəqqiniz, qeydləriniz və nişanlarınız." noindex>
-  <section class="wrap-narrow head">
-    <h1>Rəfim</h1>
-    <p class="muted">Bu bölmədəki hər şey yalnız sizin brauzerinizdə saxlanılır. Başqa cihaza keçmək üçün məlumatı yükləyib orada geri yükləyə bilərsiniz.</p>
-  </section>
+  <PageHead title="Rəfim">Bu bölmədəki hər şey yalnız sizin brauzerinizdə saxlanılır. Başqa cihaza keçmək üçün məlumatı yükləyib orada geri yükləyə bilərsiniz.</PageHead>
   <section class="wrap-narrow">
     <h2>Davam edən oxular</h2>
     <ul class="rlist" data-list="progress"></ul>
@@ -93,11 +91,11 @@ import Icon from '../components/Icon.astro';
   render();
 </script>
 <style>
-  .head { padding: 3rem 0 0.5rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
+  .head { padding: 0 0 0.5rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
   h2 { font-size: var(--step-2); }
   .rlist { list-style: none; padding: 0; margin: 0; }
   .rlist :global(li) { display: flex; flex-direction: column; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
-  .rlist :global(a) { font-family: var(--f-display); font-size: 1.35rem; font-weight: 600; text-decoration: none; }
+  .rlist :global(a) { font-family: var(--f-ui); font-size: 1.08rem; font-weight: 650; letter-spacing: -0.01em; text-decoration: none; }
   .empty { padding: 1rem 1.2rem; border: 1px dashed var(--line); border-radius: var(--r-s); color: var(--muted); }
   .badges { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.6rem; }
   .badges :global(li) { display: flex; flex-direction: column; padding: 0.9rem 1rem; border: 1px dashed var(--line); border-radius: var(--r-s); opacity: 0.55; }

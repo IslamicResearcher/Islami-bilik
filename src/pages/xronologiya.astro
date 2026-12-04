@@ -1,4 +1,5 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
@@ -9,10 +10,7 @@ const sexs = await getCollection('sexsiyyetler');
 const today = hadiseler.filter((h) => h.data.hicriAy && h.data.hicriGun).map((h) => ({ id: h.id, basliq: h.data.basliq, ay: h.data.hicriAy, gun: h.data.hicriGun, il: h.data.miladi }));
 ---
 <Base title="Xronologiya" description="Portaldakı hadisələrin ortaq xronologiyası, hicri təqvim və tarix çevirici.">
-  <section class="wrap head">
-    <h1>Xronologiya</h1>
-    <p class="muted">Bütün silsilələrin hadisələri bir zaman xəttində. Tarixlər miladi və hicri təqvimlə göstərilir.</p>
-  </section>
+  <PageHead title="Xronologiya">Bütün silsilələrin hadisələri bir zaman xəttində. Tarixlər miladi və hicri təqvimlə göstərilir.</PageHead>
   <section class="wrap cols">
     <div><Timeline items={hadiseler} yerAd={Object.fromEntries(yerler.map((y) => [y.id, y.data.ad]))} sexsAd={Object.fromEntries(sexs.map((s) => [s.id, s.data.ad]))} /></div>
     <aside class="side">
@@ -71,7 +69,7 @@ const today = hadiseler.filter((h) => h.data.hicriAy && h.data.hicriGun).map((h)
   });
 </script>
 <style>
-  .head { padding: 3rem 0 1.5rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
+  .head { padding: 0 0 1.5rem; } .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
   .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start; }
   .side { display: grid; gap: 1.2rem; }
   .box { padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
@@ -81,6 +79,6 @@ const today = hadiseler.filter((h) => h.data.hicriAy && h.data.hicriGun).map((h)
   .row { display: grid; grid-template-columns: 1fr 2fr 1.3fr; gap: 0.4rem; }
   input, select { font: inherit; padding: 0.55rem 0.7rem; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-width: 0; }
   .conv .btn { justify-self: start; }
-  output { font-family: var(--f-display); font-size: 1.35rem; color: var(--accent); min-height: 1.4em; }
+  output { font-family: var(--f-display); font-size: 1.15rem; color: var(--accent); min-height: 1.4em; }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
 </style>

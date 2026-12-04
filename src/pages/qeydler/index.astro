@@ -1,4 +1,5 @@
 ---
+import PageHead from '../../components/PageHead.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { url, YETKINLIK, tarixYaz } from '../../lib/site';
@@ -13,9 +14,8 @@ const edges = new Set<string>();
 notes.forEach((n) => n.data.elaqeli.forEach((m) => { if (pos.has(m)) edges.add([n.id, m].sort().join('|')); }));
 ---
 <Base title="Düşüncə dəftəri" description="Fəlsəfi qeydlər və açıq suallar: toxumdan ağaca qədər yetişən fikirlər." vurgu="felsefe">
+  <PageHead title="Düşüncə dəftəri">Fəlsəfi qeydlər və açıq suallar. Hər qeydin yetkinlik dərəcəsi var: yarımçıq fikir də dürüstcə paylaşılır.</PageHead>
   <section class="wrap head">
-    <h1>Düşüncə dəftəri</h1>
-    <p class="muted lead">Fəlsəfi qeydlər və açıq suallar. Hər qeydin yetkinlik dərəcəsi var: yarımçıq fikir də dürüstcə paylaşılır.</p>
     <ul class="legend small">
       {Object.values(YETKINLIK).map((y) => <li>{y.isare} <strong>{y.ad}</strong>: {y.izah.toLowerCase()}</li>)}
     </ul>
@@ -48,7 +48,7 @@ notes.forEach((n) => n.data.elaqeli.forEach((m) => { if (pos.has(m)) edges.add([
   </section>
 </Base>
 <style>
-  .head { padding: 3rem 0 1rem; }
+  .head { padding: 0 0 1rem; }
   .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
   .lead { max-width: 52ch; font-size: 1.1em; }
   .legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; color: var(--muted); }
@@ -56,7 +56,7 @@ notes.forEach((n) => n.data.elaqeli.forEach((m) => { if (pos.has(m)) edges.add([
   .notes { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
   .notes a { display: flex; flex-direction: column; gap: 0.25rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
   .n-top { display: flex; gap: 1rem; color: var(--c-felsefe); }
-  .n-title { font-family: var(--f-display); font-size: 1.7rem; font-weight: 600; line-height: 1.15; }
+  .n-title { font-family: var(--f-ui); font-size: 1.36rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.15; }
   .notes a:hover .n-title { color: var(--accent); }
   .graph { margin: 0; position: sticky; top: 6rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
   .orbit { fill: none; stroke: var(--line); stroke-dasharray: 3 5; }
