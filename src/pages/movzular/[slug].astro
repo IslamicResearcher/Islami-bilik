@@ -1,0 +1,37 @@
+---
+// Mövzu bölməsi: yalnız bu mövzuya aid yazılar
+import PageHead from '../../components/PageHead.astro';
+import MezmunKartlari from '../../components/MezmunKartlari.astro';
+import Base from '../../layouts/Base.astro';
+import { hamisi, url, MOVZU_SLUG, MOVZU_DESC } from '../../lib/site';
+
+export function getStaticPaths() {
+  return Object.entries(MOVZU_SLUG).map(([ad, slug]) => ({ params: { slug }, props: { ad } }));
+}
+
+const { ad } = Astro.props;
+// Əvvəl silsilələr və kitablar, sonra məqalələr, fəsillər və qeydlər
+const SIRA = ['Silsilə', 'Kitab', 'Məqalə', 'Fəsil', 'Şərh', 'Sual'];
+const items = (await hamisi())
+  .filter((x) => x.kateqoriya === ad)
+  .map((x, i) => ({ x, i }))
+  .sort((a, b) => (SIRA.indexOf(a.x.nov) - SIRA.indexOf(b.x.nov)) || (a.i - b.i))
+  .map(({ x }) => x);
+---
+<Base title={ad} description={`${ad}: ${MOVZU_DESC[ad]}. Portalda bu mövzuya aid bütün yazılar.`}>
+  <PageHead title={ad} kicker={{ ad: 'Səkkiz qapı', link: url('#movzular') }}>{MOVZU_DESC[ad]}</PageHead>
+  <section class="wrap body">
+    {items.length > 0 ? (
+      <>
+        <p class="small muted">{items.length} yazı</p>
+        <MezmunKartlari items={items} />
+      </>
+    ) : (
+      <p class="empty">Bu bölmə hazırlanır. Hələlik burada yazı yoxdur.</p>
+    )}
+  </section>
+</Base>
+<style>
+  .body { padding: 0 0 3rem; }
+  .empty { padding: 1.5rem; border: 1px dashed var(--line); border-radius: var(--r-s); margin-top: 1rem; }
+</style>

@@ -18,6 +18,12 @@ export function url(p = '') {
 }
 
 export const KATEQORIYALAR = ['Əqidə', 'Fiqh', 'Təfsir', 'Hədis', 'Siyər', 'Tarix', 'Fəlsəfə', 'Əxlaq', 'Portal'];
+/** Mövzu bölmələrinin ünvanı (movzular/<slug>/) və qısa təsviri */
+export const MOVZU_SLUG: Record<string, string> = { 'Əqidə': 'eqide', Fiqh: 'fiqh', 'Təfsir': 'tefsir', 'Hədis': 'hedis', 'Siyər': 'siyer', Tarix: 'tarix', 'Fəlsəfə': 'felsefe', 'Əxlaq': 'exlaq' };
+export const MOVZU_DESC: Record<string, string> = {
+  'Əqidə': 'İman əsasları', Fiqh: 'İbadət və hökmlər', 'Təfsir': 'Quranın izahı', 'Hədis': 'Sünnə və rəvayət',
+  'Siyər': 'Peyğəmbərin həyatı', Tarix: 'Cahiliyyədən bu günə', 'Fəlsəfə': 'Bilik, anlam, hikmət', 'Əxlaq': 'Nəfs və davranış',
+};
 export const MUELLIF_NOV = {
   muellif: { ad: 'Müəllif', cem: 'Müəllifin yazıları' },
   mutefekkir: { ad: 'Mütəfəkkir', cem: 'İslam mütəfəkkirləri' },

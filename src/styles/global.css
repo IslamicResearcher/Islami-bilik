@@ -301,3 +301,6 @@ section.footnotes h2 { font-size: 1.1rem; font-family: var(--f-ui); }
   .read-foot, .read-head, .notices { transform: translateX(calc(var(--margin-col) / -2)); }
 }
 @media (max-width: 920px) { body { padding-bottom: 4.8rem; } }
+
+/* Süzgəclər `hidden` atributu ilə gizlədir; komponent display qaydaları onu üstələməsin */
+[hidden] { display: none !important; }
