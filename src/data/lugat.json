@@ -1,8 +1,316 @@
 [
-  { "id": "beyet", "termin": "Beyət", "ereb": "بيعة", "transliterasiya": "bay‘a", "izah": "Bir rəhbərə, peyğəmbərə və ya xəlifəyə sədaqət, itaət və bağlılıq andı içmək, söz vermək.", "variantlar": ["beyat", "biat"], "silsile": ["siyer-i-nebi"], "menbe": "siyer-app" },
-  { "id": "ensar", "termin": "Ənsar", "ereb": "أنصار", "transliterasiya": "anṣār", "izah": "Hicrət edən Məkkəli müsəlmanlara (mühacirlərə) qucaq açan, onlara yardım və ev sahibliyi edən Mədinəli müsəlmanlar.", "variantlar": ["ensar", "ənsarın", "ənsara"], "silsile": ["siyer-i-nebi"], "menbe": "siyer-app" },
-  { "id": "muhacir", "termin": "Mühacir", "ereb": "مهاجر", "transliterasiya": "muhājir", "izah": "Hicrət edən Məkkəli müsəlman. Mədinədə ənsar onlara qucaq açmışdı.", "variantlar": ["mühacirlər", "muhacir"], "silsile": ["siyer-i-nebi"], "menbe": "siyer-app" },
-  { "id": "hicret", "termin": "Hicrət", "ereb": "هجرة", "transliterasiya": "hijra", "izah": "Məkkəli müsəlmanların Mədinəyə köçü. Hicri təqvim də bu hadisədən başlayır.", "variantlar": ["hicret", "hijra", "hicrətin"], "silsile": ["siyer-i-nebi"], "menbe": "siyer-app" },
-  { "id": "siyer", "termin": "Siyər", "ereb": "سيرة", "transliterasiya": "sīra", "izah": "Peyğəmbər Məhəmməd (s.a.s)-in həyatının xronoloji şəkildə nəqli və öyrənilməsi.", "variantlar": ["siyer", "sira", "seerah"], "silsile": ["siyer-i-nebi"], "menbe": "siyer-app" },
-  { "id": "cahiliyye", "termin": "Cahiliyyə", "ereb": "جاهلية", "transliterasiya": "jāhiliyya", "izah": "İslamdan əvvəlki ərəb tarixi dövrü.", "variantlar": ["cahiliye", "jahiliyya", "cahiliyyə dövrü"], "silsile": ["cahiliyye"], "menbe": "cahiliyye-app" }
+  {
+    "id": "beyet",
+    "termin": "Beyət",
+    "ereb": "بيعة",
+    "transliterasiya": "bay‘a",
+    "izah": "Bir rəhbərə, peyğəmbərə və ya xəlifəyə sədaqət, itaət və bağlılıq andı içmək, söz vermək.",
+    "variantlar": [
+      "beyat",
+      "biat"
+    ],
+    "silsile": [
+      "siyer-i-nebi"
+    ],
+    "menbe": "siyer-app"
+  },
+  {
+    "id": "ensar",
+    "termin": "Ənsar",
+    "ereb": "أنصار",
+    "transliterasiya": "anṣār",
+    "izah": "Hicrət edən Məkkəli müsəlmanlara (mühacirlərə) qucaq açan, onlara yardım və ev sahibliyi edən Mədinəli müsəlmanlar.",
+    "variantlar": [
+      "ensar",
+      "ənsarın",
+      "ənsara"
+    ],
+    "silsile": [
+      "siyer-i-nebi"
+    ],
+    "menbe": "siyer-app"
+  },
+  {
+    "id": "muhacir",
+    "termin": "Mühacir",
+    "ereb": "مهاجر",
+    "transliterasiya": "muhājir",
+    "izah": "Hicrət edən Məkkəli müsəlman. Mədinədə ənsar onlara qucaq açmışdı.",
+    "variantlar": [
+      "mühacirlər",
+      "muhacir"
+    ],
+    "silsile": [
+      "siyer-i-nebi"
+    ],
+    "menbe": "siyer-app"
+  },
+  {
+    "id": "hicret",
+    "termin": "Hicrət",
+    "ereb": "هجرة",
+    "transliterasiya": "hijra",
+    "izah": "Məkkəli müsəlmanların Mədinəyə köçü. Hicri təqvim də bu hadisədən başlayır.",
+    "variantlar": [
+      "hicret",
+      "hijra",
+      "hicrətin"
+    ],
+    "silsile": [
+      "siyer-i-nebi"
+    ],
+    "menbe": "siyer-app"
+  },
+  {
+    "id": "siyer",
+    "termin": "Siyər",
+    "ereb": "سيرة",
+    "transliterasiya": "sīra",
+    "izah": "Peyğəmbər Məhəmməd (s.a.s)-in həyatının xronoloji şəkildə nəqli və öyrənilməsi.",
+    "variantlar": [
+      "siyer",
+      "sira",
+      "seerah"
+    ],
+    "silsile": [
+      "siyer-i-nebi"
+    ],
+    "menbe": "siyer-app"
+  },
+  {
+    "id": "cahiliyye",
+    "termin": "Cahiliyyə",
+    "ereb": "جاهلية",
+    "transliterasiya": "jāhiliyya",
+    "izah": "İslamdan əvvəlki ərəb tarixi dövrü.",
+    "variantlar": [
+      "cahiliye",
+      "jahiliyya",
+      "cahiliyyə dövrü"
+    ],
+    "silsile": [
+      "cahiliyye"
+    ],
+    "menbe": "cahiliyye-app"
+  },
+  {
+    "id": "ilah",
+    "termin": "İlah",
+    "ereb": "إله",
+    "transliterasiya": "ilāh",
+    "izah": "İbadət olunan, qarşısında təvazö ilə baş əyilən, ehtiyacları qarşılayıb dualara cavab verəcəyinə inanılan, hökmü və qanunu itaətlə qəbul edilən varlıq. Mövdudiyə görə ilahlığın özü hakimiyyətdir.",
+    "variantlar": [
+      "ilahlıq",
+      "üluhiyyət"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-dort-terim"
+  },
+  {
+    "id": "rebb",
+    "termin": "Rəbb",
+    "ereb": "رب",
+    "transliterasiya": "rabb",
+    "izah": "Quranda beş mənada işlənir: tərbiyə edib ehtiyacı qarşılayan; qoruyub islah edən; toplumun mərkəzində duran; itaət olunan ağa və hakim; mülkün sahibi. Bu mənaların hamısı yalnız Allaha məxsusdur.",
+    "variantlar": [
+      "rəb",
+      "rububiyyət",
+      "rəbblik"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-dort-terim"
+  },
+  {
+    "id": "ibadet",
+    "termin": "İbadət",
+    "ereb": "عبادة",
+    "transliterasiya": "‘ibāda",
+    "izah": "Quranda üç mənada işlənir: qulluq (köləlik), itaət və pərəstiş. Mövdudiyə görə Allaha ibadət hər üç mənanı birlikdə əhatə edir.",
+    "variantlar": [
+      "ibadət etmək"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-dort-terim"
+  },
+  {
+    "id": "din",
+    "termin": "Din",
+    "ereb": "دين",
+    "transliterasiya": "dīn",
+    "izah": "Quranda dörd mənası var: hakimiyyət; ona itaət; həmin hakimiyyətin qurduğu həyat nizamı (qanun, yol); itaətə və ya üsyana görə verilən mükafat və cəza. Ən geniş mənada bunların hamısını əhatə edən həyat nizamıdır.",
+    "variantlar": [
+      "dini"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-dort-terim"
+  },
+  {
+    "id": "taqut",
+    "termin": "Tağut",
+    "ereb": "طاغوت",
+    "transliterasiya": "ṭāğūt",
+    "izah": "Allaha qarşı üsyan edib qulluq həddini aşan, özünə itaət və ibadət tələb edən hər şəxs, zümrə, idarə və ya sistem.",
+    "variantlar": [
+      "tağutlar",
+      "taghut"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-dort-terim"
+  },
+  {
+    "id": "cibt",
+    "termin": "Cibt",
+    "ereb": "جبت",
+    "transliterasiya": "jibt",
+    "izah": "Sehr, tilsim, kahinlik, falçılıq, uğursuzluq inancı kimi vəhm və xurafatın bütün növlərini ifadə edən geniş söz.",
+    "variantlar": [],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-dort-terim"
+  },
+  {
+    "id": "sirk",
+    "termin": "Şirk",
+    "ereb": "شرك",
+    "transliterasiya": "širk",
+    "izah": "Allahın ilahlığında, rəbbliyində və ya ibadətində Ondan başqasını Ona ortaq qoşmaq.",
+    "variantlar": [
+      "müşrik",
+      "müşriklər"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-dort-terim"
+  },
+  {
+    "id": "tovhid",
+    "termin": "Tövhid",
+    "ereb": "توحيد",
+    "transliterasiya": "tawḥīd",
+    "izah": "Allahın birliyi: ilahlığın, rəbbliyin, hakimiyyətin və ibadətin bölünmədən yalnız Allaha məxsus olması. Kəlimeyi-tövhid: “Lə ilahə illəllah”.",
+    "variantlar": [
+      "tövhidi",
+      "kəlimeyi-tövhid"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-tui"
+  },
+  {
+    "id": "kufr",
+    "termin": "Küfr",
+    "ereb": "كفر",
+    "transliterasiya": "kufr",
+    "izah": "Lüğətdə “örtmək, gizləmək”. İnsanın fitrətində olan İslamı (Allaha təslimiyyəti) inkarla örtməsi. Mövdudiyə görə küfr cəhalət, zülm və nankorluqdur.",
+    "variantlar": [
+      "kafir",
+      "kafirlər"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-tui"
+  },
+  {
+    "id": "iman",
+    "termin": "İman",
+    "ereb": "إيمان",
+    "transliterasiya": "īmān",
+    "izah": "Lüğətdə “bilmək, inanmaq, şübhəsiz yəqinlik”. Bilikdən doğan möhkəm inam. Mövdudiyə görə İslamın toxumudur.",
+    "variantlar": [
+      "mömin",
+      "möminlər"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-tui"
+  },
+  {
+    "id": "iman-bil-ğeyb",
+    "termin": "İman bil-ğeyb",
+    "ereb": "الإيمان بالغيب",
+    "transliterasiya": "al-īmān bil-ğayb",
+    "izah": "Bilmədiyimiz həqiqətləri onları bilən, doğruluğu sınanmış Peyğəmbərin xəbərinə əsaslanaraq qəbul etmək.",
+    "variantlar": [
+      "ğeybə iman"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-tui"
+  },
+  {
+    "id": "sefaet",
+    "termin": "Şəfaət",
+    "ereb": "شفاعة",
+    "transliterasiya": "šafā‘a",
+    "izah": "Birinin başqası üçün aracı olub diləkdə bulunması. Mövdudi iki növü ayırır: zorla qəbul etdirilən şəfaət (Quran rədd edir) və yalnız Allahın izni ilə olan, qəbulu Ona aid diləyiş (Quran təsdiq edir).",
+    "variantlar": [
+      "şəfaətçi"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-dort-terim"
+  },
+  {
+    "id": "xatemun-nebiyyin",
+    "termin": "Xatəmun-nəbiyyin",
+    "ereb": "خاتم النبيين",
+    "transliterasiya": "ḫātam an-nabiyyīn",
+    "izah": "“Peyğəmbərlərin sonuncusu”. Quranın (33:40) Məhəmməd (s.a.s) üçün işlətdiyi ifadə; ondan sonra peyğəmbər gəlməyəcəyini bildirir.",
+    "variantlar": [
+      "xətmün-nübüvvət",
+      "son peyğəmbər"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-tui"
+  },
+  {
+    "id": "axiret",
+    "termin": "Axirət",
+    "ereb": "آخرة",
+    "transliterasiya": "āḫira",
+    "izah": "Ölümdən sonrakı həyat: qiyamət, həşr, əməllərin hesaba çəkilməsi, cənnət və cəhənnəm.",
+    "variantlar": [
+      "axirət günü",
+      "qiyamət",
+      "həşr"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-tui"
+  },
+  {
+    "id": "sirat-i-mustaqim",
+    "termin": "Sirat-i müstəqim",
+    "ereb": "الصراط المستقيم",
+    "transliterasiya": "aṣ-ṣirāṭ al-mustaqīm",
+    "izah": "Düz yol: insandan Allaha uzanan yeganə doğru yol. Mövdudiyə görə onu peyğəmbər göstərir.",
+    "variantlar": [
+      "sirati-müstəqim",
+      "düz yol"
+    ],
+    "silsile": [
+      "iman-esaslari"
+    ],
+    "menbe": "mevdudi-tui"
+  }
 ]
