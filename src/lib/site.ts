@@ -72,12 +72,14 @@ export async function hamisi(): Promise<Oxunan[]> {
   const [m, k, f, q, s] = await Promise.all([
     getCollection('meqaleler'), getCollection('kitablar'), getCollection('fesiller'), getCollection('qeydler'), getCollection('silsileler'),
   ]);
+  // Silsilənin kateqoriyası: açıq `kateqoriya` varsa o, yoxdursa `vurgu`-dan hesablanır
+  const silsileKat = new Map(s.map((e) => [e.id, e.data.kateqoriya ?? (e.data.vurgu === 'siyer' ? 'Siyər' : 'Tarix')]));
   return [
     ...m.map((e) => ({ id: e.id, nov: 'Məqalə', basliq: e.data.basliq, tesvir: e.data.tesvir, link: url(`meqaleler/${e.id}/`), tarix: e.data.tarix, kateqoriya: e.data.kateqoriya, body: e.body })),
     ...k.map((e) => ({ id: e.id, nov: 'Kitab', basliq: e.data.basliq, tesvir: e.data.tesvir, link: url(`kitablar/${e.id}/`), tarix: e.data.tarix, kateqoriya: e.data.kateqoriya, body: e.body })),
-    ...f.map((e) => ({ id: e.id, nov: 'Fəsil', basliq: e.data.basliq, tesvir: e.data.sitat, link: url(`fesiller/${e.id}/`), kateqoriya: e.data.silsile ? 'Siyər' : 'Portal', body: e.body })),
+    ...f.map((e) => ({ id: e.id, nov: 'Fəsil', basliq: e.data.basliq, tesvir: e.data.sitat, link: url(`fesiller/${e.id}/`), kateqoriya: e.data.silsile ? (silsileKat.get(e.data.silsile) ?? 'Siyər') : 'Portal', body: e.body })),
     ...q.map((e) => ({ id: e.id, nov: e.data.nov === 'sual' ? 'Sual' : 'Şərh', basliq: e.data.basliq, tesvir: e.data.tesvir, link: url(`qeydler/${e.id}/`), tarix: e.data.tarix, kateqoriya: 'Fəlsəfə', body: e.body })),
-    ...s.map((e) => ({ id: e.id, nov: 'Silsilə', basliq: e.data.basliq, tesvir: e.data.tesvir, link: url(`silsileler/${e.id}/`), kateqoriya: e.data.vurgu === 'siyer' ? 'Siyər' : 'Tarix', body: e.body })),
+    ...s.map((e) => ({ id: e.id, nov: 'Silsilə', basliq: e.data.basliq, tesvir: e.data.tesvir, link: url(`silsileler/${e.id}/`), kateqoriya: silsileKat.get(e.id), body: e.body })),
   ];
 }
 

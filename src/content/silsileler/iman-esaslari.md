@@ -4,6 +4,7 @@ altbasliq: "Quranın dörd termini və əqidənin beş əsası"
 sitat: "“Allah həm mənim Rəbbim, həm də sizin Rəbbinizdir, Ona ibadət edin”"
 tesvir: "İslamın mənası, iman və itaət, Quranın dörd əsas termini (İlah, Rəbb, İbadət, Din), sonra imanın beş əsası: tövhid, mələklər, kitablar, peyğəmbərlər və axirət. 17 fəsil, Səyyid Əbul-Əla Mövdudinin iki əsəri əsasında."
 vurgu: felsefe
+kateqoriya: "Əqidə"
 sira: 3
 umumiFesil: 17
 dovrler: ["Giriş", "Dörd termin", "İmanın beş əsası"]
