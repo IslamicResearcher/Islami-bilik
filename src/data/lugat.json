@@ -312,5 +312,80 @@
       "iman-esaslari"
     ],
     "menbe": "mevdudi-tui"
+  },
+  {
+    "id": "teqva",
+    "termin": "Təqva",
+    "ereb": "التقوى",
+    "transliterasiya": "at-taqwā",
+    "izah": "Allahdan qorxub Onun razı olmadığı işlərdən çəkinmək, qəlbin oyaq və həssas olması. Seyyid Qutb Übeyy ibn Kəbin bənzətməsini xatırladır: təqva tikanlı yolda paltarını yığıb ehtiyatla addımlamaqdır.",
+    "variantlar": [
+      "müttəqi",
+      "müttəqilər",
+      "təqvalı"
+    ],
+    "silsile": [
+      "fi-zilal"
+    ],
+    "menbe": "qutb-zilal"
+  },
+  {
+    "id": "munafiq",
+    "termin": "Münafiq",
+    "ereb": "المنافق",
+    "transliterasiya": "al-munāfiq",
+    "izah": "Dili ilə iman etdiyini deyib qəlbində inkar gizlədən adam. Bu riyakarlığın özünə nifaq deyilir. Quran Mədinə dövründə bu zümrəni geniş təsvir edir.",
+    "variantlar": [
+      "münafiqlər",
+      "nifaq"
+    ],
+    "silsile": [
+      "fi-zilal"
+    ],
+    "menbe": "qutb-zilal"
+  },
+  {
+    "id": "xelife",
+    "termin": "Xəlifə",
+    "ereb": "خليفة",
+    "transliterasiya": "khalīfa",
+    "izah": "Yer üzündə Allahın qoyduğu canişin, onun sərvətlərini Allahın əhdi və şərti ilə idarə edən varlıq. Quran (Bəqərə, 30) bu adı ilk dəfə Adəm üçün işlədir. Bu vəzifənin özü xilafət adlanır.",
+    "variantlar": [
+      "xilafət",
+      "xəlifəlik"
+    ],
+    "silsile": [
+      "fi-zilal"
+    ],
+    "menbe": "qutb-zilal"
+  },
+  {
+    "id": "huruf-i-muqatta",
+    "termin": "Hürufi-müqəttəə",
+    "ereb": "الحروف المقطعة",
+    "transliterasiya": "al-ḥurūf al-muqaṭṭaʿa",
+    "izah": "Bəzi surələrin əvvəlində ayrı-ayrı oxunan hərflər, məsələn, Əlif-Lam-Mim. Təfsirçilər onları müxtəlif cür izah edib. Seyyid Qutb belə bir izahı seçir: Quran ərəblərin bildiyi hərflərdən qurulub, amma onlar bu hərflərdən onun bənzərini yarada bilmirlər.",
+    "variantlar": [
+      "müqəttəə hərflər",
+      "Əlif-Lam-Mim"
+    ],
+    "silsile": [
+      "fi-zilal"
+    ],
+    "menbe": "qutb-zilal"
+  },
+  {
+    "id": "besmele",
+    "termin": "Bəsmələ",
+    "ereb": "البسملة",
+    "transliterasiya": "al-basmala",
+    "izah": "“Bismillahir-rəhmanir-rəhim” (Mərhəmətli, rəhmli Allahın adı ilə) ifadəsi. Onun hər surənin ayəsi olub-olmadığı mübahisəlidir. Seyyid Qutb onun Fatihənin ayəsi olduğunu daha üstün sayır.",
+    "variantlar": [
+      "bismillah"
+    ],
+    "silsile": [
+      "fi-zilal"
+    ],
+    "menbe": "qutb-zilal"
   }
 ]

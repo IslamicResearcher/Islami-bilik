@@ -66,7 +66,7 @@ const silsileler = defineCollection({
     altbasliq: z.string(),
     sitat: z.string().optional(),
     tesvir: z.string(),
-    vurgu: z.enum(['siyer', 'cahiliyye', 'felsefe']),
+    vurgu: z.enum(['siyer', 'cahiliyye', 'felsefe', 'tefsir']),
     kateqoriya: z.enum(KATEQORIYA).optional(),
     sira: z.number().int(),
     umumiFesil: z.number().int().optional(),
