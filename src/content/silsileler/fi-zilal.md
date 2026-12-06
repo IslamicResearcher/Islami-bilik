@@ -2,21 +2,22 @@
 basliq: "Quranın kölgəsində"
 altbasliq: "Seyyid Qutbun “Fi Zilalil-Quran” təfsiri"
 sitat: "“Quranın kölgəsində yaşamaq bir nemətdir, onu yalnız dadan bilər”"
-tesvir: "Seyyid Qutbun “Fi Zilalil-Quran” təfsiri əsasında: müəllifin müqəddiməsi, Fatihə surəsi və Bəqərə surəsinin ilk 39 ayəsi. Hər fəsildə ayələr ərəbcə mətni və Azərbaycanca məalı ilə verilir."
+tesvir: "Seyyid Qutbun “Fi Zilalil-Quran” təfsiri əsasında: müəllifin müqəddiməsi, Fatihə surəsi və Bəqərə surəsinin ilk 82 ayəsi. Hər fəsildə ayələr ərəbcə mətni və Azərbaycanca məalı ilə verilir."
 vurgu: tefsir
 kateqoriya: "Təfsir"
 sira: 4
-dovrler: ["Giriş", "Fatihə", "Bəqərə surəsi"]
+dovrler: ["Giriş", "Fatihə", "Bəqərə surəsi", "İsrail oğulları"]
 aletler: [fesiller, lugat]
 ---
 
 Bu silsilə Seyyid Qutbun (1906–1966) **“Fi Zilalil-Quran”** (Quranın kölgəsində) təfsirinə əsaslanır. Əsər XX əsrdə geniş yayılmış təfsirlərdəndir. Müəllif onu klassik təfsirlər kimi söz-söz izah kimi yox, Quranın ruhunu, ayələrin ahəngini və insan həyatına təsirini göstərən "kölgələr" kimi yazıb. Ona görə bu təfsirdə fiqh mübahisələri və dil təhlilləri azdır, surənin ümumi siması, ayələrin yaratdığı mənzərələr və imanın insanda doğurduğu təsəvvür isə çoxdur.
 
-Silsilə üç hissəyə bölünür:
+Silsilə dörd hissəyə bölünür:
 
 1. **Giriş (fəsil 1).** Müəllifin müqəddiməsi: Quranın kölgəsində yaşamaq nə deməkdir (I cild, s. 11–18).
 2. **Fatihə (fəsil 2).** İslam təsəvvürünün yeddi ayədə toplanmış əsasları (I cild, s. 21–26).
 3. **Bəqərə surəsi (fəsil 3–7).** Surənin siması və oxu, müttəqilər, kafirlər və münafiqlər, bütün insanlara çağırış, Adəm qissəsi (I cild, s. 27–61).
+4. **İsrail oğulları (fəsil 8–11).** Bəqərə 40–82: İsrail oğullarına çağırış, nemətlər və nankorluq, Tur əhdi, şənbə və inək qissəsi, təhrif və boş arzular (I cild, s. 63–86).
 
 **Mənbə və metod.** Seyyid Qutb, *Fi Zilalil-Quran*, ərəbcə, Dar əş-Şuruq nəşri, 6 cild. Səhifə nömrələri archive.org-dakı skan nüsxəyə (ThilalQuran) görədir. Mətnlər kitabın sözbəsöz tərcüməsi deyil, öz sözlərimizlə geniş xülasədir. Hər iddianın yanında cild və səhifə göstərilir. Ayələr ərəbcə orijinalı və Z. Bünyadov ilə V. Məmmədəliyevin məalı ilə verilir. Müəllifin nəql etdiyi hədislər onun göstərdiyi mənbə ilə birlikdə verilir. Hər fəslin sonunda özünü yoxlamaq üçün suallar var.
 
