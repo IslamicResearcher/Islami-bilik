@@ -387,5 +387,94 @@
       "fi-zilal"
     ],
     "menbe": "qutb-zilal"
+  },
+  {
+    "id": "nubuvvet",
+    "termin": "Nübüvvət",
+    "ereb": "نبوة",
+    "transliterasiya": "nubuwwa",
+    "izah": "Peyğəmbərlik. Allahın seçdiyi bir insana vəhy göndərməsi və onu insanlara Öz əmrlərini çatdırmaq üçün elçi etməsi.",
+    "variantlar": [
+      "nübüvvet",
+      "peyğəmbərlik"
+    ],
+    "silsile": [
+      "peygemberliyin-isbati"
+    ],
+    "menbe": "beyhaqi-delail"
+  },
+  {
+    "id": "mucize",
+    "termin": "Möcüzə",
+    "ereb": "معجزة",
+    "transliterasiya": "mu‘jiza",
+    "izah": "Peyğəmbərin peyğəmbərliyini təsdiq etmək üçün Allahın onun əli ilə göstərdiyi, insanların bənzərini gətirməkdən aciz qaldığı fövqəladə hadisə. “Aciz qoyan” mənasındadır.",
+    "variantlar": [
+      "mucize",
+      "möcüzələr"
+    ],
+    "silsile": [
+      "peygemberliyin-isbati"
+    ],
+    "menbe": "beyhaqi-delail"
+  },
+  {
+    "id": "delail",
+    "termin": "Dəlail",
+    "ereb": "دلائل",
+    "transliterasiya": "dalā’il",
+    "izah": "“Dəlil” sözünün cəmi. “Dəlailün-nübüvvə” peyğəmbərliyin dəlillərini, həm möcüzələri, həm də peyğəmbərlikdən əvvəl baş verən əlamətləri toplayan əsərlərin adıdır.",
+    "variantlar": [
+      "delail",
+      "dəlailün-nübüvvə"
+    ],
+    "silsile": [
+      "peygemberliyin-isbati"
+    ],
+    "menbe": "beyhaqi-delail"
+  },
+  {
+    "id": "irhas",
+    "termin": "İrhas",
+    "ereb": "إرهاص",
+    "transliterasiya": "irhāṣ",
+    "izah": "Peyğəmbər olacaq şəxsdə peyğəmbərlikdən əvvəl görünən fövqəladə əlamətlər. Alimlər bunları peyğəmbərliyin dəlillərindən sayır, amma möcüzə adlandırmır.",
+    "variantlar": [
+      "irhaslar"
+    ],
+    "silsile": [
+      "peygemberliyin-isbati"
+    ],
+    "menbe": "beyhaqi-delail"
+  },
+  {
+    "id": "icaz",
+    "termin": "İ‘caz",
+    "ereb": "إعجاز",
+    "transliterasiya": "i‘jāz",
+    "izah": "Quranın möcüzəliyi: insanların və cinlərin onun bənzərini gətirməkdən aciz qalması.",
+    "variantlar": [
+      "icaz",
+      "i’caz"
+    ],
+    "silsile": [
+      "peygemberliyin-isbati"
+    ],
+    "menbe": "beyhaqi-delail"
+  },
+  {
+    "id": "vehy",
+    "termin": "Vəhy",
+    "ereb": "وحي",
+    "transliterasiya": "waḥy",
+    "izah": "Allahın Öz kəlamını və əmrlərini peyğəmbərə, adətən mələk Cəbrayıl vasitəsilə, çatdırması.",
+    "variantlar": [
+      "vəhyi",
+      "vahiy"
+    ],
+    "silsile": [
+      "peygemberliyin-isbati"
+    ],
+    "menbe": "beyhaqi-delail"
   }
 ]
