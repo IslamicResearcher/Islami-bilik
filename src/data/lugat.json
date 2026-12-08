@@ -539,5 +539,39 @@
       "fi-zilal"
     ],
     "menbe": "qutb-zilal"
+  },
+  {
+    "id": "cihad",
+    "termin": "Cihad",
+    "ereb": "جهاد",
+    "transliterasiya": "jihād",
+    "izah": "Allah yolunda səy göstərmək. Geniş mənada nəfslə, malla və sözlə göstərilən səyi əhatə edir. Fiqhdə isə qanuni hakimiyyətin elan etdiyi və müəyyən ədəblərə bağlı olan döyüş deməkdir: döyüşməyənlərə, qadınlara, uşaqlara toxunmaq qadağandır (Bəqərə, 190–195).",
+    "variantlar": [
+      "cihadı",
+      "cihadın",
+      "cihada",
+      "cihadda"
+    ],
+    "silsile": [
+      "fi-zilal"
+    ],
+    "menbe": "qutb-zilal"
+  },
+  {
+    "id": "fitne",
+    "termin": "Fitnə",
+    "ereb": "فتنة",
+    "transliterasiya": "fitna",
+    "izah": "Əsl mənası sınaq. Quranda həm də insanı təzyiq və əziyyətlə dinindən döndərmək mənasında işlənir: “Fitnə qətldən daha şiddətlidir” (Bəqərə, 191).",
+    "variantlar": [
+      "fitnəni",
+      "fitnənin",
+      "fitnəyə",
+      "fitnədən"
+    ],
+    "silsile": [
+      "fi-zilal"
+    ],
+    "menbe": "qutb-zilal"
   }
 ]
