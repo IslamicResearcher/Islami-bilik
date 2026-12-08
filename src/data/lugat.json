@@ -505,5 +505,39 @@
       "peygemberliyin-isbati"
     ],
     "menbe": "rabbani-isbat"
+  },
+  {
+    "id": "hanif",
+    "termin": "Hənif",
+    "ereb": "حنيف",
+    "transliterasiya": "ḥanīf",
+    "izah": "Batil inanclardan üz çevirib yalnız Allaha yönələn, tövhiddə möhkəm olan şəxs. Quranda xüsusilə İbrahimin dini “hənif millət” adlandırılır.",
+    "variantlar": [
+      "hənifliyi",
+      "hənif",
+      "hənifliklə",
+      "hənifliyə"
+    ],
+    "silsile": [
+      "fi-zilal"
+    ],
+    "menbe": "qutb-zilal"
+  },
+  {
+    "id": "qible",
+    "termin": "Qiblə",
+    "ereb": "قبلة",
+    "transliterasiya": "qibla",
+    "izah": "Namazda üz tutulan istiqamət. Hicrətdən on altı-on yeddi ay sonra Beytül-Müqəddəsdən Məscidi-Həramdakı Kəbəyə çevrilib (Bəqərə, 142–150).",
+    "variantlar": [
+      "qibləsi",
+      "qibləni",
+      "qibləyə",
+      "qiblənin"
+    ],
+    "silsile": [
+      "fi-zilal"
+    ],
+    "menbe": "qutb-zilal"
   }
 ]
