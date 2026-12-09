@@ -719,5 +719,105 @@
       "quranin-hokmleri"
     ],
     "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "ehram",
+    "termin": "Ehram",
+    "ereb": "إحرام",
+    "transliterasiya": "iḥrām",
+    "izah": "Həcc və ya ümrəyə niyyət edib təlbiyə gətirməklə girilən hal. Bu halda ətir, tikişli paltar (kişilər üçün), saç qırxmaq, ov və cinsi yaxınlıq kimi şeylər qadağan olur.",
+    "variantlar": [
+      "ehrama",
+      "ehramdan",
+      "ehramlı",
+      "ehramı"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "miqat",
+    "termin": "Miqat",
+    "ereb": "ميقات",
+    "transliterasiya": "mīqāt",
+    "izah": "Həcc və ya ümrə edən adamın ehrama girməli olduğu, Peyğəmbərin (s.a.s) təyin etdiyi yer: Zul-Huleyfə, Cuhfə, Qarnul-Mənazil, Yələmləm, Zatu-İrq.",
+    "variantlar": [
+      "miqatlar",
+      "miqatdan",
+      "miqata"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "ihsar",
+    "termin": "İhsar",
+    "ereb": "إحصار",
+    "transliterasiya": "iḥṣār",
+    "izah": "Ehrama girmiş adamın düşmən, xəstəlik və s. səbəbi ilə Kəbəyə çatmaqdan saxlanması. Belə adama “muhsar” deyilir.",
+    "variantlar": [
+      "muhsar"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "hedy",
+    "termin": "Hədy",
+    "ereb": "هدي",
+    "transliterasiya": "hady",
+    "izah": "Həcc və ya ümrə ilə bağlı Hərəmə hədiyyə kimi göndərilən və ya kəsilən qurban: dəvə, inək və ya qoyun.",
+    "variantlar": [
+      "hədyi",
+      "hədyin"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "ifrad",
+    "termin": "İfrad",
+    "ereb": "إفراد",
+    "transliterasiya": "ifrād",
+    "izah": "Həccin bir növü: yalnız həcc üçün ehrama girmək.",
+    "variantlar": [],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "temettu",
+    "termin": "Təməttö",
+    "ereb": "تمتع",
+    "transliterasiya": "tamattuʿ",
+    "izah": "Həccin bir növü: həcc aylarında ümrə edib ehramdan çıxmaq, sonra həmin il həcc üçün yenidən ehrama girmək. Məkkəli olmayana hədy və ya on gün oruc düşür.",
+    "variantlar": [
+      "təməttö edən"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "qiran",
+    "termin": "Qiran",
+    "ereb": "قران",
+    "transliterasiya": "qirān",
+    "izah": "Həccin bir növü: bir ehramda həcc və ümrəni birlikdə etmək.",
+    "variantlar": [],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
   }
 ]
