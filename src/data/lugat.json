@@ -658,5 +658,66 @@
       "quranin-hokmleri"
     ],
     "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "kefaret",
+    "termin": "Kəffarə",
+    "ereb": "كفارة",
+    "transliterasiya": "kaffāra",
+    "izah": "Bir günahın və ya ibadətdəki ciddi pozuntunun əvəzi olaraq şəriətin təyin etdiyi cəza-ibadət. Ramazan orucunu qəsdən pozmağın kəffarəsi kölə azad etmək, ya iki ay ardıcıl oruc tutmaq, ya da altmış yoxsulu doyurmaqdır.",
+    "variantlar": [
+      "kəffarəsi",
+      "kəffarəni"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "fidye",
+    "termin": "Fidyə",
+    "ereb": "فدية",
+    "transliterasiya": "fidya",
+    "izah": "Oruc tuta bilməyən (məsələn, çox yaşlı) adamın hər oruc günü üçün bir yoxsulu doyurması. Bəqərə 184-cü ayədə keçir.",
+    "variantlar": [
+      "fidyəsi",
+      "fidyəni"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "imsak",
+    "termin": "İmsak",
+    "ereb": "إمساك",
+    "transliterasiya": "imsāk",
+    "izah": "Sözlükdə “özünü saxlamaq”. Oruc üçün yemək, içmək və cinsi yaxınlıqdan əl çəkmək, həm də bunun başladığı vaxt: sadiq sübhün, yəni üfüqdə eninə yayılan ilk ağlığın görünməsi.",
+    "variantlar": [
+      "imsakın",
+      "imsak vaxtı"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "etikaf",
+    "termin": "Etikaf",
+    "ereb": "اعتكاف",
+    "transliterasiya": "iʿtikāf",
+    "izah": "İbadət niyyəti ilə müəyyən müddət məsciddə qalıb Allaha itaətə bağlanmaq. Nafilə ibadətdir, nəzir edilərsə vacib olur. Peyğəmbər (s.a.s) adətən Ramazanın son on günündə etikaf edərdi.",
+    "variantlar": [
+      "etikafda",
+      "etikafı",
+      "etikafa"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
   }
 ]
