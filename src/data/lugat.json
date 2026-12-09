@@ -573,5 +573,90 @@
       "fi-zilal"
     ],
     "menbe": "qutb-zilal"
+  },
+  {
+    "id": "cenabet",
+    "termin": "Cənabət",
+    "ereb": "جنابة",
+    "transliterasiya": "janāba",
+    "izah": "Cinsi yaxınlıq və ya şəhvətlə meni gəlməsi nəticəsində yaranan böyük napaklıq halı. Bu halda olan şəxsə “cünub” deyilir. Kökü “uzaqlıq” mənasını verir: cünub qüsl edənə qədər namazdan uzaq qalır (Nisa, 43).",
+    "variantlar": [
+      "cünub",
+      "cünubluq",
+      "cünubluğun",
+      "cənabətdən",
+      "cənabətin"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "qusl",
+    "termin": "Qüsl",
+    "ereb": "غسل",
+    "transliterasiya": "ghusl",
+    "izah": "Bütün bədəni su ilə yumaq. Cənabət, heyz və nifasdan sonra fərzdir. Fərzləri və necə ediləcəyi barədə məzhəblər arasında fərqli görüşlər var (məsələn, bədəni ovmaq, ağıza və buruna su vermək).",
+    "variantlar": [
+      "qüslü",
+      "qüslün",
+      "qüsldə",
+      "qüsl etmək"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "teyemmum",
+    "termin": "Təyəmmüm",
+    "ereb": "تيمم",
+    "transliterasiya": "tayammum",
+    "izah": "Sözlükdə “qəsd etmək, yönəlmək” deməkdir. Su tapılmadıqda və ya istifadə edilə bilmədikdə pak torpaqla üzü və əlləri məsh edərək dəstəmaz və ya qüsl yerinə edilən təharət. Bu ümmətə verilmiş bir genişlikdir (Nisa, 43; Maidə, 6).",
+    "variantlar": [
+      "təyəmmümü",
+      "təyəmmümün",
+      "təyəmmümlə",
+      "təyəmmüm etmək"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "mezheb",
+    "termin": "Məzhəb",
+    "ereb": "مذهب",
+    "transliterasiya": "madhhab",
+    "izah": "Fiqhdə müəyyən bir imamın (Əbu Hənifə, Malik, Şafii, Əhməd b. Hənbəl və s.) üsulu və hökmləri əsasında formalaşmış məktəb. Məzhəblər arasındakı fərqlər əsasən ayə və hədislərin anlaşılmasından, rivayətlərin qiymətləndirilməsindən doğur.",
+    "variantlar": [
+      "məzhəbi",
+      "məzhəbin",
+      "məzhəblər",
+      "məzhəbində"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "nesx",
+    "termin": "Nəsx",
+    "ereb": "نسخ",
+    "transliterasiya": "naskh",
+    "izah": "Sonra gələn bir şəri hökmün əvvəlki hökmü qaldırması. Məsələn, şərabın tədricən haram edilməsində əvvəlki mərhələlərin hökmü sonrakı ayə ilə qalxmışdır.",
+    "variantlar": [
+      "nəsx olunub",
+      "nəsx edilib",
+      "mənsux"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
   }
 ]
