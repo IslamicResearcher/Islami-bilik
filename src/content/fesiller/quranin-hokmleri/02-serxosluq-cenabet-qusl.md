@@ -45,7 +45,7 @@ Abdurrəhman b. Auf bizə yemək hazırladı, bizi dəvət etdi və şərab içi
 :::
 
 :::hasiye
-Bu hadisənin rivayətlərində namazı kimin qıldırdığı fərqli göstərilir. Hədisin başqa nüsxələrində imamın başqa bir şəxs olduğu da nəql edilir. Əsas məqam hamısında eynidir: şərab hələ qəti haram edilməmişdi və hadisə qadağanın növbəti mərhələsinə səbəb oldu.
+Qurtubinin nəql etdiyi iki rivayətdə namazı qıldıran fərqli göstərilir: Səid b. Cübeyrin xəbərində ad çəkilmədən “biri” deyilir, Tirmizinin rivayətində isə Əli özü imam olduğunu deyir (5-ci cild, s. 211–213).
 :::
 
 Qurtubi bu ayə nazil olduqdan sonra müsəlmanların namaz vaxtlarında şərabdan çəkindiyini, yatsı namazından sonra içdiyini, Maidə 91 nazil olana qədər belə davam etdiyini yazır. Ona görə bu ayə İslamın ilk dövründə şərabın hələ haram olmadığına açıq bir dəlildir (5-ci cild, s. 216–217).
@@ -114,7 +114,7 @@ Peyğəmbər (s.a.s) səhabələrinin evlərinin qapılarının məscidə açıl
 :::
 
 :::hasiye
-Qurtubi bu bölmədə Peyğəmbərin (s.a.s) yalnız Əliyə məsciddən cünub halda keçməyə icazə verdiyini bildirən rivayətləri də nəql edir və onları Əlinin evinin qapısının məscidə açılması ilə izah edir. Bu rivayətlərdən biri Ətiyyə əl-Avfi vasitəsilə Əbu Səid əl-Xudridən gəlir. Tirmizi onun haqqında “həsən, qərib” deyir və Buxarinin bu hədisi qəribsədiyini qeyd edir. Ətiyyə əl-Avfi hədis alimlərinin çoxu tərəfindən zəif sayılır. Ona görə bu rivayətdən ümumi hökm çıxarmaq olmaz.
+Qurtubi bu bölmədə Peyğəmbərin (s.a.s) yalnız Əliyə məsciddən cünub halda keçməyə icazə verdiyini bildirən rivayətləri də nəql edir və onları Əlinin evinin qapısının məscidə açılması ilə izah edir. Bu rivayətlərdən biri Ətiyyə əl-Avfi vasitəsilə Əbu Səid əl-Xudridən gəlir. Tirmizi onun haqqında “həsən, qərib” deyir və Buxarinin bu hədisi qəribsədiyini qeyd edir.
 :::
 
 ## Cünuba nə qadağandır?
@@ -126,7 +126,7 @@ Maliki alimlərinə görə cünub, qoruma diləmək (istiazə) və dua məqsədi
 - Mushafa toxunma: Qurtubiyə görə cünubun məsciddə dayanması caiz deyilsə, mushafa toxunması və ondan oxuması daha öncəlikli olaraq caiz deyil, çünki mushafın hörməti daha böyükdür (5-ci cild, s. 220–222).
 
 :::hasiye
-İbn Ömərin “Cünub və heyzli Qurandan heç nə oxumasın” rivayəti İsmayıl b. Əyyaşın Hicaz əhlindən rivayətidir və hədis alimlərinin çoxu onu zəif sayır. Qurtubi bundan başqa İkrimədən Abdullah b. Rəvahə ilə həyat yoldaşı arasında keçən bir hekayəni də nəql edir. İkrimə İbn Rəvahənin dövrünü görmədiyi üçün bu xəbər munqatidir (isnadı kəsikdir). Cünubun Quran oxuması məsələsində məzhəblər arasında fərqli görüşlər var; mövzu ətraflı olaraq Vaqiə surəsinin 75–80-ci ayələrində işlənir.
+Qurtubi bundan başqa İkrimədən Abdullah b. Rəvahə ilə həyat yoldaşı arasında keçən bir hekayəni də nəql edir (Darəqutni). Mushafa toxunma mövzusunu isə Vaqiə surəsinin 75–80-ci ayələrinin təfsirində ətraflı izah edəcəyini deyir (5-ci cild, s. 222–226).
 :::
 
 ## Qüsl necə edilir?

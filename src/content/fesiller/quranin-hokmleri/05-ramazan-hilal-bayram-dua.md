@@ -60,9 +60,6 @@ Hədisin başqa bir rivayətində “onun üçün təqdir edin” ifadəsi var. 
 
 Qurtubi Davudidən nəql edir ki, Şafii məzhəbindən biri müneccimlərin (hesabçıların) sözünə etibar edilə biləcəyini deyib, amma bu barədəki icma onların əleyhinə dəlildir. İbn Nafi‘ Malikdən rivayət edir: hilalı görməklə yox, hesabla oruca başlayıb bitirən imama tabe olunmaz. İbnul-Ərəbi Şafiidən “hesaba etibar edilir” sözünün nəql edilməsini səhv sayır (2-ci cild, s. 555–557).
 
-:::hasiye
-Bu, Qurtubinin dövründəki mövqedir. Müasir dövrdə astronomik hesabların dəqiqliyi artdığına görə müsəlman alimləri və qurumları arasında bu məsələ yenidən müzakirə olunur: bəziləri yalnız gözlə görməyi, bəziləri hesabın da nəzərə alınmasını, bəziləri isə hesabla görmənin birləşdirilməsini qəbul edir. Gündəlik əməldə yaşadığın ölkədəki dini qurumun elanına uymaq ümumi tövsiyədir.
-:::
 
 ### Neçə şahid?
 

@@ -68,17 +68,11 @@ Qurtubi iki sübhü ayırır (2-ci cild, s. 590–592):
 
 Bir qrup (Ömər, Huzeyfə, İbn Abbas, Ata, Əməşdən nəql olunub) isə imsakın işıq yollara və evlərə yayılanda başladığını deyib. Talq b. Əlinin “qırmızılığı görənə qədər yeyin” hədisi barədə Darəqutni deyir ki, ravisi Qeys b. Talq güclü ravi deyil (2-ci cild, s. 590–592).
 
-:::hasiye
-Bu ikinci görüş azlıqda qalıb. Bu gün təqvimlərdəki imsak vaxtı cumhurun görüşünə, yəni sadiq sübhün başlanğıcına əsaslanır. Bir çox təqvim ehtiyat üçün bir neçə dəqiqə də əlavə edir.
-:::
 
 ### Niyyət sübhdən əvvəl olmalıdır
 
 Qurtubiyə görə oruc bir ibadətdir və niyyətsiz səhih olmaz. Darəqutninin Aişədən rivayətində “Sübh açılmazdan əvvəl oruca niyyət etməyənin orucu yoxdur” deyilir; Darəqutniyə görə ravilərinin hamısı etibarlıdır. Həfsədən də bənzər hədis gəlib. Qurtubi bunları Əbu Hənifənin görüşünə qarşı dəlil sayır (2-ci cild, s. 590–592).
 
-:::hasiye
-Hənəfi məzhəbində Ramazan orucu üçün niyyəti günortaya yaxın vaxta qədər etmək caiz sayılır. Qurtubi burada Maliki mövqeyindən çıxış edir. Hər məzhəbin öz dəlilləri var, bu fəsil isə Qurtubinin yanaşmasını göstərir.
-:::
 
 ## Orucu qəsdən pozmaq və kəffarə
 
@@ -234,7 +228,7 @@ Ramazanın son on günündə etikaf edən barədə Malik və Əhməd bayram gec�
 | Mövzu | Əsas görüşlər |
 | --- | --- |
 | İmsak | Sadiq sübh, yəni üfüqdə eninə yayılan ağlıq (cumhur) |
-| Niyyət | Qurtubi: sübhdən əvvəl olmalıdır; Hənəfilərdə Ramazan üçün günortaya yaxın vaxta qədər caizdir |
+| Niyyət | Qurtubi: sübhdən əvvəl olmalıdır; bu, Əbu Hənifənin görüşünə ziddir |
 | Qəsdən yemək-içmək | Malik: qəza və kəffarə; Şafii: yalnız qəza, kəffarə yalnız cinsi yaxınlıqda |
 | Unudaraq yemək | Cumhur və Qurtubi: oruc tamdır; Malik: qəza |
 | Öpmək | Orucu pozmur; özünə güvənməyənə məkruhdur |

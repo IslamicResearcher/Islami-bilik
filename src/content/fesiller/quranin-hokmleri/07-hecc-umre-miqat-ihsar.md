@@ -63,9 +63,6 @@ Miqata çatmazdan əvvəl ehrama girənin ehramının səhih olduğunda icma var
 
 Birinci görüşün tərəfdarları Ümmü Sələmədən gələn “Kim Beytul-Məqdisdən həcc və ya ümrə üçün ehrama girərsə, anasından doğulduğu gün kimi günahlarından təmizlənər” hədisini (Əbu Davud, Darəqutni) dəlil gətirirlər (3-cü cild, s. 31–34).
 
-:::hasiye
-Qurtubi bu hədisin dərəcəsini qeyd etmir. Hədisşünaslardan bəziləri onun isnadını zəif sayıb. Malikin görüşünün əsas dəlili isə Peyğəmbərin öz əməlidir.
-:::
 
 ## Ümrənin hökmü
 

@@ -17,10 +17,10 @@ Silsilə hissələrə bölünür:
 1. **Giriş (fəsil 1).** Qurtubinin həyatı, yaşadığı dövr və təfsirinin metodu (müqəddimə: 1-ci cild, s. 197–200; tərcüməçinin əlavəsi).
 2. **Təharət (fəsil 2–3).** Nisa surəsinin 43-cü ayəsi: sərxoşluq və namaz, cənabət, qüsl, təyəmmüm (5-ci cild, s. 211–268).
 3. **Oruc (fəsil 4–6).** Bəqərə surəsinin 183–187-ci ayələri: orucun fərz olunması, xəstə və müsafir, qəza və fidyə, Ramazan ayı və hilal, bayram, dua, imsak, kəffarə və etikaf (2-ci cild, s. 527–616).
-4. **Həcc (fəsil 7–).** Bəqərə surəsinin 196-cı ayəsindən başlayaraq: həcc və ümrəni tamamlamaq, miqatlar, ihsar, saç qırxmaq, fidyə, təməttö, qiran və ifrad (3-cü cild, s. 31–86). Bu hissə davam edir.
+4. **Həcc (fəsil 7–).** Bəqərə surəsinin 196-cı ayəsindən başlayaraq: həcc və ümrəni tamamlamaq, miqatlar, ihsar, saç qırxmaq, fidyə, təməttö, qiran və ifrad, həcc ayları, rafəs, fisq və cidal, həcdə ticarət, Ərəfə və Müzdəlifə (3-cü cild, s. 31–114). Bu hissə davam edir.
 
 **Mənbə və metod.** İmam Qurtubi, *əl-Cami‘ li-Əhkamil-Quran*, türkcə tərcümə, Buruç Yayınları. Səhifə nömrələri bu nəşrin cild/səhifə nömrələrinə görədir. Əlimizdə olan nüsxədə 1–5, 10, 12–14 və 17–19-cu cildlər var; 6–9, 11, 15, 16 və 20-ci cildlər yoxdur. Ona görə Maidə surəsinin dəstəmaz ayəsi (5:6) kimi bəzi mövzular hələlik verilə bilmir. Mətnlər sözbəsöz tərcümə deyil, öz sözlərimizlə xülasədir. Ayələr ərəbcə orijinalı və Z. Bünyadov ilə V. Məmmədəliyevin məalı ilə verilir. Qurtubinin nəql etdiyi hədislər onun göstərdiyi mənbə ilə verilir. Qurtubi və ya tərcüməçi bir rivayətin zəif olduğunu qeyd edibsə, bu da yazılır.
 
 **Oxucu üçün qeyd.** Bu silsilə fətva deyil, bir klassik təfsirin öyrənilməsidir. Məzhəblərin görüşləri müqayisə üçün verilir. Gündəlik əməldə öz məzhəbinə və ya etibar etdiyin bir alimə müraciət etmək lazımdır. Qurtubinin öz tərcihləri (“Derim ki...”) ayrıca göstərilir ki, nəql ilə şəxsi qənaət qarışmasın.
 
-Silsilə davam edəcək. Növbəti mövzular əlimizdə olan cildlərə görə seçiləcək: həccin davamı (Bəqərə, 197–203), nikah və talaq (Bəqərə, 221–237), miras (Nisa, 11–12), səfərdə və qorxu halında namaz (Nisa, 101–103).
+Silsilə davam edəcək. Növbəti mövzular əlimizdə olan cildlərə görə seçiləcək: həccin davamı (Bəqərə, 199–203), nikah və talaq (Bəqərə, 221–237), miras (Nisa, 11–12), səfərdə və qorxu halında namaz (Nisa, 101–103).

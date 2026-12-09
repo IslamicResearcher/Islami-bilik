@@ -709,7 +709,7 @@
     "termin": "Etikaf",
     "ereb": "اعتكاف",
     "transliterasiya": "iʿtikāf",
-    "izah": "İbadət niyyəti ilə müəyyən müddət məsciddə qalıb Allaha itaətə bağlanmaq. Nafilə ibadətdir, nəzir edilərsə vacib olur. Peyğəmbər (s.a.s) adətən Ramazanın son on günündə etikaf edərdi.",
+    "izah": "İbadət niyyəti ilə müəyyən müddət məsciddə qalıb Allaha itaətə bağlanmaq. Alimlərin icması ilə vacib deyil, nafilə ibadətdir; nəzir edilərsə vacib olur.",
     "variantlar": [
       "etikafda",
       "etikafı",
@@ -815,6 +815,75 @@
     "transliterasiya": "qirān",
     "izah": "Həccin bir növü: bir ehramda həcc və ümrəni birlikdə etmək.",
     "variantlar": [],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "rafes",
+    "termin": "Rafəs",
+    "ereb": "رفث",
+    "transliterasiya": "rafaṯ",
+    "izah": "Həcdə qadağan olunan şeylərdən biri. Bir çox səhabə və tabiinə görə cinsi əlaqədir; İbn Ömər, Tavus və Ataya görə qadına açıq-açığına çirkin söz deməkdir.",
+    "variantlar": [
+      "rafəs"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "fisq",
+    "termin": "Fisq",
+    "ereb": "فسوق",
+    "transliterasiya": "fusūq",
+    "izah": "Həcdə qadağan olunan şeylərdən biri. Qurtubinin daha səhih saydığı görüşə görə bütün günahları əhatə edir.",
+    "variantlar": [
+      "fusuq"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "cidal",
+    "termin": "Cidal",
+    "ereb": "جدال",
+    "transliterasiya": "ǧidāl",
+    "izah": "Mübahisə, çəkişmə. Kökü bir şeyi bükmək mənasındadır. Həcdə qadağan olunan şeylərdən biri; Qurtubiyə görə ayədə ən səhih məna həccin vaxtı və yerləri barədə mübahisədir.",
+    "variantlar": [],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "ifada",
+    "termin": "İfadə",
+    "ereb": "إفاضة",
+    "transliterasiya": "ifāḍa",
+    "izah": "Hacıların Ərəfatdan (və Müzdəlifədən) toplu halda axışıb qayıtması. Söz ağzına qədər dolub daşan qab üçün işlənir.",
+    "variantlar": [
+      "ifadə"
+    ],
+    "silsile": [
+      "quranin-hokmleri"
+    ],
+    "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "vuquf",
+    "termin": "Vüquf",
+    "ereb": "وقوف",
+    "transliterasiya": "wuqūf",
+    "izah": "Həcdə Ərəfatda (və Müzdəlifədə) dayanmaq. Ərəfədə vüquf icma ilə fərzdir.",
+    "variantlar": [
+      "vüquf",
+      "vəqfə"
+    ],
     "silsile": [
       "quranin-hokmleri"
     ],
