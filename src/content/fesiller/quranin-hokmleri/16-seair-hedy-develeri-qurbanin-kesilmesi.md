@@ -164,6 +164,6 @@ Malik “Allahım, bu Səndəndir və Sənindir” deməyi məkruh sayıb bidət
 | Ətindən yemək | Məndubdur; Şafii: yedirmək vacibdir |
 | “Səndəndir və Sənindir” demək | Malik: bidət; İbn Həbib, Həsən: caiz (Cabirin hədisi) |
 
-Bununla Qurtubi təfsirinin əlimizdəki cildlərində həcc ayələri bitir: Bəqərə surəsi (158, 196–203), Ali-İmran surəsi (96–97) və Həcc surəsi (25–37).
+Həcc surəsindəki həcc ayələri bununla bitir. Növbəti fəsildə Məqami-İbrahim və Beytin təmizlənməsi gəlir (Bəqərə, 125).
 
 *Mənbə: İmam Qurtubi, “əl-Cami‘ li-Əhkamil-Quran”, türkcə tərcümə, Buruç Yayınları, 12-ci cild, Həcc surəsi, ayə 30–37, s. 86–108.*
