@@ -5,6 +5,7 @@ import Icon from '../../components/Icon.astro';
 import MapView from '../../components/MapView.astro';
 import Timeline from '../../components/Timeline.astro';
 import Flashcards from '../../components/Flashcards.astro';
+import Mohur from '../../components/Mohur.astro';
 import { url, fesilleri } from '../../lib/site';
 export async function getStaticPaths() {
   return (await getCollection('silsileler')).map((e) => ({ params: { id: e.id }, props: { e } }));
@@ -47,10 +48,9 @@ const tabs = d.aletler.filter((t) => TABS[t]);
           </div>
         )}
       </div>
-      <div class="s-art" aria-hidden="true" style={`view-transition-name:cild-${e.id.replace(/[^a-z0-9-]/gi, '-')}`}>
-        <svg viewBox="-50 -50 100 100"><path d="M0-46 13-31 32-32 31-13 46 0 31 13 32 32 13 31 0 46-13 31-32 32-31 13-46 0-31-13-32-32-13-31Z" /><path d="M0-30 8.5-20.5 21-21 20.5-8.5 30 0 20.5 8.5 21 21 8.5 20.5 0 30-8.5 20.5-21 21-20.5 8.5-30 0-20.5-8.5-21-21-8.5-20.5Z" /><circle r="8" /></svg>
-      </div>
+      <div class="s-art" aria-hidden="true"><Mohur seed={e.id} vt={`cild-${e.id.replace(/[^a-z0-9-]/gi, '-')}`} /></div>
     </div>
+    <div class="s-edge" aria-hidden="true"></div>
   </section>
   <section class="wrap about" data-pagefind-body><Content /></section>
 
@@ -166,44 +166,44 @@ const tabs = d.aletler.filter((t) => TABS[t]);
   }));
 </script>
 <style>
-  .s-hero { --sb: var(--cild-siyer-bg); --si: var(--cild-siyer-ink); --sa: var(--cild-siyer-acc); position: relative; padding: 8.5rem 0 3.5rem; background: var(--sb); color: var(--si); overflow: hidden; isolation: isolate; }
+  .s-hero { --sb: var(--cild-siyer-bg); --si: var(--cild-siyer-ink); --sa: var(--cild-siyer-acc); position: relative; padding: 8.5rem 0 4.4rem; background: var(--sb); color: var(--si); overflow: hidden; isolation: isolate; }
   .s-cahiliyye { --sb: var(--cild-cahiliyye-bg); --si: var(--cild-cahiliyye-ink); --sa: var(--cild-cahiliyye-acc); }
   .s-felsefe { --sb: var(--cild-felsefe-bg); --si: var(--cild-felsefe-ink); --sa: var(--cild-felsefe-acc); }
   .s-tefsir { --sb: var(--cild-tefsir-bg); --si: var(--cild-tefsir-ink); --sa: var(--cild-tefsir-acc); }
   .s-nubuvvet { --sb: var(--cild-nubuvvet-bg); --si: var(--cild-nubuvvet-ink); --sa: var(--cild-nubuvvet-acc); }
-  .s-pat { position: absolute; inset: 0; z-index: -1; background: var(--naxis) 0 0 / 72px 72px; opacity: 0.1; mask-image: linear-gradient(90deg, transparent, #000 70%); }
+  .s-pat { position: absolute; inset: 0; z-index: -1; background: var(--sa); opacity: 0.13; -webkit-mask-image: var(--naxis), linear-gradient(90deg, transparent 20%, #000 75%); mask-image: var(--naxis), linear-gradient(90deg, transparent 20%, #000 75%); -webkit-mask-size: 88px 88px, 100% 100%; mask-size: 88px 88px, 100% 100%; -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .s-edge { position: absolute; left: 0; right: 0; bottom: -1px; height: 18px; background: var(--bg); -webkit-mask: var(--taq) center bottom / 40px 18px repeat-x; mask: var(--taq) center bottom / 40px 18px repeat-x; }
   .s-in { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); gap: 2rem; align-items: center; }
-  .s-kicker { display: inline-flex; gap: 0.4rem; font-weight: 600; font-size: 0.92rem; color: var(--sa); text-decoration: none; margin-bottom: 1rem; }
+  .s-kicker { display: inline-flex; gap: 0.4rem; font-weight: 500; font-size: 0.92rem; color: var(--sa); text-decoration: none; margin-bottom: 1rem; }
   .s-kicker::before { content: '←'; transition: transform var(--t-std) var(--ease); }
   .s-kicker:hover::before { transform: translateX(-4px); }
-  .s-alt { font-weight: 600; color: var(--sa); margin: 0 0 0.4rem; }
-  .s-hero h1 { color: inherit; font-size: clamp(2.2rem, 6.4vw, 4.4rem); letter-spacing: -0.045em; margin-bottom: 0.3em; }
+  .s-alt { font-weight: 500; color: var(--sa); margin: 0 0 0.5rem; }
+  .s-hero h1 { color: inherit; font-family: var(--f-display); font-weight: 600; font-size: clamp(2.4rem, 6.4vw, 4.6rem); line-height: 1.02; letter-spacing: -0.01em; margin-bottom: 0.3em; text-wrap: balance; }
   .s-sitat { font-family: var(--f-text); font-style: italic; font-size: 1.3rem; color: var(--sa); margin-bottom: 0.6rem; }
   .s-desc { max-width: 54ch; opacity: 0.88; font-size: 1.05rem; }
-  .s-art { justify-self: center; width: min(100%, 20rem); color: var(--sa); }
-  .s-art svg { display: block; width: 100%; animation: s-spin 90s linear infinite; }
-  .s-art path { fill: none; stroke: currentColor; stroke-width: 1.4; }
-  .s-art path + path { stroke-width: 1; opacity: 0.6; }
-  .s-art circle { fill: currentColor; }
+  .s-art { justify-self: center; width: min(100%, 22rem); --m0: color-mix(in srgb, var(--si) 70%, transparent); --m1: var(--sa); --m2: var(--lal); filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3)); }
+  .s-art :global(.mohur) { animation: s-spin 160s linear infinite; }
   @keyframes s-spin { to { transform: rotate(360deg); } }
-  .progress-box { display: grid; gap: 0.5rem; max-width: 30rem; margin-top: 1.6rem; padding: 1.1rem 1.2rem; border: 1px solid color-mix(in srgb, var(--si) 22%, transparent); border-radius: var(--r-m); background: color-mix(in srgb, var(--si) 7%, transparent); }
-  .pb-row strong { font-family: var(--f-display); font-size: 1.6rem; font-weight: 500; color: var(--sa); }
+  .progress-box { display: grid; gap: 0.5rem; max-width: 30rem; margin-top: 1.6rem; padding: 1.1rem 1.2rem; border: 1px solid color-mix(in srgb, var(--si) 22%, transparent); border-radius: var(--r-s); background: color-mix(in srgb, var(--si) 7%, transparent); }
+  .pb-row strong { font-family: var(--f-display); font-size: 1.6rem; font-weight: 600; color: var(--sa); }
   .pb-sub { font-size: 0.86rem; opacity: 0.75; }
-  .meter { display: block; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--si) 18%, transparent); overflow: hidden; }
+  .meter { display: block; height: 4px; background: color-mix(in srgb, var(--si) 18%, transparent); overflow: hidden; }
   .meter span { display: block; height: 100%; width: 0; background: var(--sa); transition: width 0.8s var(--ease-in); }
   .about { margin-top: 2rem; color: var(--muted); }
   .about :global(p) { margin: 0; max-width: 70ch; }
-  @media (max-width: 760px) { .s-in { grid-template-columns: 1fr; } .s-art { order: -1; width: 8rem; justify-self: start; margin-bottom: -1rem; } }
-  .tabs { position: sticky; top: 84px; z-index: 5; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 1.5rem; padding-top: 0.6rem; background: var(--bg); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  @media (max-width: 760px) { .chapters li::before { display: none; } .s-in { grid-template-columns: 1fr; } .s-art { order: -1; width: 8rem; justify-self: start; margin-bottom: -1rem; } }
+  .tabs { position: sticky; top: 68px; z-index: 5; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 1.5rem; padding-top: 0.6rem; background: var(--bg); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
   .panel h2 { margin-top: 0.5rem; }
   .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
   .chapters { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .chapters li { transition: background var(--t-std) var(--ease), padding var(--t-std) var(--ease); display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1.2rem; align-items: start; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
-  .ch-year { font-family: var(--f-display); font-size: 2.2rem; font-weight: 400; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+  .chapters li::before { content: ''; position: absolute; left: -1.6rem; top: 1.85rem; width: 12px; height: 12px; background: var(--accent-2); -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; opacity: 0; transform: scale(0.4) rotate(-45deg); transition: opacity var(--t-std) var(--ease), transform var(--t-slow) var(--e-enter); }
+  .chapters li:hover::before, .chapters li:focus-within::before { opacity: 1; transform: none; }
+  .chapters li { position: relative; transition: background var(--t-std) var(--ease), padding var(--t-std) var(--ease); display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1.2rem; align-items: start; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .ch-year { font-family: var(--f-display); font-size: 2.2rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1; color: var(--accent); }
   .ch-meta { display: flex; gap: 0.9rem; color: var(--muted); margin: 0 0 0.2rem; }
   .ch-done { display: none; color: var(--c-felsefe); }
   .is-done .ch-done { display: inline; }
-  .ch-body h3 { margin: 0; font-size: 1.4rem; }
+  .ch-body h3 { margin: 0; font-size: 1.4rem; font-family: var(--f-display); font-weight: 600; }
   .ch-body h3 a { color: var(--ink); text-decoration: none; }
   .ch-body h3 a:hover { color: var(--accent); text-decoration: underline; }
   .ch-quote { font-family: var(--f-text); font-style: italic; font-size: 1.2rem; color: var(--accent); margin: 0.3rem 0 0; }

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import EntBand from '../../components/EntBand.astro';
 import MapView from '../../components/MapView.astro';
 import { url, geriBaglantilar } from '../../lib/site';
 export async function getStaticPaths() {
@@ -14,6 +15,7 @@ const hadiseler = (await getCollection('hadiseler')).filter((h) => h.data.yer ==
 const yerler = all.map((y) => ({ id: y.id, ...y.data }));
 ---
 <Base title={d.ad} description={d.qisa}>
+  <EntBand seed={e.id} />
   <article class="wrap ent">
     <div class="wrap-narrow" data-pagefind-body>
       <a class="kicker" href={url('yerler/')}>Yerlər və xəritə</a>
@@ -28,10 +30,10 @@ const yerler = all.map((y) => ({ id: y.id, ...y.data }));
   </article>
 </Base>
 <style>
-  .ent { padding-top: 3rem; }
+  .ent { padding-top: 2.2rem; }
   .kicker { color: var(--accent); text-decoration: none; }
   .ent-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
-  h1 { font-size: var(--step-5); margin: 0.3rem 0; }
+  h1 { font-size: var(--step-5); font-weight: 600; margin: 0.3rem 0; }
   .ar { font-size: 2.4rem; color: var(--accent); }
   .roles { color: var(--accent); margin: 0; }
   .lead { font-size: 1.15em; margin-top: 1rem; }

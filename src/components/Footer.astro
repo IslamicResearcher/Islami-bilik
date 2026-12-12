@@ -3,7 +3,7 @@ import { url, SITE } from '../lib/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="kasi-border" aria-hidden="true"></div>
+  <div class="arkada" aria-hidden="true"></div>
   <div class="wrap">
     <div class="foot-top">
       <p class="foot-big">Bilik toplamaq üçün yox, <span>bağlamaq</span> üçün.</p>
@@ -40,28 +40,29 @@ const year = new Date().getFullYear();
       </nav>
     </div>
     <p class="foot-legal">
-      Qurani-Kərim mətni: The Noble Qur'an Encyclopedia (QuranEnc), quran-json paketi vasitəsilə, CC-BY-4.0. Azərbaycanca məal: Z. Bünyadov və V. Məmmədəliyev (Tanzil.net, qeyri-kommersiya istifadə şərti ilə). Şriftlər: Unbounded, Onest, Literata, Amiri (SIL Open Font License). {year}
+      Qurani-Kərim mətni: The Noble Qur'an Encyclopedia (QuranEnc), quran-json paketi vasitəsilə, CC-BY-4.0. Azərbaycanca məal: Z. Bünyadov və V. Məmmədəliyev (Tanzil.net, qeyri-kommersiya istifadə şərti ilə). Şriftlər: Reem Kufi, Readex Pro, Alegreya, Amiri (SIL Open Font License). {year}
     </p>
   </div>
 </footer>
 <style>
-  .site-footer { position: relative; margin-top: 6rem; padding: 0 0 2rem; background: var(--lajevard); color: #c3cdec; overflow: hidden; isolation: isolate; }
-  .site-footer::before { content: ''; position: absolute; inset: 0; background: var(--naxis) 0 0 / 80px 80px; opacity: 0.05; z-index: -1; }
-  .kasi-border {
-    height: 28px; margin-bottom: 4rem; background: var(--lajevard-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2 17 11 26 14 17 17 14 26 11 17 2 14 11 11Z' fill='%232ec4b6'/%3E%3Ccircle cx='14' cy='14' r='3' fill='%23f2b33d'/%3E%3Cpath d='M0 0h3L0 3zM28 0h-3l3 3zM0 28h3l-3-3zM28 28h-3l3-3z' fill='%23d0414f'/%3E%3C/svg%3E") 0 0 / 28px 28px repeat-x;
-  }
-  .foot-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-  .foot-big { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.7rem, 4.5vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em; color: #fff; margin: 0; max-width: 18ch; }
-  .foot-big span { color: var(--firuze); }
+  .site-footer { position: relative; margin-top: 7rem; padding: 0 0 2rem; background: var(--qoz); color: #dccbb6; isolation: isolate; }
+  .site-footer::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--kehreba); opacity: 0.07; -webkit-mask: var(--naxis) 0 0 / 88px 88px; mask: var(--naxis) 0 0 / 88px 88px; }
+  /* Tağlar sırası (arkada): altbilik məscid qalereyası kimi açılır */
+  .arkada { position: absolute; left: 0; right: 0; top: -27px; height: 28px; background: var(--qoz); -webkit-mask: var(--taq) center bottom / 56px 28px repeat-x; mask: var(--taq) center bottom / 56px 28px repeat-x; }
+  .wrap { padding-top: 4.5rem; }
+  .foot-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255, 247, 234, 0.12); }
+  .foot-big { font-family: var(--f-display); font-weight: 560; font-size: clamp(1.9rem, 4.6vw, 3.4rem); line-height: 1.04; color: #fff7ea; margin: 0; max-width: 17ch; text-wrap: balance; }
+  .foot-big span { color: inherit; }
   .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 2rem; padding-top: 2.5rem; }
-  .foot-name { font-family: var(--f-display); font-size: 1.2rem; color: #fff; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .foot-name { font-family: var(--f-display); font-size: 1.3rem; color: #fff7ea; margin: 0 0 0.5rem; font-weight: 480; }
+  .foot-name b { font-weight: 700; }
   .foot-about p:last-child { max-width: 30ch; }
-  .foot-h { font-weight: 650; color: #fff; margin: 0 0 0.7rem; }
-  nav a { display: block; width: fit-content; color: #c3cdec; text-decoration: none; padding: 0.28rem 0; font-size: 0.95rem; transition: color var(--t-quick) var(--ease), transform var(--t-quick) var(--ease); }
-  nav a:hover { color: var(--zeferan); transform: translateX(4px); }
-  .foot-legal { margin: 3rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.82rem; color: #8f9bc4; }
+  .foot-h { font-family: var(--f-display); font-weight: 600; color: var(--kehreba); margin: 0 0 0.7rem; font-size: 1.02rem; }
+  nav a { display: block; width: fit-content; color: #dccbb6; text-decoration: none; padding: 0.28rem 0; font-size: 0.95rem; transition: color var(--t-quick) var(--ease), transform var(--t-std) var(--e-enter); }
+  nav a:hover { color: #fff7ea; transform: translateX(4px); }
+  .foot-legal { margin: 3rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(255, 247, 234, 0.12); font-size: 0.8rem; color: #a8957f; }
   @media (max-width: 920px) {
-    .site-footer { padding-bottom: 7rem; }
+    .site-footer { padding-bottom: 6.5rem; }
     .foot-grid { grid-template-columns: 1fr 1fr; }
     .foot-about { grid-column: 1 / -1; }
   }

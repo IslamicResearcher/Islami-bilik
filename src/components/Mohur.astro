@@ -1,0 +1,32 @@
+---
+// Möhür (şəmsə): hər fəsil, silsilə və səhifə üçün adından hesablanan öz həndəsi nişanı.
+// Eyni ad həmişə eyni möhürü verir. Rənglər --m0, --m1, --m2 ilə verilir.
+import { seal } from '../lib/girih';
+interface Props { seed: string; class?: string; draw?: boolean; vt?: string }
+const { seed, class: cls, draw = true, vt } = Astro.props;
+const s = seal(seed);
+---
+<svg class:list={['mohur', cls, draw && 'mohur-draw']} viewBox="-100 -100 200 200" aria-hidden="true" data-fold={s.fold} style={vt ? `view-transition-name:${vt}` : undefined}>
+  <g class="m-lines">
+    {s.lines.map((l, i) => <path d={l.d} class={`t${l.tone}`} style={`--w:${l.w};--o:${l.o};--i:${i}`} pathLength="1" />)}
+  </g>
+  <g class="m-fills">
+    {s.fills.map((p, i) => <path d={p.d} class={`t${p.tone}`} style={`--i:${i}`} />)}
+  </g>
+</svg>
+<style>
+  .mohur { display: block; width: 100%; height: auto; overflow: visible; --m0: currentColor; --m1: var(--kehreba); --m2: var(--lal); }
+  .m-lines path { fill: none; stroke-width: var(--w); opacity: var(--o); stroke-linecap: round; stroke-linejoin: round; }
+  .m-lines .t0 { stroke: var(--m0); } .m-lines .t1 { stroke: var(--m1); } .m-lines .t2 { stroke: var(--m2); }
+  .m-fills .t0 { fill: var(--m1); } .m-fills .t1 { fill: var(--m0); opacity: 0.85; } .m-fills .t2 { fill: var(--m2); }
+  .m-fills path { transform-box: fill-box; transform-origin: center; }
+  /* Bir dəfəlik çəkiliş: cizgilər mərkəzdən çəkilir, sonra ləçəklər yerinə oturur */
+  .mohur-draw .m-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: m-draw 1.3s calc(0.1s + var(--i) * 0.12s) var(--e-calm) forwards; }
+  .mohur-draw .m-fills path { opacity: 0; transform: scale(0.2) rotate(-60deg); animation: m-petal 0.6s calc(0.7s + var(--i) * 0.02s) var(--e-enter) forwards; }
+  @keyframes m-draw { to { stroke-dashoffset: 0; } }
+  @keyframes m-petal { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .mohur-draw .m-lines path { stroke-dashoffset: 0; animation: none; }
+    .mohur-draw .m-fills path { opacity: 1; transform: none; animation: none; }
+  }
+</style>

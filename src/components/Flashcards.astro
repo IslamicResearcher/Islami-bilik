@@ -84,12 +84,25 @@ const { kartlar, qruplar = [] } = Astro.props;
 <style>
   .fc { max-width: 32rem; }
   .fc-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-  .fc-card { display: grid; width: 100%; min-height: 15rem; padding: 0; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; perspective: 1000px; }
-  .fc-face { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 1.5rem; text-align: center; transition: opacity 0.25s, transform 0.35s; }
-  .fc-back { opacity: 0; transform: translateY(8px); pointer-events: none; }
-  .is-flipped .fc-front { opacity: 0; transform: translateY(-8px); }
-  .is-flipped .fc-back { opacity: 1; transform: none; }
-  .fc-term { font-family: var(--f-display); font-size: 2.4rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+  .fc-card { display: grid; width: 100%; min-height: 16rem; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; font: inherit; perspective: 1200px; }
+  .fc-face {
+    position: relative; grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 2rem 1.8rem; text-align: center;
+    border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); box-shadow: var(--shadow);
+    backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.7s var(--e-enter);
+  }
+  .fc-face::before { content: ''; position: absolute; inset: 9px; border: 1px solid color-mix(in srgb, var(--zer) 45%, transparent); border-radius: 2px; pointer-events: none; }
+  .fc-face::after { content: ''; position: absolute; top: 3px; left: 50%; width: 13px; height: 13px; margin-left: -6.5px; background: var(--zer); -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; }
+  .fc-back { transform: rotateY(-180deg); background: var(--qoz); color: #f2e7d7; border-color: var(--qoz); }
+  .fc-back .fc-def { color: #f2e7d7; }
+  .is-flipped .fc-front { transform: rotateY(180deg); }
+  .is-flipped .fc-back { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .fc-face { transition: opacity 0.2s; transform: none !important; }
+    .fc-back { opacity: 0; }
+    .is-flipped .fc-front { opacity: 0; }
+    .is-flipped .fc-back { opacity: 1; }
+  }
+  .fc-term { font-family: var(--f-display); font-size: 2.4rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
   .fc-ar { font-size: 1.7rem; color: var(--accent); line-height: 1.4; }
   .fc-def { font-size: 1.1rem; line-height: 1.6; }
   .fc-actions { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }

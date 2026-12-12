@@ -1,0 +1,16 @@
+---
+// İnternet olmayanda göstərilən səhifə (service worker bunu yaddaşda saxlayır)
+import PageHead from '../components/PageHead.astro';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="İnternet bağlantısı yoxdur" noindex>
+  <PageHead title="Bağlantı yoxdur">Bu səhifə hələ cihazınızda saxlanmayıb. Əvvəl açdığınız səhifələr internetsiz də açılır.</PageHead>
+  <section class="wrap-narrow page">
+    <p><a class="btn" href={url('refim/')}>Rəfimə keç</a></p>
+    <p><a href={url()}>Ana səhifəyə qayıt</a></p>
+  </section>
+</Base>
+<style>
+  .page { padding: 3rem 0 4rem; }
+</style>

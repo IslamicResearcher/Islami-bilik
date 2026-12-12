@@ -72,22 +72,27 @@ const pts = (r: Yol) => r.noqteler.map((n) => byId.get(n)).filter(Boolean).map((
 </script>
 <style>
   .map { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-  .map-frame { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); padding: 0.5rem; color: var(--ink); }
+  .map-frame { position: relative; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); padding: 0.5rem; color: var(--ink); }
+  .map-frame::before { content: ''; position: absolute; inset: 6px; border: 1px solid color-mix(in srgb, var(--zer) 40%, transparent); pointer-events: none; }
   svg { display: block; width: 100%; height: auto; }
   .land { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; }
   .peninsula { fill: color-mix(in srgb, var(--accent) 9%, var(--surface-2)); }
   .sea { font-family: var(--f-text); font-style: italic; font-size: 17px; fill: var(--muted); opacity: 0.8; }
-  .compass path { fill: var(--accent); } .compass text { font-size: 12px; fill: var(--muted); }
+  .compass path { fill: var(--zer); } .compass text { font-size: 12px; fill: var(--muted); }
   .route { fill: none; stroke-width: 2.5; stroke-dasharray: 7 6; stroke-linecap: round; opacity: 0.75; }
   .route-ticaret { stroke: var(--c-cahiliyye); } .route-mektub { stroke: var(--c-siyer); }
   .has-route .route { opacity: 0.18; } .has-route .route.is-active { opacity: 1; stroke-width: 3.5; }
   .place { cursor: pointer; }
-  .place .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
-  .place .halo { fill: var(--accent); opacity: 0; }
+  .place .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; transition: r var(--t-std) var(--e-enter); }
+  .place .halo { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity var(--t-std) var(--ease); }
   .place:hover .halo, .place.is-active .halo { opacity: 0.22; }
+  .place.is-active .halo { animation: halo 2.4s var(--e-calm) infinite; }
+  .place.is-active .dot { r: 7; }
+  @keyframes halo { 50% { transform: scale(1.6); opacity: 0.08; } }
+  @media (prefers-reduced-motion: reduce) { .place.is-active .halo { animation: none; } }
   .place text { font-family: var(--f-text); font-size: 15px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
   .map-info { min-height: 8rem; padding: 1rem 1.1rem; border-radius: var(--r-s); background: var(--surface); border: 1px solid var(--line); }
-  .map-info :global(h3) { margin: 0; font-size: 1.7rem; }
+  .map-info :global(h3) { margin: 0; font-size: 1.7rem; font-family: var(--f-display); font-weight: 600; }
   .map-info :global(p) { margin: 0.3rem 0 0.6rem; }
   .map-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
   .map-routes { margin-top: 1.2rem; display: grid; gap: 0.3rem; }

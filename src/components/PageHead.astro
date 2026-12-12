@@ -1,13 +1,11 @@
 ---
-// Daxili səhifələrin lacivərd başlıq zolağı
+// Daxili səhifələrin başlığı: qoz torunun üzərində sərlövhə, sağda səhifənin öz möhürü
+import Mohur from './Mohur.astro';
 interface Props { title: string; kicker?: { ad: string; link: string }; ar?: string; vt?: string }
 const { title, kicker, ar, vt } = Astro.props;
 ---
 <section class="page-head band-top">
-  <svg class="ph-star" viewBox="-50 -50 100 100" aria-hidden="true">
-    <path d="M0-48 14-34 34-34 34-14 48 0 34 14 34 34 14 34 0 48-14 34-34 34-34 14-48 0-34-14-34-34-14-34Z" />
-    <path d="M-24-24H24V24H-24Z" /><path d="M0-34 34 0 0 34-34 0Z" /><circle r="7" />
-  </svg>
+  <div class="ph-seal" aria-hidden="true"><Mohur seed={title} /></div>
   <div class="wrap ph-in">
     {kicker && <a class="ph-kicker" href={kicker.link}>{kicker.ad}</a>}
     <div class="ph-title">
@@ -16,22 +14,27 @@ const { title, kicker, ar, vt } = Astro.props;
     </div>
     <div class="ph-lead"><slot /></div>
   </div>
+  <div class="ph-edge" aria-hidden="true"></div>
 </section>
 <style>
-  .page-head { padding: 8.5rem 0 3.4rem; }
+  .page-head { padding: 8.5rem 0 3.6rem; }
   .ph-in { position: relative; }
   .ph-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.2rem; }
-  .ph-title h1 { margin: 0 0 0.9rem; font-size: clamp(2.1rem, 6vw, 3.8rem); letter-spacing: -0.04em; animation: ph-rise 0.8s var(--ease-in) both; }
-  .ph-ar { font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--firuze); }
-  .ph-lead { max-width: 58ch; color: #c3cdec; font-size: 1.08rem; animation: ph-rise 0.8s 0.08s var(--ease-in) both; }
+  .ph-title h1 { margin: 0 0 0.8rem; font-size: clamp(2.4rem, 6.4vw, 4.2rem); font-weight: 640; animation: ph-rise 0.8s var(--e-enter) both; }
+  .ph-ar { font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--kehreba); }
+  .ph-lead { max-width: 58ch; color: #d9c8b3; font-size: 1.08rem; animation: ph-rise 0.8s 0.08s var(--e-enter) both; }
   .ph-lead :global(p) { margin: 0 0 0.6rem; color: inherit; }
-  .ph-kicker { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: 0.92rem; color: var(--firuze) !important; text-decoration: none; margin-bottom: 1rem; }
+  .ph-kicker { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 450; font-size: 0.94rem; color: #9be3c4 !important; text-decoration: none; margin-bottom: 1rem; }
   .ph-kicker::before { content: '←'; transition: transform var(--t-std) var(--ease); }
   .ph-kicker:hover::before { transform: translateX(-4px); }
-  .ph-star { position: absolute; right: -4rem; bottom: -6rem; width: 22rem; height: 22rem; color: var(--zeferan); opacity: 0.22; animation: ph-spin 120s linear infinite; }
-  .ph-star path { fill: none; stroke: currentColor; stroke-width: 0.8; }
-  .ph-star circle { fill: currentColor; }
+  .ph-seal { position: absolute; right: max(-2rem, calc((100vw - 80rem) / 2)); top: calc(50% + 34px); width: clamp(11rem, 22vw, 16.5rem); translate: 0 -50%; color: #fff7ea; opacity: 0.85; pointer-events: none; }
+  .ph-seal :global(.mohur) { --m0: rgba(255, 247, 234, 0.75); animation: ph-spin 160s linear infinite; }
+  /* Alt kənar: suvaq tağları, səhifə tağın altından başlayır */
+  .ph-edge { position: absolute; left: 0; right: 0; bottom: -1px; height: 18px; background: var(--bg); -webkit-mask: var(--taq) center bottom / 40px 18px repeat-x; mask: var(--taq) center bottom / 40px 18px repeat-x; }
   @keyframes ph-rise { from { opacity: 0; transform: translateY(18px); } }
   @keyframes ph-spin { to { transform: rotate(360deg); } }
-  @media (max-width: 700px) { .page-head { padding: 7rem 0 2.6rem; } .ph-star { width: 13rem; height: 13rem; right: -4rem; bottom: -4rem; } }
+  @media (max-width: 760px) {
+    .page-head { padding: 7rem 0 3rem; }
+    .ph-seal { width: 11rem; right: -3.5rem; top: 5.5rem; translate: 0 0; opacity: 0.4; }
+  }
 </style>

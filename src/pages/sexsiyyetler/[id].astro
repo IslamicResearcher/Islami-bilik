@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import EntBand from '../../components/EntBand.astro';
 import { url, geriBaglantilar } from '../../lib/site';
 export async function getStaticPaths() {
   return (await getCollection('sexsiyyetler')).map((e) => ({ params: { id: e.id }, props: { e } }));
@@ -12,6 +13,7 @@ const hadiseler = (await getCollection('hadiseler')).filter((h) => h.data.sexsle
 const t = (x?: { miladi?: number; hicri?: number; qeyd?: string }) => x ? [x.miladi && `${x.miladi}`, x.hicri !== undefined && `hicri ${x.hicri}`, x.qeyd].filter(Boolean).join(', ') : '';
 ---
 <Base title={d.ad} description={d.qisa}>
+  <EntBand seed={e.id} />
   <article class="wrap-narrow ent" data-pagefind-body>
     <a class="kicker" href={url('sexsiyyetler/')}>Şəxsiyyətlər</a>
     <div class="ent-head"><h1>{d.ad}</h1>{d.ereb && <span class="ar" lang="ar" dir="rtl">{d.ereb}</span>}</div>
@@ -25,10 +27,10 @@ const t = (x?: { miladi?: number; hicri?: number; qeyd?: string }) => x ? [x.mil
   </article>
 </Base>
 <style>
-  .ent { padding-top: 3rem; }
+  .ent { padding-top: 2.2rem; }
   .kicker { color: var(--accent); text-decoration: none; }
   .ent-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
-  h1 { font-size: var(--step-5); margin: 0.3rem 0; }
+  h1 { font-size: var(--step-5); font-weight: 600; margin: 0.3rem 0; }
   .ar { font-size: 2.4rem; color: var(--accent); }
   .roles { color: var(--accent); margin: 0; }
   .lead { font-size: 1.15em; margin-top: 1rem; }

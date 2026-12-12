@@ -40,26 +40,34 @@ import Icon from './Icon.astro';
   </form>
 </dialog>
 <style>
-  .settings { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); padding: 0; width: min(26rem, calc(100vw - 2rem)); box-shadow: var(--shadow); }
-  .settings::backdrop { background: rgba(10, 15, 30, 0.45); }
+  .settings { border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--r-s); background: var(--surface); color: var(--ink); padding: 0; width: min(26rem, calc(100vw - 2rem)); box-shadow: var(--shadow-lg); }
+  .settings[open] { animation: st-in 360ms var(--e-enter); }
+  @keyframes st-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+  .settings::backdrop { background: rgba(20, 13, 9, 0.5); backdrop-filter: blur(3px); }
+  @media (prefers-reduced-motion: reduce) { .settings[open] { animation: none; } }
   .settings-in { padding: 1.2rem 1.3rem 1rem; }
   .settings-top { display: flex; justify-content: space-between; align-items: center; }
   .settings-top h2 { margin: 0; font-size: 1.7rem; }
   fieldset { border: 0; padding: 0; margin: 1.1rem 0 0; }
   legend { font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; }
   .theme-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-  .theme-opt { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.6rem; border: 1px solid var(--line); border-radius: var(--r-s); cursor: pointer; font-size: 0.9rem; }
+  .theme-opt { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 0.55rem; border: 1px solid var(--line); border-radius: var(--r-s); cursor: pointer; font-size: 0.9rem; transition: border-color var(--t-std) var(--ease); }
   .theme-opt:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .theme-opt input, .seg input { position: absolute; opacity: 0; pointer-events: none; }
   .theme-opt:has(input:focus-visible), .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .sw { width: 100%; height: 2.2rem; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); }
-  [data-t='gece'] .sw { background: linear-gradient(135deg, #13203a 60%, #e3b95a 60%); }
-  [data-t='kagiz'] .sw { background: linear-gradient(135deg, #f2e9d6 60%, #7b3f1c 60%); }
-  [data-t='gunduz'] .sw { background: linear-gradient(135deg, #ffffff 60%, #1b2233 60%); }
-  .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .sw { position: relative; width: 100%; height: 2.6rem; border-radius: 3px; border: 1px solid rgba(0, 0, 0, 0.14); background: var(--sw-bg); overflow: hidden; }
+  .sw::before, .sw::after { content: ''; position: absolute; top: 50%; width: 18px; height: 18px; margin-top: -9px; -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; }
+  .sw::before { left: calc(50% - 15px); background: var(--sw-a); }
+  .sw::after { left: calc(50% + 1px); background: var(--sw-b); }
+  .theme-opt:hover .sw::before { transform: rotate(45deg); transition: transform var(--t-slow) var(--e-enter); }
+  [data-t='gece'] .sw { --sw-bg: #140d09; --sw-a: #f0b13a; --sw-b: #55c9a5; }
+  [data-t='kagiz'] .sw { --sw-bg: #efe6d2; --sw-a: #8f2a1c; --sw-b: #2c6a4c; }
+  [data-t='gunduz'] .sw { --sw-bg: #eceee8; --sw-a: #a3233a; --sw-b: #0b7451; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: var(--r-s); overflow: hidden; }
   .seg label { display: grid; place-items: center; min-height: 42px; cursor: pointer; font-size: 0.95rem; }
   .seg label + label { border-left: 1px solid var(--line); }
-  .seg label:has(input:checked) { background: var(--accent); color: var(--accent-ink); }
+  .seg label { transition: background var(--t-std) var(--ease), color var(--t-std) var(--ease); }
+  .seg label:has(input:checked) { background: var(--ink); color: var(--bg); }
   .switch { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; cursor: pointer; font-size: 0.95rem; }
   .switch input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
 </style>

@@ -46,7 +46,7 @@ const back = Object.fromEntries(await Promise.all(terms.map(async (t) => [t.id, 
 <style>
   .head { padding: 0 0 1rem; }
   .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
-  .filter-input { width: 100%; font: inherit; padding: 0.8rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); margin-top: 0.5rem; }
+  .filter-input { width: 100%; font: inherit; padding: 0.8rem 1rem; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); color: var(--ink); margin-top: 0.5rem; }
   .terms > div { padding: 1.2rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
   .terms > div.is-target, .terms > div:target { background: var(--mark); margin-inline: -0.8rem; padding-inline: 0.8rem; border-radius: var(--r-s); }
   dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; }

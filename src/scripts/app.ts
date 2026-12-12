@@ -99,13 +99,13 @@ if (page) {
   const key = location.pathname;
   const basliq = page.dataset.basliq || document.title;
   const nov = page.dataset.nov || 'Səhifə';
-  const bar = document.querySelector<HTMLElement>('.progress-bar');
+  const bar = document.querySelector<HTMLElement>('[data-tesbeh]');
   let last = 0;
   const onScroll = () => {
     const rect = page.getBoundingClientRect();
     const total = rect.height - window.innerHeight * 0.6;
     const faiz = Math.max(0, Math.min(100, Math.round(((-rect.top) / Math.max(total, 1)) * 100)));
-    if (bar) bar.style.transform = `scaleX(${faiz / 100})`;
+    if (bar) bar.style.setProperty('--read', String(faiz / 100));
     if (Math.abs(faiz - last) >= 5 || faiz === 100) {
       last = faiz;
       const p = get<Progress>(KEYS.progress, {});

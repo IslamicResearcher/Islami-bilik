@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import EntBand from '../../components/EntBand.astro';
 import { url } from '../../lib/site';
 export async function getStaticPaths() {
   return (await getCollection('yollar')).map((e) => ({ params: { id: e.id }, props: { e } }));
@@ -10,6 +11,7 @@ const { Content } = await render(e);
 const steps = e.data.addimlar.map((a) => ({ ...a, href: url(a.link) }));
 ---
 <Base title={e.data.basliq} description={e.data.tesvir}>
+  <EntBand seed={e.id} />
   <article class="wrap-narrow path" data-pagefind-body>
     <a class="kicker" href={url('yollar/')}>Öyrənmə yolları</a>
     <h1>{e.data.basliq}</h1>
@@ -26,14 +28,19 @@ const steps = e.data.addimlar.map((a) => ({ ...a, href: url(a.link) }));
   </article>
 </Base>
 <style>
-  .path { padding-top: 3rem; } .kicker { color: var(--accent); text-decoration: none; }
+  .path { padding-top: 2.2rem; } .kicker { color: var(--accent); text-decoration: none; }
   h1 { font-size: var(--step-5); margin: 0.3rem 0 0.5rem; }
   .steps { list-style: none; padding: 0; margin: 2rem 0; position: relative; }
-  .steps::before { content: ''; position: absolute; left: 1.15rem; top: 1rem; bottom: 1rem; border-left: 2px dashed var(--line); }
+  .steps::before { content: ''; position: absolute; left: calc(1.15rem - 1px); top: 1rem; bottom: 1rem; border-left: 2px dotted color-mix(in srgb, var(--zer) 60%, var(--line)); }
   .steps li { display: grid; grid-template-columns: 2.3rem 1fr; gap: 1.1rem; align-items: center; padding: 0.7rem 0; position: relative; }
-  .st-no { width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); color: var(--accent); font-weight: 600; z-index: 1; }
-  .is-done .st-no { background: var(--accent); color: var(--accent-ink); }
+  .st-no { position: relative; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; color: var(--accent); font-weight: 600; font-size: 0.92rem; z-index: 1; isolation: isolate; }
+  .st-no::before, .st-no::after { content: ''; position: absolute; z-index: -1; -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; transition: transform var(--t-slow) var(--e-enter), background var(--t-std) var(--ease); }
+  .st-no::before { inset: 0; background: var(--accent); }
+  .st-no::after { inset: 3px; background: var(--bg); }
+  .steps li:hover .st-no::before { transform: rotate(45deg); }
+  .is-done .st-no { color: var(--accent-ink); }
+  .is-done .st-no::after { background: transparent; }
   .steps a { display: flex; flex-direction: column; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: var(--r-s); text-decoration: none; color: var(--ink); background: var(--surface); }
   .steps a:hover { border-color: var(--accent); }
-  .st-title { font-family: var(--f-ui); font-size: 1.12rem; font-weight: 650; letter-spacing: -0.01em; }
+  .st-title { font-family: var(--f-display); font-size: 1.15rem; font-weight: 600; }
 </style>

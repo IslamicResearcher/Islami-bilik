@@ -80,16 +80,17 @@ const quick = [
 </script>
 <style>
   .palette { padding: 0; border: 0; background: transparent; width: min(40rem, calc(100vw - 1.5rem)); max-height: min(36rem, 80vh); margin: 12vh auto auto; overflow: visible; }
-  .palette::backdrop { background: rgba(8, 17, 58, 0.55); backdrop-filter: blur(6px); }
+  .palette::backdrop { background: rgba(20, 13, 9, 0.6); backdrop-filter: blur(6px); }
   .palette[open] .pal-in { animation: pal-in 320ms var(--ease-in) both; }
   .palette[open]::backdrop { animation: fade 240ms var(--ease) both; }
-  @keyframes pal-in { from { opacity: 0; transform: translateY(-14px) scale(0.97); } }
+  @keyframes pal-in { from { opacity: 0; transform: translateY(-14px) scale(0.97); clip-path: inset(0 0 60% 0); } }
   @keyframes fade { from { opacity: 0; } }
-  .pal-in { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-lg); overflow: hidden; }
+  .pal-in { position: relative; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--r-s); box-shadow: var(--shadow-lg); overflow: hidden; }
+  .pal-in::after { content: ''; position: absolute; right: -3rem; bottom: -3rem; width: 11rem; height: 11rem; background: var(--accent-2); opacity: 0.06; pointer-events: none; -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; }
   .pal-form { display: flex; align-items: center; gap: 0.7rem; padding: 0.4rem 0.8rem 0.4rem 1.2rem; border-bottom: 1px solid var(--line); color: var(--muted); }
   .pal-form input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 1.15rem; padding: 0.9rem 0; }
   .pal-form input::-webkit-search-cancel-button { display: none; }
-  .pal-esc { font: inherit; font-size: 0.78rem; padding: 0.25rem 0.55rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); cursor: pointer; }
+  .pal-esc { font: inherit; font-size: 0.78rem; padding: 0.25rem 0.55rem; border-radius: 4px; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); cursor: pointer; }
   .pal-body { padding: 1rem 1.2rem 1.2rem; max-height: calc(min(36rem, 80vh) - 4rem); overflow-y: auto; }
   .pal-h { font-weight: 650; font-size: 0.88rem; margin: 0 0 0.6rem; color: var(--muted); }
   .pal-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -98,9 +99,11 @@ const quick = [
   .pal-results { list-style: none; margin: 0.5rem 0 0; padding: 0; }
   .pal-results :global(li) { animation: res-in 360ms calc(var(--i) * 35ms) var(--ease-in) both; }
   @keyframes res-in { from { opacity: 0; transform: translateY(8px); } }
-  .pal-results :global(a) { display: block; padding: 0.75rem 0.9rem; border-radius: 14px; text-decoration: none; color: var(--ink); outline: none; }
+  .pal-results :global(a) { position: relative; display: block; padding: 0.75rem 0.9rem 0.75rem 1.6rem; border-radius: var(--r-s); text-decoration: none; color: var(--ink); outline: none; }
+  .pal-results :global(a::before) { content: ''; position: absolute; left: 0.4rem; top: 1.05rem; width: 10px; height: 10px; background: var(--accent-2); opacity: 0.35; -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; transition: opacity var(--t-std) var(--ease), transform var(--t-slow) var(--e-enter); }
+  .pal-results :global(a:hover::before), .pal-results :global(a:focus-visible::before) { opacity: 1; transform: rotate(45deg); }
   .pal-results :global(a:hover), .pal-results :global(a:focus-visible) { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-  .pal-results :global(.pr-t) { display: block; font-weight: 650; }
+  .pal-results :global(.pr-t) { display: block; font-weight: 600; }
   .pal-results :global(.pr-x) { display: block; font-size: 0.87rem; color: var(--muted); margin-top: 0.15rem; }
   .pal-results :global(mark) { background: var(--mark); color: inherit; border-radius: 3px; }
 </style>

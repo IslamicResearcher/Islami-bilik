@@ -1,8 +1,8 @@
 ---
-import '@fontsource-variable/unbounded/wght.css';
-import '@fontsource-variable/onest/wght.css';
-import '@fontsource-variable/literata/wght.css';
-import '@fontsource-variable/literata/wght-italic.css';
+import '@fontsource-variable/reem-kufi/wght.css';
+import '@fontsource-variable/readex-pro/wght.css';
+import '@fontsource-variable/alegreya/wght.css';
+import '@fontsource-variable/alegreya/wght-italic.css';
 import '@fontsource/amiri/400.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -33,11 +33,13 @@ const og = new URL(url('og.png'), Astro.site);
     <meta property="og:image" content={og} />
     <meta property="og:locale" content="az_AZ" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0c1a4f" />
+    <meta name="theme-color" content="#eceee8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#140d09" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('icon-192.png')} />
     <link rel="manifest" href={url('manifest.webmanifest')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.ad}: yeni yazılar`} href={url('rss.xml')} />
     <script is:inline>
       // Rejimi səhifə görünməzdən əvvəl tətbiq et (yanıb-sönmə olmasın)
       (function () {
@@ -52,6 +54,58 @@ const og = new URL(url('og.png'), Astro.site);
         if (s.lh && s.lh !== 'orta') d.dataset.lh = s.lh;
         if (s.serh === false) d.dataset.serh = 'off';
         if (s.hasiye === false) d.dataset.hasiye = 'off';
+      })();
+    </script>
+    <script is:inline>
+      // Səhifə keçidi: yeni səhifə kliklənən nöqtədən yayılan səkkizguşəli ulduzlar torundan açılır.
+      // Həndəsə src/lib/girih.ts-dəki bloomFrames ilə eynidir; ilk kadrdan əvvəl işləməli olduğu üçün burada daxili yazılıb.
+      (function () {
+        var d = document.documentElement;
+        addEventListener('click', function (e) {
+          try { sessionStorage.setItem('ib:vt', JSON.stringify([e.clientX / innerWidth, e.clientY / innerHeight])); } catch (_) {}
+        }, true);
+        if (!('onpagereveal' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var R8 = Math.SQRT1_2 / Math.cos(Math.PI / 8);
+        function star(x, y, r, rot) {
+          var s = '';
+          for (var i = 0; i < 16; i++) {
+            var a = (rot + 22.5 * i) * Math.PI / 180, q = i % 2 ? r * R8 : r;
+            s += (i ? 'L' : 'M') + (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1);
+          }
+          return s + 'Z';
+        }
+        function frames(W, H, ox, oy) {
+          var c = Math.max(68, Math.min(124, Math.round(Math.min(W, H) / 6.5))), K = 12, spread = 0.5;
+          var cols = Math.ceil(W / c) + 1, rows = Math.ceil(H / c) + 1, x0 = (W - (cols - 1) * c) / 2, y0 = (H - (rows - 1) * c) / 2;
+          var pts = [], dmax = 1;
+          for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
+            var x = x0 + i * c, y = y0 + j * c, dd = Math.hypot(x - ox, y - oy);
+            pts.push([x, y, dd]); if (dd > dmax) dmax = dd;
+          }
+          var out = [];
+          for (var k = 0; k <= K; k++) {
+            var t = k / K, p = '';
+            for (var n = 0; n < pts.length; n++) {
+              var v = Math.min(1, Math.max(0, (t - (pts[n][2] / dmax) * spread) / (1 - spread)));
+              v = 1 - Math.pow(1 - v, 3);
+              p += star(pts[n][0], pts[n][1], Math.max(0.01, v * c * 0.98), 45 - 45 * v);
+            }
+            out.push("path('" + p + "')");
+          }
+          return out;
+        }
+        addEventListener('pagereveal', function (e) {
+          var vt = e.viewTransition;
+          if (!vt) return;
+          var o = [0.5, 0.42];
+          try { var s = JSON.parse(sessionStorage.getItem('ib:vt') || 'null'); if (s) o = s; sessionStorage.removeItem('ib:vt'); } catch (_) {}
+          d.classList.add('vt-bloom');
+          vt.ready.then(function () {
+            var W = innerWidth, H = innerHeight;
+            d.animate({ clipPath: frames(W, H, o[0] * W, o[1] * H) }, { duration: 820, easing: 'linear', pseudoElement: '::view-transition-new(root)' });
+          }).catch(function () {});
+          vt.finished.finally(function () { d.classList.remove('vt-bloom'); });
+        });
       })();
     </script>
   </head>
@@ -70,6 +124,6 @@ const og = new URL(url('og.png'), Astro.site);
   </body>
 </html>
 <style is:global>
-  main { padding-top: 6.5rem; }
-  .band-top { margin-top: -6.5rem; }
+  main { padding-top: 5.5rem; }
+  .band-top { margin-top: -5.5rem; }
 </style>

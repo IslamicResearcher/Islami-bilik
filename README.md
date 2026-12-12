@@ -34,5 +34,5 @@ npm run build    # dist/ qovluğu + axtarış indeksi
 ## Lisenziyalar
 
 - Qurani-Kərim mətni: The Noble Qur'an Encyclopedia (QuranEnc), [quran-json](https://github.com/risan/quran-json) paketi vasitəsilə, CC-BY-4.0.
-- Şriftlər: Cormorant Garamond, Source Serif 4, Amiri (SIL Open Font License).
+- Şriftlər: Reem Kufi, Readex Pro, Alegreya, Amiri (SIL Open Font License).
 - Dizayn dili: `DESIGN.md`.
