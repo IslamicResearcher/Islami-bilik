@@ -40,28 +40,11 @@ if (spines) {
   });
 }
 
-/* ---------- Səkkiz qapı: qapı ilə ulduzun guşəsi birlikdə yanır ---------- */
-const gates = document.querySelector<HTMLElement>('[data-gates]');
-if (gates) {
-  const ad = gates.querySelector<HTMLElement>('[data-g-ad]');
-  const desc = gates.querySelector<HTMLElement>('[data-g-desc]');
-  const ad0 = ad?.textContent ?? '';
-  const kites = new Map([...gates.querySelectorAll<SVGPathElement>('[data-kite]')].map((k) => [k.dataset.kite!, k]));
-  const links = [...gates.querySelectorAll<HTMLAnchorElement>('[data-gate]')];
-  const light = (a: HTMLAnchorElement | null) => {
-    links.forEach((l) => l.classList.toggle('is-lit', l === a));
-    kites.forEach((k, key) => k.classList.toggle('is-lit', Boolean(a) && key === a!.dataset.gate));
-    if (ad) ad.textContent = a ? (a.querySelector('.gate-ad')?.textContent ?? '') : ad0;
-    if (desc) desc.textContent = a ? (a.querySelector('.gate-desc')?.textContent ?? '') : '';
-  };
-  links.forEach((a) => {
-    a.addEventListener('pointerenter', () => light(a));
-    a.addEventListener('focus', () => light(a));
-    a.addEventListener('blur', () => light(null));
-  });
-  gates.addEventListener('pointerleave', () => light(null));
-  if (reduce) gates.classList.add('is-drawn');
-  else inView(gates, () => { gates.classList.add('is-drawn'); }, { amount: 0.35 });
+/* ---------- Səkkiz qapı: bölmə görünəndə qapılar aralanır (toxunuşlu ekranda açılır) ---------- */
+const facade = document.querySelector<HTMLElement>('[data-doors]');
+if (facade) {
+  if (reduce) facade.classList.add('is-in', 'is-static');
+  else inView(facade, () => { facade.classList.add('is-in'); }, { amount: 0.35 });
 }
 
 /* ---------- Nur ayəsi: çıraq yanır, işıq mətnin üstündən sağdan sola keçir ---------- */

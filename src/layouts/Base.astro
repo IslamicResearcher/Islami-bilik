@@ -57,8 +57,8 @@ const og = new URL(url('og.png'), Astro.site);
       })();
     </script>
     <script is:inline>
-      // Səhifə keçidi: yeni səhifə kliklənən nöqtədən yayılan səkkizguşəli ulduzlar torundan açılır.
-      // Həndəsə src/lib/girih.ts-dəki bloomFrames ilə eynidir; ilk kadrdan əvvəl işləməli olduğu üçün burada daxili yazılıb.
+      // Səhifə keçidi: yeni səhifə kliklənən nöqtədən böyüyən tək səkkizguşəli ulduzla (۞) açılır.
+      // Tək fiqur olduğu üçün ulduzlar arasında xaç şəkilli boşluq yaranmır. İlk kadrdan əvvəl işləməli olduğu üçün burada daxili yazılıb.
       (function () {
         var d = document.documentElement;
         addEventListener('click', function (e) {
@@ -75,22 +75,12 @@ const og = new URL(url('og.png'), Astro.site);
           return s + 'Z';
         }
         function frames(W, H, ox, oy) {
-          var c = Math.max(68, Math.min(124, Math.round(Math.min(W, H) / 6.5))), K = 12, spread = 0.5;
-          var cols = Math.ceil(W / c) + 1, rows = Math.ceil(H / c) + 1, x0 = (W - (cols - 1) * c) / 2, y0 = (H - (rows - 1) * c) / 2;
-          var pts = [], dmax = 1;
-          for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
-            var x = x0 + i * c, y = y0 + j * c, dd = Math.hypot(x - ox, y - oy);
-            pts.push([x, y, dd]); if (dd > dmax) dmax = dd;
-          }
-          var out = [];
+          // Ulduzun iç radiusu ən uzaq küncə çatanda ekran tam örtülür
+          var far = Math.max(Math.hypot(ox, oy), Math.hypot(W - ox, oy), Math.hypot(ox, H - oy), Math.hypot(W - ox, H - oy));
+          var Rmax = far / R8 + 4, K = 14, out = [];
           for (var k = 0; k <= K; k++) {
-            var t = k / K, p = '';
-            for (var n = 0; n < pts.length; n++) {
-              var v = Math.min(1, Math.max(0, (t - (pts[n][2] / dmax) * spread) / (1 - spread)));
-              v = 1 - Math.pow(1 - v, 3);
-              p += star(pts[n][0], pts[n][1], Math.max(0.01, v * c * 0.98), 45 - 45 * v);
-            }
-            out.push("path('" + p + "')");
+            var t = k / K, v = 1 - Math.pow(1 - t, 3);
+            out.push("path('" + star(ox, oy, Math.max(0.5, v * Rmax), -45 + 67.5 * v) + "')");
           }
           return out;
         }
@@ -102,7 +92,7 @@ const og = new URL(url('og.png'), Astro.site);
           d.classList.add('vt-bloom');
           vt.ready.then(function () {
             var W = innerWidth, H = innerHeight;
-            d.animate({ clipPath: frames(W, H, o[0] * W, o[1] * H) }, { duration: 820, easing: 'linear', pseudoElement: '::view-transition-new(root)' });
+            d.animate({ clipPath: frames(W, H, o[0] * W, o[1] * H) }, { duration: 720, easing: 'linear', pseudoElement: '::view-transition-new(root)' });
           }).catch(function () {});
           vt.finished.finally(function () { d.classList.remove('vt-bloom'); });
         });

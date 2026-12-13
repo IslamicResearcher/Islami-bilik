@@ -1,4 +1,5 @@
-// Girih həndəsəsi: səkkizguşəli ulduz (xatəm), ulduz-xaç toru və möhürlər.
+// Girih həndəsəsi: səkkizguşəli ulduz (Rub əl-Hizb), aypara, səkkizbucaqlı tor və möhürlər.
+// Xaç və altıguşəli ulduz yaradan fiqurlar qəsdən yoxdur.
 // Bütün naxışlar burada hesablanır: həm qurulma zamanı (SVG), həm brauzerdə (kətan, keçid).
 
 export type Pt = [number, number];
@@ -27,6 +28,16 @@ export function starPolygon(n: number, k: number, r: number, rot = -90) {
 }
 export const circlePath = (r: number) => `M${f(r)} 0A${f(r)} ${f(r)} 0 1 1 ${f(-r)} 0A${f(r)} ${f(r)} 0 1 1 ${f(r)} 0`;
 
+/** Aypara (hilal): radiusu r olan dairədən, açılış istiqamətinə (rot, dərəcə) d qədər sürüşmüş r2 dairəsi çıxılır */
+export function hilal(cx: number, cy: number, r: number, rot = 0, d = r * 0.36, r2 = r * 0.84) {
+  const x = (d * d + r * r - r2 * r2) / (2 * d);
+  const y = Math.sqrt(Math.max(0, r * r - x * x));
+  const c = Math.cos(rot * D), sn = Math.sin(rot * D);
+  const T = (px: number, py: number) => `${f(cx + px * c - py * sn)} ${f(cy + px * sn + py * c)}`;
+  const big = x - d > 0 ? 1 : 0;
+  return `M${T(x, -y)}A${f(r)} ${f(r)} 0 1 0 ${T(x, y)}A${f(r2)} ${f(r2)} 0 ${big} 1 ${T(x, -y)}Z`;
+}
+
 /* ---------- Toxumlu təsadüf: eyni ad həmişə eyni möhürü verir ---------- */
 export function hash(s: string) {
   let h = 2166136261;
@@ -50,7 +61,8 @@ export function seal(seed: string): Seal {
   const lines: Seal['lines'] = [];
   const fills: Seal['fills'] = [];
   const P = (rad: number, a: number): Pt => [rad * Math.cos(a * D), rad * Math.sin(a * D)];
-  const ks = Array.from({ length: Math.max(1, Math.floor((fold - 1) / 2) - 1) }, (_, i) => i + 2);
+  // Yalnız təhlükəsiz {n/k} ulduzları: {12/4} (altıguşəli ulduzlar) və {10/4} (beşguşəli ulduzlar) çıxarılıb
+  const ks = ({ 8: [2, 3], 10: [2, 3], 12: [2, 3, 5], 16: [2, 3, 4, 5, 6] } as Record<number, number[]>)[fold];
   const dot = (x: number, y: number, rad: number) => `M${f(x + rad)} ${f(y)}A${f(rad)} ${f(rad)} 0 1 1 ${f(x - rad)} ${f(y)}A${f(rad)} ${f(rad)} 0 1 1 ${f(x + rad)} ${f(y)}Z`;
   const kite = (r1: number, r2: number, r3: number, a: number, w: number) => toPath([P(r1, a), P(r2, a + w), P(r3, a), P(r2, a - w)]);
   const leaf = (r1: number, r2: number, a: number, w: number) => {
@@ -100,58 +112,64 @@ export function seal(seed: string): Seal {
   // Xarici uclarda kiçik nöqtələr (bəzən)
   if (r() < 0.5) for (let i = 0; i < fold; i++) { const [x, y] = P(R1 + (ring === 'tek' ? -2 : 6), rot0 + step * i); fills.push({ d: dot(x, y, 2.4), tone: 0 }); }
 
-  // 4. Mərkəz: ulduz, ləçəkli gül və ya iç-içə halqa
-  const core = pick(['ulduz', 'gul', 'halqa']);
+  // 4. Mərkəz: aypara və ulduz, ləçəkli gül, iç-içə halqa və ya ulduz
+  const core = pick(['hilal', 'hilal', 'ulduz', 'gul', 'halqa']);
   const cr = Math.min(inner - 6, 22 + r() * 8);
+  if (core === 'hilal') {
+    // Aypara ilə səkkizguşəli ulduz (Azərbaycan bayrağındakı kimi)
+    const hr = cr * 0.95;
+    fills.push({ d: hilal(-hr * 0.12, 0, hr, 0), tone: 2 });
+    fills.push({ d: toPath(starPts(hr * 0.5, 0, hr * 0.3, 8, KHATAM, 0)), tone: 2 });
+    return { fold, lines, fills };
+  }
   if (core === 'gul') for (let i = 0; i < fold; i++) fills.push({ d: leaf(3, cr, rot0 + step * i, step * 0.3), tone: 2 });
   else if (core === 'halqa') { fills.push({ d: dot(0, 0, cr * 0.42), tone: 2 }); lines.push({ d: circlePath(cr * 0.75), w: 1.4, o: 0.9, tone: 2 }); }
   else { for (let i = 0; i < fold; i++) fills.push({ d: kite(cr * 0.35, cr * 0.65, cr, rot0 + step * i, step * 0.3), tone: 2 }); }
-  fills.push({ d: toPath(starPts(0, 0, cr * 0.32 + 4, fold / 2 >= 4 ? fold / 2 : fold, 0.5, rot0)), tone: 2 });
+  // Mərkəzdə həmişə səkkizguşəli ulduz (Rub əl-Hizb)
+  fills.push({ d: toPath(starPts(0, 0, cr * 0.32 + 4, 8, KHATAM, rot0)), tone: 2 });
   return { fold, lines, fills };
 }
 
-/* ---------- Ulduz-xaç toru (kətan və şəbəkə üçün) ---------- */
-export interface Piece { kind: 'ulduz' | 'xac'; cx: number; cy: number; pts: Pt[]; i: number; j: number }
-const CROSS: Pt[] = (() => {
-  const a = 0.5 - Math.SQRT1_2 / 2; // 0.146
-  const b = Math.SQRT1_2 / 2;       // 0.354
-  return [[0, -0.5], [a, -b], [a, -a], [b, -a], [0.5, 0], [b, a], [a, a], [a, b], [0, 0.5], [-a, b], [-a, a], [-b, a], [-0.5, 0], [-b, -a], [-a, -a], [-a, -b]];
-})();
-/** Ekranı tam örtən ulduz və xaç parçaları. s: tor addımı (px) */
-export function tiling(W: number, H: number, s: number): Piece[] {
-  const out: Piece[] = [];
+/* ---------- Səkkizbucaqlı tor: hər gözdə Rub əl-Hizb ulduzu, aralarda kiçik romb ---------- */
+// Səkkizbucaqlılar düz tərəfləri ilə bir-birinə söykənir, künclərdəki boşluqlar romb olur.
+// Bu düzülüşdə xaç şəkilli boşluq yaranmır (köhnə ulduz-xaç torundan fərqli olaraq).
+export interface Piece { kind: 'ulduz' | 'yelken' | 'romb'; cx: number; cy: number; pts: Pt[]; i: number; j: number; k: number }
+export interface Cell8 { cx: number; cy: number; oct: Pt[]; star: Pt[]; sqA: Pt[]; sqB: Pt[]; i: number; j: number }
+const RO = 0.5 / Math.cos(22.5 * D); // səkkizbucaqlının xarici radiusu (addım = 1)
+const RS = 0.42;                     // ulduzun uclarının radiusu: uclar tərəflərə toxunmur
+export function octCells(W: number, H: number, s: number): Cell8[] {
+  const out: Cell8[] = [];
   const cols = Math.ceil(W / s) + 1, rows = Math.ceil(H / s) + 1;
   const ox = (W - (cols - 1) * s) / 2, oy = (H - (rows - 1) * s) / 2;
+  const P = (cx: number, cy: number, rad: number, a: number): Pt => [cx + rad * Math.cos(a * D), cy + rad * Math.sin(a * D)];
   for (let j = -1; j <= rows; j++) for (let i = -1; i <= cols; i++) {
     const cx = ox + i * s, cy = oy + j * s;
-    out.push({ kind: 'ulduz', cx, cy, pts: starPts(cx, cy, s / 2), i, j });
-    const xx = cx + s / 2, xy = cy + s / 2;
-    out.push({ kind: 'xac', cx: xx, cy: xy, pts: CROSS.map(([x, y]) => [xx + x * s, xy + y * s] as Pt), i, j });
+    out.push({
+      cx, cy, i, j,
+      oct: Array.from({ length: 8 }, (_, k) => P(cx, cy, RO * s, 22.5 + 45 * k)),
+      star: starPts(cx, cy, RS * s, 8, KHATAM, 0),
+      sqA: [0, 90, 180, 270].map((a) => P(cx, cy, RS * s, a)),
+      sqB: [45, 135, 225, 315].map((a) => P(cx, cy, RS * s, a)),
+    });
   }
   return out;
 }
-
-/* ---------- Səhifə keçidi: yeni səhifə ulduzlar torundan açılır ---------- */
-/** Ulduzlar kliklənən nöqtədən dalğa ilə böyüyür. K+1 kadr üçün clip-path path() sətirləri qaytarır. */
-export function bloomFrames(W: number, H: number, ox: number, oy: number, cell: number, K = 10): string[] {
-  const centers: Pt[] = [];
-  const cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1;
-  const x0 = (W - (cols - 1) * cell) / 2, y0 = (H - (rows - 1) * cell) / 2;
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) centers.push([x0 + i * cell, y0 + j * cell]);
-  const dist = centers.map(([x, y]) => Math.hypot(x - ox, y - oy));
-  const dmax = Math.max(...dist, 1);
-  const spread = 0.5; // dalğanın vaxt payı
-  const ease = (p: number) => 1 - Math.pow(1 - p, 3);
-  const Rmax = cell * 0.98;
-  return Array.from({ length: K + 1 }, (_, k) => {
-    const t = k / K;
-    let d = '';
-    centers.forEach(([x, y], n) => {
-      const delay = (dist[n] / dmax) * spread;
-      const p = ease(Math.min(1, Math.max(0, (t - delay) / (1 - spread))));
-      const R = Math.max(0.01, p * Rmax);
-      d += toPath(starPts(x, y, R, 8, KHATAM, 45 - 45 * p));
-    });
-    return `path('${d}')`;
-  });
+/** Kətanda rənglənən şüşə parçaları: ulduz, onu əhatə edən 8 yelkən və künclərdəki romblar */
+export function tiling(W: number, H: number, s: number): Piece[] {
+  const out: Piece[] = [];
+  const ri = RS * KHATAM;
+  for (const c of octCells(W, H, s)) {
+    const { cx, cy, i, j } = c;
+    const P = (rad: number, a: number): Pt => [cx + rad * s * Math.cos(a * D), cy + rad * s * Math.sin(a * D)];
+    out.push({ kind: 'ulduz', cx, cy, pts: c.star, i, j, k: 0 });
+    for (let k = 0; k < 8; k++) {
+      const a = 45 * k;
+      const pts: Pt[] = [P(ri, a - 22.5), P(RO, a - 22.5), P(RO, a + 22.5), P(ri, a + 22.5), P(RS, a)];
+      const [mx, my] = P((RO + RS) / 2, a);
+      out.push({ kind: 'yelken', cx: mx, cy: my, pts, i, j, k });
+    }
+    const rx = cx + s / 2, ry = cy + s / 2, q = s * (1 - Math.SQRT1_2);
+    out.push({ kind: 'romb', cx: rx, cy: ry, pts: [[rx, ry - q], [rx + q, ry], [rx, ry + q], [rx - q, ry]], i, j, k: 0 });
+  }
+  return out;
 }

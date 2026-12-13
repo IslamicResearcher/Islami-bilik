@@ -36,9 +36,10 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) 
     const s = get<Record<string, unknown>>(KEYS.settings, {});
     s.theme = next;
     set(KEYS.settings, s);
-    const apply = () => { root.dataset.theme = next; };
+    const apply = () => { root.classList.add('no-tr'); root.dataset.theme = next; };
+    const done = () => requestAnimationFrame(() => root.classList.remove('no-tr', 'vt-theme'));
     const d = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
-    if (!d.startViewTransition || reduce) { apply(); return; }
+    if (!d.startViewTransition || reduce) { apply(); requestAnimationFrame(done); return; }
     // Yeni rəng düymədən dairə kimi yayılır
     const r = b.getBoundingClientRect();
     const x = (e as MouseEvent).clientX || r.left + r.width / 2;
@@ -51,8 +52,8 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) 
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
         { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
       );
-      a.finished.finally(() => root.classList.remove('vt-theme'));
-    }).catch(() => root.classList.remove('vt-theme'));
+      a.finished.finally(done);
+    }).catch(done);
   });
 });
 

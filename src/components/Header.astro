@@ -18,8 +18,8 @@ const cur = (h: string) => (path.startsWith(h) ? 'page' : undefined);
       <svg class="seal" viewBox="-20 -20 40 40" aria-hidden="true">
         <rect class="s-a" x="-12" y="-12" width="24" height="24" />
         <rect class="s-b" x="-12" y="-12" width="24" height="24" transform="rotate(45)" />
-        <circle class="s-c" r="5.2" />
-        <circle class="s-d" r="2.2" />
+        <path class="s-c" d="M3.2 -6.2A7.6 7.6 0 1 0 3.2 6.2A6.4 6.4 0 1 1 3.2 -6.2Z" />
+        <path class="s-d" d="M6.9 0L6.08 0.82L6.08 1.98L4.92 1.98L4.1 2.8L3.28 1.98L2.12 1.98L2.12 0.82L1.3 0L2.12 -0.82L2.12 -1.98L3.28 -1.98L4.1 -2.8L4.92 -1.98L6.08 -1.98L6.08 -0.82Z" />
       </svg>
       <span class="brand-name">İslami <b>bilik</b></span>
     </a>
@@ -61,17 +61,19 @@ const cur = (h: string) => (path.startsWith(h) ? 'page' : undefined);
   .seal { width: 38px; height: 38px; overflow: visible; }
   .seal rect { fill: none; stroke: currentColor; stroke-width: 1.8; transform-origin: 0 0; transition: transform 700ms var(--e-enter); }
   .s-b { transform: rotate(45deg); }
-  .s-c { fill: none; stroke: var(--kehreba); stroke-width: 1.6; }
-  .s-d { fill: var(--lal); transition: transform 500ms var(--e-enter); transform-origin: 0 0; }
+  /* Ortada aypara və səkkizguşəli ulduz */
+  .s-c { fill: var(--kehreba); transform-origin: 0 0; transition: transform 700ms var(--e-enter); }
+  .s-d { fill: var(--lal); transition: transform 500ms var(--e-enter); transform-origin: 4.1px 0; }
   .brand:hover .s-a { transform: rotate(-22.5deg); }
   .brand:hover .s-b { transform: rotate(67.5deg); }
-  .brand:hover .s-d { transform: scale(1.5); }
+  .brand:hover .s-c { transform: rotate(-14deg); }
+  .brand:hover .s-d { transform: rotate(45deg) scale(1.25); }
   .brand-name { font-family: var(--f-display); font-size: 1.22rem; font-weight: 480; letter-spacing: 0; white-space: nowrap; }
   .brand-name b { font-weight: 700; }
   .main-nav { position: relative; display: flex; gap: 0.1rem; margin-inline: auto; padding-bottom: 6px; }
   .main-nav a { position: relative; color: var(--muted); text-decoration: none; font-size: 0.94rem; font-weight: 400; padding: 0.55rem 0.8rem; transition: color var(--t-quick) var(--ease); }
   .main-nav a:hover, .main-nav a[aria-current='page'] { color: var(--ink); }
-  .main-nav a[aria-current='page']::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px; margin-left: -4.5px; background: var(--kehreba); -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; }
+  .main-nav a[aria-current='page']::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 11px; height: 11px; margin-left: -5.5px; background: var(--kehreba); -webkit-mask: var(--aypara) center / contain no-repeat; mask: var(--aypara) center / contain no-repeat; }
   /* Gəzən işarə: linkin altında xətt və ulduz */
   .nav-ind { position: absolute; left: 0; bottom: 2px; height: 1px; width: 0; background: currentColor; color: var(--accent); opacity: 0; pointer-events: none; transition: transform 420ms var(--e-enter), width 420ms var(--e-enter), opacity var(--t-quick) var(--ease); }
   .nav-ind::after { content: ''; position: absolute; left: 50%; top: -4px; width: 9px; height: 9px; margin-left: -4.5px; background: currentColor; -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; transition: transform 420ms var(--e-enter); }
@@ -109,7 +111,7 @@ const cur = (h: string) => (path.startsWith(h) ? 'page' : undefined);
     .bottom-nav::before { content: ''; position: absolute; left: 0; right: 0; top: -9px; height: 9px; background: var(--qoz); -webkit-mask: var(--taq) 0 0 / 34px 9px repeat-x; mask: var(--taq) 0 0 / 34px 9px repeat-x; }
     .bottom-nav a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.4rem 0 0.25rem; color: inherit; text-decoration: none; font-size: 0.68rem; font-weight: 400; min-height: 52px; transition: color var(--t-quick) var(--ease); }
     .bottom-nav a[aria-current='page'] { color: var(--kehreba); }
-    .bottom-nav a[aria-current='page']::before { content: ''; position: absolute; top: -2px; width: 7px; height: 7px; background: var(--kehreba); -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; }
+    .bottom-nav a[aria-current='page']::before { content: ''; position: absolute; top: -4px; width: 10px; height: 10px; background: var(--kehreba); -webkit-mask: var(--aypara) center / contain no-repeat; mask: var(--aypara) center / contain no-repeat; }
   }
   @media (max-width: 380px) { .brand-name { font-size: 1.05rem; } }
 </style>

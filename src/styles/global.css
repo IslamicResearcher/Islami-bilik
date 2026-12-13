@@ -74,8 +74,10 @@
   --t-std: 320ms;
   --t-slow: 560ms;
 
-  /* Naxışlar: ulduz-xaç toru, xatəm, ulduz, tağ, zəncir */
-  --naxis: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M80 40L68.28 51.72L68.28 68.28L51.72 68.28L40 80L28.28 68.28L11.72 68.28L11.72 51.72L0 40L11.72 28.28L11.72 11.72L28.28 11.72L40 0L51.72 11.72L68.28 11.72L68.28 28.28Z' fill='none' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E");
+  /* Naxışlar: səkkizbucaqlı tor (içində ۞), aypara + ulduz, aypara (hamısı bayraqdakı kimi sağa açılır), xatəm, ulduz, tağ, zəncir */
+  --naxis: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='white' stroke-width='1.2'%3E%3Cpath d='M80 23.43V56.57L56.57 80H23.43L0 56.57V23.43L23.43 0H56.57Z'/%3E%3Cpath d='M40 6L74 40L40 74L6 40Z'/%3E%3Cpath d='M15.96 15.96H64.04V64.04H15.96Z'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/svg%3E");
+  --hilal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M4.29 -8.08A10 10 0 1 0 4.29 8.08A8.4 8.4 0 1 1 4.29 -8.08ZM9 0L7.92 1.08L7.92 2.62L6.38 2.62L5.3 3.7L4.22 2.62L2.68 2.62L2.68 1.08L1.6 0L2.68 -1.08L2.68 -2.62L4.22 -2.62L5.3 -3.7L6.38 -2.62L7.92 -2.62L7.92 -1.08Z'/%3E%3C/svg%3E");
+  --aypara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M3.83 -8.46A10 10 0 1 0 3.83 8.46A8.6 8.6 0 1 1 3.83 -8.46Z'/%3E%3C/svg%3E");
   --xatem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Crect x='5.5' y='5.5' width='13' height='13'/%3E%3Crect x='5.5' y='5.5' width='13' height='13' transform='rotate(45 12 12)'/%3E%3Ccircle cx='12' cy='12' r='2.6' fill='black'/%3E%3C/svg%3E");
   --ulduz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cpath d='M12 0L8.49 3.51L8.49 8.49L3.51 8.49L0 12L-3.51 8.49L-8.49 8.49L-8.49 3.51L-12 0L-8.49 -3.51L-8.49 -8.49L-3.51 -8.49L0 -12L3.51 -8.49L8.49 -8.49L8.49 -3.51Z'/%3E%3C/svg%3E");
   --taq: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22' preserveAspectRatio='none'%3E%3Cpath d='M0 22V13C0 7 9 2.5 20 0C31 2.5 40 7 40 13V22Z'/%3E%3C/svg%3E");
@@ -125,7 +127,7 @@
 [data-lh='genis'] { --lh: 1.95; }
 
 /* ---------- Səhifələr arası keçid ----------
-   Brauzer dəstəkləyirsə yeni səhifə ulduzlar torundan açılır (scripts/transition.ts).
+   Brauzer dəstəkləyirsə yeni səhifə kliklənən yerdən böyüyən tək ulduzdan açılır (Base.astro).
    Burada ehtiyat hərəkət var: köhnə səhifə geri çəkilir, yeni səhifə yüksəlir. */
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: site-header; }
@@ -139,6 +141,9 @@ html.vt-bloom::view-transition-new(root) { animation: none; }
 html.vt-bloom::view-transition-old(root) { animation: vt-out 760ms var(--e-calm) both; }
 html.vt-theme::view-transition-old(root), html.vt-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 html.vt-theme::view-transition-group(*) { animation: none; }
+
+/* Rejim dəyişəndə rəng keçidləri bir anlıq söndürülür: yüzlərlə element eyni anda animasiya etmir, səhifə donmur */
+html.no-tr *, html.no-tr *::before, html.no-tr *::after { transition: none !important; }
 
 /* ---------- Əsas ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -235,7 +240,7 @@ blockquote::before { content: ''; position: absolute; left: -7px; top: 0.35em; w
 .chip[aria-pressed='true'], .chip[aria-selected='true'], .chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .tag { display: inline-flex; align-items: center; gap: 0.35em; font-size: 0.8em; font-weight: 500; padding: 0.2em 0.75em; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
 .eyebrow { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; font-weight: 450; color: var(--accent-2); margin: 0 0 0.8rem; }
-.eyebrow::before { content: ''; width: 13px; height: 13px; background: currentColor; -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; }
+.eyebrow::before { content: ''; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--hilal) center / contain no-repeat; mask: var(--hilal) center / contain no-repeat; }
 
 /* Lövhə: müstəqil obyekt üçün; kölgə yox, nazik xətt */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); padding: 1.4rem; transition: transform var(--t-std) var(--ease), border-color var(--t-std) var(--ease); }

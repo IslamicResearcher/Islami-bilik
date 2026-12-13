@@ -6,7 +6,13 @@ type Settings = { theme?: string; fs?: string; lh?: string; serh?: boolean; hasi
 
 /* ---------- Oxu ayarları ---------- */
 function applySettings(s: Settings) {
-  root.dataset.theme = s.theme || root.dataset.theme || 'cini';
+  const theme = s.theme || root.dataset.theme || 'cini';
+  if (theme !== root.dataset.theme) {
+    // Rəng keçidlərini bir kadrlıq söndür: rejim dərhal və donmadan dəyişsin
+    root.classList.add('no-tr');
+    root.dataset.theme = theme;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-tr')));
+  }
   s.fs && s.fs !== 'orta' ? (root.dataset.fs = s.fs) : delete root.dataset.fs;
   s.lh && s.lh !== 'orta' ? (root.dataset.lh = s.lh) : delete root.dataset.lh;
   s.serh === false ? (root.dataset.serh = 'off') : delete root.dataset.serh;
@@ -17,12 +23,19 @@ if (dialog) {
   const form = dialog.querySelector('form')!;
   const sync = () => {
     const s = get<Settings>(KEYS.settings, {});
-    (form.querySelector(`[name=theme][value="${root.dataset.theme}"]`) as HTMLInputElement | null)?.setAttribute('checked', '');
-    (form.querySelector(`[name=theme][value="${root.dataset.theme}"]`) as HTMLInputElement).checked = true;
-    (form.querySelector(`[name=fs][value="${s.fs || 'orta'}"]`) as HTMLInputElement).checked = true;
-    (form.querySelector(`[name=lh][value="${s.lh || 'orta'}"]`) as HTMLInputElement).checked = true;
-    (form.querySelector('[name=serh]') as HTMLInputElement).checked = s.serh !== false;
-    (form.querySelector('[name=hasiye]') as HTMLInputElement).checked = s.hasiye !== false;
+    // "cini" köhnə addır, ayarlarda "Gündüz" kimi görünür (əvvəl bu halda pəncərə açılmırdı)
+    const t = root.dataset.theme === 'cini' || !root.dataset.theme ? 'gunduz' : root.dataset.theme;
+    const pick = (sel: string) => form.querySelector<HTMLInputElement>(sel);
+    const th = pick(`[name=theme][value="${t}"]`);
+    if (th) th.checked = true;
+    const fs = pick(`[name=fs][value="${s.fs || 'orta'}"]`);
+    if (fs) fs.checked = true;
+    const lh = pick(`[name=lh][value="${s.lh || 'orta'}"]`);
+    if (lh) lh.checked = true;
+    const serh = pick('[name=serh]');
+    if (serh) serh.checked = s.serh !== false;
+    const hasiye = pick('[name=hasiye]');
+    if (hasiye) hasiye.checked = s.hasiye !== false;
   };
   document.querySelectorAll('[data-open-settings]').forEach((b) => b.addEventListener('click', () => { sync(); dialog.showModal(); }));
   form.addEventListener('change', () => {

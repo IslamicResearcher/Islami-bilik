@@ -43,7 +43,8 @@ import Icon from './Icon.astro';
   .settings { border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--r-s); background: var(--surface); color: var(--ink); padding: 0; width: min(26rem, calc(100vw - 2rem)); box-shadow: var(--shadow-lg); }
   .settings[open] { animation: st-in 360ms var(--e-enter); }
   @keyframes st-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
-  .settings::backdrop { background: rgba(20, 13, 9, 0.5); backdrop-filter: blur(3px); }
+  /* Bulanıqlıq yoxdur: rejim dəyişəndə arxadakı uzun səhifə hər kadrda yenidən bulanıqlaşdırılmasın */
+  .settings::backdrop { background: rgba(20, 13, 9, 0.42); }
   @media (prefers-reduced-motion: reduce) { .settings[open] { animation: none; } }
   .settings-in { padding: 1.2rem 1.3rem 1rem; }
   .settings-top { display: flex; justify-content: space-between; align-items: center; }

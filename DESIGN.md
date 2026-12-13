@@ -4,11 +4,11 @@ Bu fayl portalın dizayn sistemini təsvir edir. Saytı genişləndirən insan v
 
 ## Əsas obraz: şəbəkə pəncərəsi
 
-İlham mənbəyi Şəki Xan sarayının **şəbəkə** pəncərələridir: qoz ağacından yığılmış ulduz-xaç toru və onun gözlərindəki rəngli şüşələr. Portalın bütün səthi bu fikirdən çıxır: **qoz çərçivə, gəc (suvaq) divar, şüşədən keçən işıq.**
+İlham mənbəyi Şəki Xan sarayının **şəbəkə** pəncərələridir: qoz ağacından yığılmış səkkizbucaqlı tor və onun gözlərindəki rəngli şüşələr. Torun hər gözündə səkkizguşəli ulduz (Rub əl-Hizb, ۞) dayanır, ulduzla səkkizbucaq arasında səkkiz yelkən, gözlərin arasında romb var. Xaçvarı boşluq yaranmasın deyə köhnə "ulduz-xaç" toru çıxarılıb. Portalın bütün səthi bu fikirdən çıxır: **qoz çərçivə, gəc (suvaq) divar, şüşədən keçən işıq.**
 
 - Ana səhifənin girişi canlı şəbəkə pəncərəsidir (`src/scripts/glass.ts`). İşıq mehrab tağının arxasından gəlir, kursor yaxınlaşanda şüşələr yanır və yavaş-yavaş sönür. Telefonda toxunuş işıq dalğası yaradır.
 - Pəncərənin ortasında **mehrab tağı** dayanır: səhifənin adı, axtarış və iki əsas düymə onun içindədir.
-- Qalan səhifələrdə eyni dil sakit formada təkrarlanır: qoz zolaq, zəif ulduz-xaç naxışı və alt kənarda **tağlar sırası** (`--taq`).
+- Qalan səhifələrdə eyni dil sakit formada təkrarlanır: qoz zolaq, zəif səkkizbucaq-ulduz naxışı (`--naxis`) və alt kənarda **tağlar sırası** (`--taq`).
 
 ## Rənglər
 
@@ -42,7 +42,7 @@ Hər silsilə bir **əlyazma cildidir** və rejimdən asılı olmayaraq öz rən
 
 ## Möhür (şəmsə)
 
-`src/lib/girih.ts` → `seal(seed)` və `src/components/Mohur.astro`. Hər səhifənin, fəslin və silsilənin adından öz həndəsi möhürü hesablanır: guşə sayı (8, 10, 12, 16), xarici kəmər, ulduz növü, ləçək forması və mərkəz adın özündən çıxır. Eyni ad həmişə eyni möhürü verir. Rənglər `--m0`, `--m1`, `--m2` ilə verilir. Altıguşəli ulduz qəsdən istifadə olunmur.
+`src/lib/girih.ts` → `seal(seed)` və `src/components/Mohur.astro`. Hər səhifənin, fəslin və silsilənin adından öz həndəsi möhürü hesablanır: guşə sayı (8, 10, 12, 16), xarici kəmər, ulduz növü, ləçək forması və mərkəz adın özündən çıxır. Eyni ad həmişə eyni möhürü verir. Rənglər `--m0`, `--m1`, `--m2` ilə verilir. Mərkəzdə ya **aypara və ulduz**, ya da səkkizguşəli ulduz dayanır. Altıguşəli və beşguşəli ulduzlar, xaça bənzəyən fiqurlar qəsdən istifadə olunmur.
 
 Silsilənin möhürü ana səhifədəki rəfdə, silsilələr siyahısında və silsilə səhifəsinin başlığında eynidir və səhifələr arasında "uçur" (`view-transition-name: cild-<id>`).
 
@@ -60,13 +60,17 @@ Silsilənin möhürü ana səhifədəki rəfdə, silsilələr siyahısında və 
 
 | Simvol | Harada | Məna |
 |---|---|---|
-| Səkkizguşəli ulduz (xatəm) | işarələr, siyahı nöqtələri, `hr`, keçid | portalın əsas işarəsi |
+| Aypara və ulduz (`--hilal`, `--aypara`) | loqo, ikon, bölmə etiketləri, menyuda seçilmiş bölmə, mehrabın və qapıların təpəsindəki aləm | portalın əsas işarəsi |
+| Səkkizguşəli ulduz (Rub əl-Hizb, ۞) | şəbəkə, siyahı nöqtələri, `hr`, səhifə keçidi | Quran hizblərinin işarəsi |
 | Mehrab tağı | ana səhifə girişi, loqo, ikon | istiqamət, nur taxçası |
 | Tağlar sırası | zolaqların alt kənarı, altbilik, mobil menyu | suvaq arkada |
 | Zəncir | rəvayət və hədis bloklarının kənarı, xronologiya | isnad, nəql zənciri |
 | Mişkat çırağı | Nur ayəsi | Nur 24:35 |
 | Təsbeh (33 dənə) | oxu səhifəsinin yuxarısı | oxu irəliləyişi |
-| Səkkiz qapı | ana səhifədə mövzular | mövzuların ulduz guşələri |
+| Səkkiz qapı | ana səhifədə mövzular | kitabxana səkkiz qapılı bina kimi: hər qapı bir mövzuya açılır |
+| Toxum → fidan → ağac | Düşüncə dəftəri | qeydin yetkinlik mərhələsi |
+
+**Aypara qaydası:** aypara bayraqdakı kimi yana (sağa) açılır, ulduz onun ağzının qarşısında durur. Ayparanı buynuzları yuxarı və ya aşağı baxan halda qoymayın. Kod: `hilal()` (`src/lib/girih.ts`), `rot = 0` sağa açılan aypara deməkdir.
 
 ## Quruluş
 
@@ -91,12 +95,14 @@ Silsilənin möhürü ana səhifədəki rəfdə, silsilələr siyahısında və 
 
 Hərəkət şəxsiyyəti: **sakit və təntənəli**. Girişlər yavaşlayaraq dayanır (`--e-enter`), çıxışlar sürətlənərək gedir (`--e-exit`), ekranda qalan hərəkət yumşaqdır (`--e-calm`).
 
-- **Səhifə keçidi — "girih açılışı":** yeni səhifə kliklənən nöqtədən dalğa kimi böyüyən ulduzlar torunun içindən açılır (View Transitions + `clip-path: path()`, `Base.astro`). Dəstəkləməyən brauzerdə sadə solma.
-- **Rejim dəyişməsi:** yeni rəng düymədən dairə kimi yayılır.
+- **Səhifə keçidi — "ulduz açılışı":** yeni səhifə kliklənən nöqtədən böyüyən və yavaşca dönən tək səkkizguşəli ulduzun içindən açılır (View Transitions + `clip-path: path()`, `Base.astro`). Bir neçə ulduzdan ibarət tor istifadə olunmur, çünki aralarında xaçvarı boşluqlar yaranır. Dəstəkləməyən brauzerdə sadə solma.
+- **Rejim dəyişməsi:** yeni rəng düymədən dairə kimi yayılır. Dəyişmə anında `html.no-tr` sinfi iki kadr müddətinə bütün CSS keçidlərini söndürür ki, yüzlərlə element eyni anda animasiya etməsin. Şəbəkə pəncərəsi yalnız açıq/qaranlıq dəyişəndə, brauzer boş olanda yenidən çəkilir. Ayarlar pəncərəsinin arxa fonunda bulanıqlıq (blur) yoxdur, çünki zəif cihazlarda donma yaradır.
 - **Orkestrləşdirilmiş an:** ana səhifə açılanda tağ çəkilir, ulduz yerinə oturur, mehrabın təpəsindən şüşələrə işıq dalğası keçir.
 - **Sürüşməyə bağlı:** Nur ayəsində çıraq yanır və işıq mətnin üstündən sağdan sola keçir; xronologiya zənciri dolur; oxu səhifəsində təsbeh dənələri bir-bir yanır.
-- Qalan hərəkətlər istifadəçinin əməlinə cavabdır (cildin açılması, qapının yanması, kartın çevrilməsi).
-- `prefers-reduced-motion` bütün bunları söndürür: şəbəkə bir dəfə sabit çəkilir, keçidlər ani olur.
+- **Səkkiz qapı:** qapılar ekrana girəndə azca aralanır, üzərinə gələndə (telefonda ekrana girəndə) tam açılır və içəridən mövzunun rəngində işıq görünür.
+- **Böyümə zolağı:** Düşüncə dəftərində toxum, fidan və ağac bir-birinin ardınca çəkilir. Mərhələ düyməsi siyahını həmin mərhələnin qeydləri ilə süzür.
+- Qalan hərəkətlər istifadəçinin əməlinə cavabdır (cildin açılması, kartın çevrilməsi).
+- `prefers-reduced-motion` bütün bunları söndürür: şəbəkə bir dəfə sabit çəkilir, qapılar açıq, ağac böyümüş göstərilir, keçidlər ani olur.
 
 ## "Arxa tərəf" (statik)
 
