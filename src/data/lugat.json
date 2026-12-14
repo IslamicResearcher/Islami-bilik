@@ -888,5 +888,34 @@
       "quranin-hokmleri"
     ],
     "menbe": "qurtubi-ahkam"
+  },
+  {
+    "id": "hums",
+    "termin": "Hums",
+    "ereb": "الحُمْس",
+    "transliterasiya": "al-ḥums",
+    "izah": "Cahiliyyədə Qüreyşin və onun dinini tutanların özlərinə verdiyi ad. Özlərini başqa ərəblərdən üstün sayır, həccdə Ərəfatda yox, Müzdəlifədə dayanırdılar. İslam bu imtiyazı ləğv etdi (Bəqərə 199).",
+    "menbe": "qutb-zilal",
+    "silsile": [
+      "fi-zilal"
+    ],
+    "variantlar": [
+      "hums"
+    ]
+  },
+  {
+    "id": "meser-ul-heram",
+    "termin": "Məş‘ərul-Həram",
+    "ereb": "المَشْعَر الحَرام",
+    "transliterasiya": "al-mashʿar al-ḥarām",
+    "izah": "Müzdəlifə. Hacılar Ərəfatdan qayıdanda orada Allahı zikr edirlər (Bəqərə 198).",
+    "menbe": "qutb-zilal",
+    "silsile": [
+      "fi-zilal"
+    ],
+    "variantlar": [
+      "məş‘ərul-həram",
+      "müzdəlifə"
+    ]
   }
 ]
