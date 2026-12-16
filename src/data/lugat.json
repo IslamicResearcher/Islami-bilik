@@ -917,5 +917,147 @@
       "məş‘ərul-həram",
       "müzdəlifə"
     ]
+  },
+  {
+    "id": "nezeri-hikmet",
+    "termin": "Nəzəri hikmət",
+    "ereb": "الحِكْمَة النَّظَرِيَّة",
+    "transliterasiya": "al-ḥikma an-naẓariyya",
+    "izah": "Tusiyə görə insan iradəsindən asılı olmayan varlıqlar haqqında elm: ilahiyyat, riyaziyyat və təbiət elmi (Əxlaqi-Nasiri, s. 51–53).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "nəzəri hikmətin"
+    ]
+  },
+  {
+    "id": "emeli-hikmet",
+    "termin": "Əməli hikmət",
+    "ereb": "الحِكْمَة العَمَلِيَّة",
+    "transliterasiya": "al-ḥikma al-ʿamaliyya",
+    "izah": "Tusiyə görə insanın iradəli hərəkətlərini idarə etmək elmi. Üç bölməsi var: əxlaqın saflaşdırılması, evqurma və şəhərsalma (Əxlaqi-Nasiri, s. 54).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "əməli hikmətin"
+    ]
+  },
+  {
+    "id": "covher",
+    "termin": "Cövhər",
+    "ereb": "جَوْهَر",
+    "transliterasiya": "jawhar",
+    "izah": "Varlığı başqa bir şeyə bağlı olmayan, müstəqil varlıq (substansiya). Tusiyə görə insan nəfsi sadə bir cövhərdir (Əxlaqi-Nasiri, s. 65–66).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "substansiya"
+    ]
+  },
+  {
+    "id": "erez",
+    "termin": "Ərəz",
+    "ereb": "عَرَض",
+    "transliterasiya": "ʿaraḍ",
+    "izah": "Varlığı başqa müstəqil şeyə bağlı olan xüsusiyyət, məsələn, cismin rəngi (aksidensiya). Cövhərin qarşılığıdır (Əxlaqi-Nasiri, s. 65–66).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "aksidensiya"
+    ]
+  },
+  {
+    "id": "nitq-nefsi",
+    "termin": "Nitq nəfsi",
+    "ereb": "النَّفْس النَّاطِقَة",
+    "transliterasiya": "an-nafs an-nāṭiqa",
+    "izah": "İnsana xas olan nəfs. Onun nitq qüvvəsi heç bir alətə ehtiyac olmadan dərk olunan şeyləri ayırır; həqiqəti bilməyə yönələndə nəzəri əql, işləri nizama salmağa yönələndə əməli əql adlanır (Əxlaqi-Nasiri, s. 70, 74).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "nitq qüvvəsi",
+      "insani nəfs"
+    ]
+  },
+  {
+    "id": "nefsi-emmare",
+    "termin": "Nəfsi-əmmarə",
+    "ereb": "النَّفْس الأَمَّارَة",
+    "transliterasiya": "an-nafs al-ammāra",
+    "izah": "“Əmr edən nəfs”: şəhvani hisslərə əmr edən, onları coşduran nəfs (Yusif 53; Əxlaqi-Nasiri, s. 95).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "əmmarə",
+      "əmmarə nəfsi"
+    ]
+  },
+  {
+    "id": "nefsi-levvame",
+    "termin": "Nəfsi-ləvvamə",
+    "ereb": "النَّفْس اللَّوَّامَة",
+    "transliterasiya": "an-nafs al-lawwāma",
+    "izah": "“Qınayan nəfs”: iş görüləndən, səhv ediləndən sonra insanı danlayan nəfs (Qiyamət 2; Əxlaqi-Nasiri, s. 95).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "ləvvamə",
+      "ləvvamə nəfsi"
+    ]
+  },
+  {
+    "id": "nefsi-mutmeinne",
+    "termin": "Nəfsi-mutməinnə",
+    "ereb": "النَّفْس المُطْمَئِنَّة",
+    "transliterasiya": "an-nafs al-muṭmaʾinna",
+    "izah": "“Arxayın nəfs”: gözəl əməllərdən başqa heç nəyə razı olmayan nəfs (Fəcr 27; Əxlaqi-Nasiri, s. 95).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "mutməinnə",
+      "mutməinnə nəfsi"
+    ]
+  },
+  {
+    "id": "mutleq-xeyir",
+    "termin": "Mütləq xeyir",
+    "ereb": "الخَيْر المُطْلَق",
+    "transliterasiya": "al-khayr al-muṭlaq",
+    "izah": "Bütün varlıqların və arzuların son məqsədi; hamı üçün eynidir. Qarşılığı nisbi xeyirdir (Əxlaqi-Nasiri, s. 100).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": []
+  },
+  {
+    "id": "seadet",
+    "termin": "Səadət",
+    "ereb": "السَّعَادَة",
+    "transliterasiya": "as-saʿāda",
+    "izah": "Xeyir cinsindən olan kamillik; hər kəsin özünə görədir və yalnız iradə və şüurlu fəaliyyətlə qazanılır. Tusiyə görə bu dünyada naqis, o biri dünyada tam olur (Əxlaqi-Nasiri, s. 100, 105–106).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "tam səadət"
+    ]
   }
 ]

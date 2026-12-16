@@ -78,5 +78,23 @@
     "basliq": "əl-Cami‘ li-Əhkamil-Quran",
     "muellif": "İmam Qurtubi (ö. 671/1273)",
     "nesr": "Türkcə tərcümə, Buruç Yayınları. Səhifələr bu nəşrin cild/səhifə nömrələrinə görədir. Fiqh silsiləsində istinad olunur."
+  },
+  {
+    "id": "tusi-nasiri",
+    "basliq": "Əxlaqi-Nasiri",
+    "muellif": "Nəsirəddin Tusi",
+    "nesr": "Azərbaycan dilinə tərcümə: Rəhim Sultanov, 2009. Əxlaq silsiləsinin əsas mənbəyi; səhifə nömrələri bu nəşrə görədir."
+  },
+  {
+    "id": "qezali-ihya",
+    "basliq": "İhya’u ulumid-din (Din elmlərinin dirçəldilməsi)",
+    "muellif": "Əbu Hamid əl-Qəzali",
+    "nesr": "İngiliscə tərcümə, I cild (Elm), III cild (Həlak edən xasiyyətlər), IV cild (Qurtaran fəzilətlər). Əxlaq bölməsinin gələcək silsiləsi üçün."
+  },
+  {
+    "id": "sadi-bostan-gulistan",
+    "basliq": "Bustan və Gülüstan",
+    "muellif": "Şeyx Sədi Şirazi",
+    "nesr": "Türkcə tərcümə (Bostan ve Gülistan). Əxlaq bölməsində hekayələr üçün."
   }
 ]
