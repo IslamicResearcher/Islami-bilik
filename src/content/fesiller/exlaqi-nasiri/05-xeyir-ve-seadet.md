@@ -132,6 +132,6 @@ Fəslin sonunda Tusi səadətin mədh edilib-edilməməsi barədə Aristotelin f
 | Ləzzətlər | Hissi: əvvəli xoş, sonu acı; mənəvi: əvvəli çətin, sonu ən şirin |
 | Səxavət | Hikmət paylandıqca artan sərvətdir |
 
-Bununla birinci məqalənin “Əsaslar” hissəsi bitir. Növbəti fəsillər “Məqsədlər” hissəsinə keçəcək: xasiyyət nədir və əxlaq dəyişə bilərmi.
+Bununla birinci məqalənin “Əsaslar” hissəsi bitir. Növbəti fəsil “Məqsədlər” hissəsinə keçir: xasiyyət nədir və əxlaq dəyişə bilərmi.
 
 *Mənbə: Nəsirəddin Tusi, “Əxlaqi-Nasiri”, tərcümə: Rəhim Sultanov, 2009, s. 98–116.*

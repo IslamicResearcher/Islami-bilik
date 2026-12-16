@@ -1059,5 +1059,71 @@
     "variantlar": [
       "tam səadət"
     ]
+  },
+  {
+    "id": "fezilet",
+    "termin": "Fəzilət",
+    "ereb": "الفَضِيلَة",
+    "transliterasiya": "al-faḍīla",
+    "izah": "Nəfsin qüvvələrinin orta, mötədil həddə olması. Tusiyə görə dörd fəzilət cinsi var: hikmət, şücaət, iffət və ədalət; hər birinin çoxlu növü var (Əxlaqi-Nasiri, s. 128–138).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "fəzilətlər"
+    ]
+  },
+  {
+    "id": "rezilet",
+    "termin": "Rəzilət",
+    "ereb": "الرَّذِيلَة",
+    "transliterasiya": "ar-raḏīla",
+    "izah": "Fəzilətin ifrat və ya təfrit tərəfi. Fəzilət dairənin mərkəzinə, rəzilətlər çevrəyə bənzəyir: mərkəz birdir, çevrənin nöqtələri saysızdır (Əxlaqi-Nasiri, s. 140–142).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "rəzilətlər"
+    ]
+  },
+  {
+    "id": "sucaet",
+    "termin": "Şücaət",
+    "ereb": "الشَّجَاعَة",
+    "transliterasiya": "aš-šajāʿa",
+    "izah": "Qəzəb nəfsinin nitq nəfsinə tabe olması; təhlükə qarşısında sakit qalıb ağlın buyurduğunu etmək. Tusiyə görə həqiqi şücaət şərəfli ölümü rüsvay həyatdan üstün tutmaqdır (Əxlaqi-Nasiri, s. 131, 149).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": []
+  },
+  {
+    "id": "iffet",
+    "termin": "İffət",
+    "ereb": "العِفَّة",
+    "transliterasiya": "al-ʿiffa",
+    "izah": "Şəhvət qüvvəsinin nitq nəfsinin nəzarəti altında olması; bu qüvvəni yalnız lazım olan qədər işlətmək (Əxlaqi-Nasiri, s. 131, 147).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": [
+      "iffət"
+    ]
+  },
+  {
+    "id": "edalet",
+    "termin": "Ədalət",
+    "ereb": "العَدَالَة",
+    "transliterasiya": "al-ʿadāla",
+    "izah": "Bərabərlik və tarazlıq. Nəfsin bütün qüvvələri ağlın idarəsi altında birləşəndə yaranan fəzilət. Tusiyə görə ədalət fəzilətin bir hissəsi deyil, hamısıdır (Əxlaqi-Nasiri, s. 131, 154, 159).",
+    "menbe": "tusi-nasiri",
+    "silsile": [
+      "exlaqi-nasiri"
+    ],
+    "variantlar": []
   }
 ]
