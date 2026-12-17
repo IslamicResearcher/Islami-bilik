@@ -1,6 +1,19 @@
 ---
 interface Props { suallar: { sual: string; cavablar: string[]; dogru: number }[] }
 const { suallar } = Astro.props;
+// Variantların göstərilmə sırası sualın mətnindən hesablanır: hər qurulmada eyni qalır,
+// amma düzgün cavab həmişə eyni yerdə dayanmır. Dəyər (value) orijinal indeksdir.
+const sira = (s: string, n: number) => {
+  let h = 2166136261;
+  for (const c of s) h = Math.imul(h ^ c.codePointAt(0)!, 16777619);
+  const ix = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909);
+    const j = (h >>> 0) % (i + 1);
+    [ix[i], ix[j]] = [ix[j], ix[i]];
+  }
+  return ix;
+};
 ---
 {suallar.length > 0 && (
   <form class="quiz" data-quiz>
@@ -9,8 +22,8 @@ const { suallar } = Astro.props;
     {suallar.map((s, i) => (
       <fieldset data-dogru={String(s.dogru)}>
         <legend>{i + 1}. {s.sual}</legend>
-        {s.cavablar.map((c, j) => (
-          <label><input type="radio" name={`q${i}`} value={String(j)} /> <span>{c}</span></label>
+        {sira(s.sual, s.cavablar.length).map((j) => (
+          <label><input type="radio" name={`q${i}`} value={String(j)} /> <span>{s.cavablar[j]}</span></label>
         ))}
         <p class="quiz-fb" aria-live="polite"></p>
       </fieldset>
@@ -29,8 +42,18 @@ const { suallar } = Astro.props;
   label:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
   label:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
   input { accent-color: var(--accent); }
-  fieldset[data-netice='dogru'] legend::after { content: '  Düzgündür'; color: var(--c-felsefe); font-weight: 400; }
-  fieldset[data-netice='sehv'] legend::after { content: '  Yenidən baxın'; color: var(--c-cahiliyye); font-weight: 400; }
-  fieldset[data-netice='bos'] legend::after { content: '  Cavab seçilməyib'; color: var(--muted); font-weight: 400; }
+  .quiz-fb { margin: 0.3rem 0 0; font-size: 0.92rem; font-weight: 500; }
+  .quiz-fb:empty { display: none; }
+  fieldset[data-netice='dogru'] .quiz-fb { color: var(--ok); }
+  fieldset[data-netice='sehv'] .quiz-fb { color: var(--c-cahiliyye); }
+  fieldset[data-netice='bos'] .quiz-fb { color: var(--muted); }
+  label.is-picked::after { margin-left: auto; align-self: center; font-family: var(--f-ui); font-weight: 700; line-height: 1; }
+  fieldset[data-netice='dogru'] label.is-picked { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, var(--surface)); }
+  fieldset[data-netice='dogru'] label.is-picked::after { content: '✓'; color: var(--ok); }
+  fieldset[data-netice='sehv'] label.is-picked { border-color: var(--c-cahiliyye); background: color-mix(in srgb, var(--c-cahiliyye) 8%, var(--surface)); animation: quiz-nudge 320ms var(--ease) 1; }
+  fieldset[data-netice='sehv'] label.is-picked::after { content: '✕'; color: var(--c-cahiliyye); }
+  @keyframes quiz-nudge { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { fieldset[data-netice='sehv'] label.is-picked { animation: none; } }
+  input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   output { display: block; margin-top: 0.8rem; font-weight: 600; }
 </style>

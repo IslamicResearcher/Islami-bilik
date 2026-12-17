@@ -29,6 +29,16 @@ const TABS: Record<string, { ad: string; icon: string }> = {
   sexsler: { ad: 'Şəxsiyyətlər', icon: 'people' }, lugat: { ad: 'Lüğət', icon: 'sources' }, fleskartlar: { ad: 'Fləşkartlar', icon: 'cards' },
 };
 const tabs = d.aletler.filter((t) => TABS[t]);
+// Fəsillər ardıcıl dövr qruplarına bölünür: dövrün adı hər sətirdə yox, qrupun başlığında bir dəfə görünür
+const qruplar = ch.reduce<{ dovr: string; items: { c: (typeof ch)[number]; i: number }[] }[]>((acc, c, i) => {
+  const dovr = c.data.dovr ?? '';
+  const son = acc[acc.length - 1];
+  if (son && son.dovr === dovr) son.items.push({ c, i });
+  else acc.push({ dovr, items: [{ c, i }] });
+  return acc;
+}, []);
+const qrupla = qruplar.some((q) => q.dovr);
+const ilVar = ch.some((c) => c.data.il);
 ---
 <Base title={d.basliq} description={d.tesvir} vurgu={d.vurgu}>
   <section class:list={['s-hero band-top', `s-${d.vurgu}`]}>
@@ -70,22 +80,36 @@ const tabs = d.aletler.filter((t) => TABS[t]);
             <button type="button" class="chip" aria-pressed="true" data-dovr="">Bütün fəsillər</button>
             {d.dovrler.map((v) => <button type="button" class="chip" aria-pressed="false" data-dovr={v}>{v}</button>)}
             <button type="button" class="chip" aria-pressed="false" data-dovr="__bm"><Icon name="bookmark" size={14} />Əlfəcinlər</button>
+            <span class="f-count small" data-ch-count aria-live="polite"></span>
           </div>
         )}
         {ch.length === 0 ? <p class="empty">Bu silsilənin fəsilləri hələ köçürülməyib.</p> : (
-          <ol class="chapters">
-            {ch.map((c, i) => (
-              <li data-done-path={paths[i]} data-ch-dovr={c.data.dovr ?? ''} data-ch-path={paths[i]}>
-                <span class="ch-year">{c.data.il ?? ''}</span>
-                <div class="ch-body">
-                  <p class="ch-meta small"><span>Fəsil {c.data.sira}</span>{c.data.dovr && <span>{c.data.dovr}</span>}<span class="ch-done">Oxunub</span></p>
-                  <h3><a href={paths[i]} style={`view-transition-name:t-${c.id.split("/").pop()!.replace(/[^a-z0-9-]/gi, "-")}`}>{c.data.basliq}</a></h3>
-                  {c.data.sitat && <p class="ch-quote">{c.data.sitat}</p>}
-                </div>
-                <button type="button" class="icon-btn bm" data-bookmark={paths[i]} data-basliq={c.data.basliq} data-nov={`Fəsil ${c.data.sira}`} aria-pressed="false" aria-label={`${c.data.basliq}: əlfəcin`}><Icon name="bookmark" size={18} /></button>
-              </li>
+          <div class="ch-groups" data-ch-groups>
+            {!qrupla && <h2 class="sr-only">Fəsillər</h2>}
+            {qruplar.map((q) => (
+              <section class="ch-group" data-ch-group>
+                {qrupla && q.dovr && <h2 class="ch-group-h">{q.dovr}</h2>}
+                <ol class:list={['chapters', { 'no-year': !ilVar }]}>
+                  {q.items.map(({ c, i }) => (
+                    <li data-done-path={paths[i]} data-ch-dovr={c.data.dovr ?? ''} data-ch-path={paths[i]}>
+                      {ilVar && <span class="ch-year">{c.data.il ?? ''}</span>}
+                      <div class="ch-body">
+                        <p class="ch-meta small"><span>Fəsil {c.data.sira}</span>{c.data.dovr && !qrupla && <span>{c.data.dovr}</span>}<span class="ch-done">Oxunub</span></p>
+                        <h3><a href={paths[i]} style={`view-transition-name:t-${c.id.split("/").pop()!.replace(/[^a-z0-9-]/gi, "-")}`}>{c.data.basliq}</a></h3>
+                        {c.data.sitat && <p class="ch-quote">{c.data.sitat}</p>}
+                      </div>
+                      <button type="button" class="icon-btn bm" data-bookmark={paths[i]} data-basliq={c.data.basliq} data-nov={`Fəsil ${c.data.sira}`} aria-pressed="false" aria-label={`${c.data.basliq}: əlfəcin`}><Icon name="bookmark" size={18} /></button>
+                    </li>
+                  ))}
+                </ol>
+              </section>
             ))}
-          </ol>
+            <div class="empty" data-ch-empty hidden>
+              <p data-ch-empty-bm>Hələ heç bir fəslə əlfəcin qoyulmayıb. Fəslin sağındakı <Icon name="bookmark" size={14} /> düyməsi onu bu siyahıya əlavə edir.</p>
+              <p data-ch-empty-dovr hidden>Bu dövrün fəsilləri hələ köçürülməyib.</p>
+              <button type="button" class="chip" data-ch-reset>Bütün fəsilləri göstər</button>
+            </div>
+          </div>
         )}
         {d.umumiFesil && ch.length < d.umumiFesil && <p class="small muted pending">Qalan {d.umumiFesil - ch.length} fəsil mərhələli şəkildə əlavə olunacaq.</p>}
       </div>
@@ -156,14 +180,43 @@ const tabs = d.aletler.filter((t) => TABS[t]);
     const fromHash = tabs.find((t) => `#${t.dataset.tab}` === location.hash);
     if (fromHash) activate(fromHash);
   }
-  document.querySelectorAll<HTMLButtonElement>('[data-dovr]').forEach((b) => b.addEventListener('click', () => {
+  const lis = [...document.querySelectorAll<HTMLElement>('[data-ch-dovr]')];
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-ch-group]')];
+  const empty = document.querySelector<HTMLElement>('[data-ch-empty]');
+  const count = document.querySelector<HTMLElement>('[data-ch-count]');
+  // Rəqəmdən sonra mənsubiyyət şəkilçisi: 1-i, 2-si, 3-ü, 4-ü, 6-sı, 9-u, 10-u, 40-ı …
+  const sekilci = (n: number) => {
+    const t = n % 10 ? ['', 'i', 'si', 'ü', 'ü', 'i', 'sı', 'si', 'i', 'u'][n % 10] : n % 100 ? ['', 'u', 'si', 'u', 'ı', 'si', 'ı', 'i', 'i', 'ı'][(n % 100) / 10] : 'ü';
+    return `${n}-${t}`;
+  };
+  const filtrle = (b: HTMLButtonElement) => {
     const v = b.dataset.dovr || '';
     document.querySelectorAll('[data-dovr]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     const bm = get<Bookmarks>(KEYS.bookmarks, {});
-    document.querySelectorAll<HTMLElement>('[data-ch-dovr]').forEach((li) => {
-      li.hidden = v === '__bm' ? !bm[li.dataset.chPath!] : Boolean(v) && li.dataset.chDovr !== v;
+    let n = 0;
+    lis.forEach((li) => {
+      const gizli = v === '__bm' ? !bm[li.dataset.chPath!] : Boolean(v) && li.dataset.chDovr !== v;
+      const idi = li.hidden;
+      li.hidden = gizli;
+      if (!gizli) {
+        // Yenidən görünən sətirlər qısa, ardıcıl girişlə gəlir: nəyin dəyişdiyi görünür
+        if (idi) { li.style.setProperty('--d', `${Math.min(n, 7) * 28}ms`); li.classList.remove('ch-in'); void li.offsetWidth; li.classList.add('ch-in'); }
+        n++;
+      }
     });
-  }));
+    groups.forEach((g) => { g.hidden = !g.querySelector('li:not([hidden])'); });
+    if (empty) {
+      empty.hidden = n > 0;
+      empty.querySelector<HTMLElement>('[data-ch-empty-bm]')!.hidden = v !== '__bm';
+      empty.querySelector<HTMLElement>('[data-ch-empty-dovr]')!.hidden = v === '__bm';
+    }
+    if (count) count.textContent = v && n > 0 ? `${lis.length} fəsildən ${sekilci(n)} göstərilir` : '';
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-dovr]').forEach((b) => b.addEventListener('click', () => filtrle(b)));
+  document.querySelector('[data-ch-reset]')?.addEventListener('click', () => {
+    const all = document.querySelector<HTMLButtonElement>('[data-dovr=""]');
+    if (all) { filtrle(all); all.focus(); }
+  });
 </script>
 <style>
   .s-hero { --sb: var(--cild-siyer-bg); --si: var(--cild-siyer-ink); --sa: var(--cild-siyer-acc); position: relative; padding: 8.5rem 0 4.4rem; background: var(--sb); color: var(--si); overflow: hidden; isolation: isolate; }
@@ -191,15 +244,30 @@ const tabs = d.aletler.filter((t) => TABS[t]);
   .meter { display: block; height: 4px; background: color-mix(in srgb, var(--si) 18%, transparent); overflow: hidden; }
   .meter span { display: block; height: 100%; width: 0; background: var(--sa); transition: width 0.8s var(--ease-in); }
   .about { margin-top: 2rem; color: var(--muted); }
-  .about :global(p) { margin: 0; max-width: 70ch; }
+  .about > :global(*) { max-width: 70ch; }
+  .about :global(p) { margin: 0 0 0.85em; }
+  .about :global(:is(ul, ol)) { margin: 0 0 0.85em; padding-left: 1.4em; }
+  .about :global(li + li) { margin-top: 0.3em; }
+  .about > :global(:last-child) { margin-bottom: 0; }
   @media (max-width: 760px) { .chapters li::before { display: none; } .s-in { grid-template-columns: 1fr; } .s-art { order: -1; width: 8rem; justify-self: start; margin-bottom: -1rem; } }
   .tabs { position: sticky; top: 68px; z-index: 5; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 1.5rem; padding-top: 0.6rem; background: var(--bg); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
   .panel h2 { margin-top: 0.5rem; }
   .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
   .chapters { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .ch-group + .ch-group { margin-top: 2.4rem; }
+  .ch-group-h { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem; font-family: var(--f-display); font-size: var(--step-1); font-weight: 600; color: var(--ink); }
+  .ch-group-h::before { content: ''; flex: none; width: 0.8rem; height: 0.8rem; background: var(--accent-2); -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; }
+  .f-count { align-self: center; margin-left: auto; color: var(--muted); }
+  .f-count:empty { display: none; }
+  .ch-groups .empty p { margin: 0 0 0.8rem; }
+  .ch-groups .empty :global(svg) { vertical-align: -2px; }
+  .chapters li.ch-in { animation: ch-in 260ms var(--e-enter) var(--d, 0ms) both; }
+  @keyframes ch-in { from { opacity: 0; transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .chapters li.ch-in { animation: none; } }
   .chapters li::before { content: ''; position: absolute; left: -1.6rem; top: 1.85rem; width: 12px; height: 12px; background: var(--accent-2); -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; opacity: 0; transform: scale(0.4) rotate(-45deg); transition: opacity var(--t-std) var(--ease), transform var(--t-slow) var(--e-enter); }
   .chapters li:hover::before, .chapters li:focus-within::before { opacity: 1; transform: none; }
   .chapters li { position: relative; transition: background var(--t-std) var(--ease), padding var(--t-std) var(--ease); display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1.2rem; align-items: start; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .chapters.no-year li { grid-template-columns: 1fr auto; }
   .ch-year { font-family: var(--f-display); font-size: 2.2rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1; color: var(--accent); }
   .ch-meta { display: flex; gap: 0.9rem; color: var(--muted); margin: 0 0 0.2rem; }
   .ch-done { display: none; color: var(--c-felsefe); }

@@ -137,7 +137,8 @@ const vt = path.replace(/\/+$/, '').split('/').pop()!.replace(/[^a-z0-9-]/gi, '-
   .pager a.next::after { right: auto; left: 1.2rem; }
   .pager a:hover::after { opacity: 1; transform: rotate(45deg); }
   .pager .next { text-align: right; grid-column: 2; }
-  .notes-box { margin-top: 3.2rem; padding: 1.4rem 1.4rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); }
+  .notes-box { margin-top: 3.2rem; padding: 1.4rem 1.4rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-s); transition: border-color var(--t-std) var(--ease), box-shadow var(--t-std) var(--ease); }
+  .notes-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
   .notes-box h2 { font-size: var(--step-2); margin: 0 0 0.3rem; }
   textarea {
     --row: 1.75rem;

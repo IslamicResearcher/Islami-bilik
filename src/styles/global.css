@@ -91,7 +91,7 @@
   --bg: #eceee8; --surface: #f7f8f4; --surface-2: #e1e4dc; --line: #cbcfc3;
   --ink: #26180f; --muted: #5d5147; --accent: #a3233a; --accent-ink: #ffffff;
   --accent-2: #0b7451; --hi: #8f5a00;
-  --c-siyer: #0b6b8f; --c-cahiliyye: #9a4520; --c-felsefe: #5a3fa8;
+  --c-siyer: #0b6b8f; --c-cahiliyye: #9a4520; --c-felsefe: #5a3fa8; --ok: #0b6e50;
   --mark: rgba(226, 154, 22, 0.32);
   --glow: rgba(226, 154, 22, 0.35);
   --shadow: 0 1px 0 rgba(42, 26, 18, 0.06), 0 14px 30px -22px rgba(42, 26, 18, 0.45);
@@ -103,7 +103,7 @@
   --bg: #140d09; --surface: #1e140e; --surface-2: #2a1c14; --line: #3f2c20;
   --ink: #f2e7d7; --muted: #bfae99; --accent: #f0b13a; --accent-ink: #1b110b;
   --accent-2: #55c9a5; --hi: #f0b13a;
-  --c-siyer: #5cc0e6; --c-cahiliyye: #f0a46c; --c-felsefe: #b4a4ff;
+  --c-siyer: #5cc0e6; --c-cahiliyye: #f0a46c; --c-felsefe: #b4a4ff; --ok: #5fd3a8;
   --mark: rgba(240, 177, 58, 0.26);
   --glow: rgba(240, 177, 58, 0.4);
   --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
@@ -115,7 +115,7 @@
   --bg: #efe6d2; --surface: #f8f2e4; --surface-2: #e4d8bf; --line: #d3c3a2;
   --ink: #2a1b0e; --muted: #5d4a36; --accent: #8f2a1c; --accent-ink: #fbf5e8;
   --accent-2: #2c6a4c; --hi: #8a5a07;
-  --c-siyer: #1f5f7a; --c-cahiliyye: #9a3f22; --c-felsefe: #5b45b0;
+  --c-siyer: #1f5f7a; --c-cahiliyye: #9a3f22; --c-felsefe: #5b45b0; --ok: #0b6e50;
   --mark: rgba(196, 139, 30, 0.3);
   --glow: rgba(196, 139, 30, 0.35);
   --shadow: 0 1px 0 rgba(90, 60, 20, 0.08), 0 18px 40px -24px rgba(90, 60, 20, 0.4);
@@ -338,7 +338,7 @@ details.isnad ol { margin: 0.5rem 0 0; padding-left: 1.2rem; }
 
 /* ---------- Oxu səhifəsi: mətn sütunu və kənar sütun ---------- */
 .prose { width: min(var(--measure), 100% - 2 * var(--gutter)); margin: 2.5rem auto 0; font-family: var(--f-text); line-height: var(--lh); font-size: 1.19em; font-weight: 400; font-variant-numeric: lining-nums; }
-.prose > :first-child { margin-top: 0; }
+.prose > :first-child, .prose > .toc-rail:first-child + * { margin-top: 0; }
 .prose h2 { font-size: var(--step-2); margin-top: 2.2em; position: relative; }
 .prose h2::before { content: ''; position: absolute; left: -1.7rem; top: 0.28em; width: 0.8rem; height: 0.8rem; background: var(--accent); -webkit-mask: var(--ulduz) center / contain no-repeat; mask: var(--ulduz) center / contain no-repeat; }
 .prose h3 { font-size: 1.12em; font-family: var(--f-display); font-weight: 600; }
@@ -370,6 +370,23 @@ section.footnotes h2::before { display: none; }
   section.footnotes.has-sidenotes { display: none; }
   .read-foot, .read-head, .notices { transform: translateX(calc(var(--margin-col) / -2)); }
 }
+/* "Bu fəsildə" bölmə siyahısı: yalnız sol boşluq kifayət qədər enli olanda (sağ sütun haşiyələrindir) */
+.toc-rail { display: none; }
+@media (min-width: 1360px) {
+  .prose { position: relative; }
+  .toc-rail { display: block; position: absolute; top: 0; bottom: 0; right: calc(100% + 3rem); width: 12.5rem; }
+  .toc { position: sticky; top: 6.5rem; max-height: calc(100vh - 8.5rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 0 0 0 0.9rem; font-family: var(--f-ui); font-size: 0.8rem; line-height: 1.4; }
+  .toc::before { content: ''; position: absolute; left: 0; top: 2.1rem; bottom: 0; width: 1px; background: var(--line); }
+  .toc-h { margin: 0 0 0.7rem; font-weight: 600; color: var(--ink); }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 0; }
+  .toc a { display: block; padding: 0.32rem 0; color: var(--muted); text-decoration: none; transition: color var(--t-std) var(--ease); }
+  .toc a:hover { color: var(--ink); }
+  .toc a[aria-current] { color: var(--ink); font-weight: 500; }
+  .toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .toc-ind { position: absolute; left: -1px; top: 0; width: 3px; height: 0; border-radius: 2px; background: var(--accent); opacity: 0; transition: transform 300ms var(--ease), height 300ms var(--ease), opacity var(--t-std) var(--ease); pointer-events: none; }
+}
+@media (hover: none) and (pointer: coarse) { kbd { display: none; } }
 @media (max-width: 920px) { body { padding-bottom: 4.8rem; } }
 
 /* Süzgəclər `hidden` atributu ilə gizlədir; komponent display qaydaları onu üstələməsin */

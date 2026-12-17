@@ -6,6 +6,14 @@ import { url, geriBaglantilar } from '../lib/site';
 import { fold } from '../lib/text.mjs';
 const terms = (await getCollection('lugat')).sort((a, b) => a.data.termin.localeCompare(b.data.termin, 'az'));
 const menbeler = await getCollection('menbeler');
+// Hərf qrupları: termin adının ilk hərfi (Azərbaycan əlifbası sırası ilə)
+const harflar = terms.reduce<{ harf: string; items: typeof terms }[]>((acc, t) => {
+  const harf = t.data.termin.charAt(0).toLocaleUpperCase('az');
+  const son = acc[acc.length - 1];
+  if (son && son.harf === harf) son.items.push(t);
+  else acc.push({ harf, items: [t] });
+  return acc;
+}, []);
 const back = Object.fromEntries(await Promise.all(terms.map(async (t) => [t.id, await geriBaglantilar('lugat', t.id)])));
 ---
 <Base title="Lüğət" description="İslam elmləri və tarixində keçən terminlərin izahlı lüğəti.">
@@ -15,19 +23,27 @@ const back = Object.fromEntries(await Promise.all(terms.map(async (t) => [t.id, 
     <input id="lq" class="filter-input" type="search" placeholder="Termin və ya izah üzrə axtar…" autocomplete="off" />
     <p class="small muted" aria-live="polite" data-lcount>{terms.length} termin</p>
   </section>
-  <section class="wrap-narrow">
-    <dl class="terms" data-pagefind-body>
-      {terms.map((t) => (
-        <div id={t.id} data-search={fold([t.data.termin, t.data.izah, t.data.transliterasiya, ...t.data.variantlar].join(' '))}>
-          <dt><span class="t-name">{t.data.termin}</span>{t.data.transliterasiya && <span class="t-tr">{t.data.transliterasiya}</span>}{t.data.ereb && <span class="t-ar" lang="ar" dir="rtl">{t.data.ereb}</span>}</dt>
-          <dd>
-            <p>{t.data.izah}</p>
-            {back[t.id].length > 0 && <p class="small">Keçdiyi yerlər: {back[t.id].map((b: { link: string; basliq: string }, i: number) => <>{i > 0 && ', '}<a href={b.link}>{b.basliq}</a></>)}</p>}
-            {t.data.menbe && <p class="small muted">Mənbə: {menbeler.find((m) => m.id === t.data.menbe)?.data.basliq ?? t.data.menbe}</p>}
-          </dd>
-        </div>
-      ))}
-    </dl>
+  <nav class="harfler wrap-narrow" aria-label="Hərfə görə keçid">
+    {harflar.map((g, i) => <a href={`#harf-${i}`} data-harf-link={String(i)}>{g.harf}</a>)}
+  </nav>
+  <section class="wrap-narrow" data-pagefind-body>
+    {harflar.map((g, i) => (
+      <section class="harf-qrup" data-harf={String(i)} aria-labelledby={`harf-${i}`}>
+        <h2 class="harf-h" id={`harf-${i}`} data-pagefind-ignore>{g.harf}</h2>
+        <dl class="terms">
+          {g.items.map((t) => (
+            <div id={t.id} data-search={fold([t.data.termin, t.data.izah, t.data.transliterasiya, ...t.data.variantlar].join(' '))}>
+              <dt><span class="t-name">{t.data.termin}</span>{t.data.transliterasiya && <span class="t-tr">{t.data.transliterasiya}</span>}{t.data.ereb && <span class="t-ar" lang="ar" dir="rtl">{t.data.ereb}</span>}</dt>
+              <dd>
+                <p>{t.data.izah}</p>
+                {back[t.id].length > 0 && <p class="small">Keçdiyi yerlər: {back[t.id].map((b: { link: string; basliq: string }, i: number) => <>{i > 0 && ', '}<a href={b.link}>{b.basliq}</a></>)}</p>}
+                {t.data.menbe && <p class="small muted">Mənbə: {menbeler.find((m) => m.id === t.data.menbe)?.data.basliq ?? t.data.menbe}</p>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
     <p class="empty" hidden data-lempty>Bu sözə uyğun termin tapılmadı. Yazılışı dəyişib yenidən yoxlayın və ya <a href={url('axtaris/')}>ümumi axtarışa</a> keçin.</p>
   </section>
 </Base>
@@ -38,6 +54,13 @@ const back = Object.fromEntries(await Promise.all(terms.map(async (t) => [t.id, 
     const q = fold(input.value.trim());
     let n = 0;
     document.querySelectorAll<HTMLElement>('[data-search]').forEach((el) => { const s = !q || el.dataset.search!.includes(q); el.hidden = !s; if (s) n++; });
+    // Uyğun termini qalmayan hərf qrupu gizlənir, göstəricidəki hərfi isə sönük və keçilməz olur
+    document.querySelectorAll<HTMLElement>('[data-harf]').forEach((g) => {
+      const bos = !g.querySelector('[data-search]:not([hidden])');
+      g.hidden = bos;
+      const a = document.querySelector<HTMLAnchorElement>(`[data-harf-link="${g.dataset.harf}"]`);
+      if (a) { a.classList.toggle('is-off', bos); if (bos) { a.setAttribute('aria-disabled', 'true'); a.tabIndex = -1; } else { a.removeAttribute('aria-disabled'); a.removeAttribute('tabindex'); } }
+    });
     document.querySelector('[data-lcount]')!.textContent = `${n} termin`;
     (document.querySelector('[data-lempty]') as HTMLElement).hidden = n > 0;
   });
@@ -47,7 +70,16 @@ const back = Object.fromEntries(await Promise.all(terms.map(async (t) => [t.id, 
   .head { padding: 0 0 1rem; }
   .head h1 { font-size: var(--step-5); margin-bottom: 0.2em; }
   .filter-input { width: 100%; font: inherit; padding: 0.8rem 1rem; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); color: var(--ink); margin-top: 0.5rem; }
-  .terms > div { padding: 1.2rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
+  .harfler { position: sticky; top: 67px; z-index: 4; display: flex; flex-wrap: wrap; gap: 0.1rem; padding-block: 0.5rem; margin-bottom: 0.5rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .harfler a { flex: 1 0 1.75rem; display: grid; place-items: center; height: 2.15rem; border-radius: var(--r-s); font-family: var(--f-display); font-size: 1.05rem; font-weight: 600; color: var(--ink); text-decoration: none; transition: background var(--t-std) var(--ease), color var(--t-std) var(--ease); }
+  .harfler a:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+  .harfler a.is-off { color: var(--muted); opacity: 0.45; pointer-events: none; }
+  @media (max-width: 600px) { .harfler { flex-wrap: nowrap; overflow-x: auto; padding-right: 2.5rem; scrollbar-width: none; } .harfler a { flex: none; min-width: 2.15rem; } }
+  .harf-qrup { scroll-margin-top: 8rem; }
+  .harf-h { display: flex; align-items: center; gap: 0.8rem; margin: 2rem 0 0; font-family: var(--f-display); font-size: var(--step-3); font-weight: 600; line-height: 1; color: var(--accent); scroll-margin-top: 8rem; }
+  .harf-h::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .terms { margin: 0; }
+  .terms > div { padding: 1.2rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 8rem; }
   .terms > div.is-target, .terms > div:target { background: var(--mark); margin-inline: -0.8rem; padding-inline: 0.8rem; border-radius: var(--r-s); }
   dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; }
   .t-name { font-family: var(--f-ui); font-size: 1.52rem; font-weight: 650; letter-spacing: -0.01em; }

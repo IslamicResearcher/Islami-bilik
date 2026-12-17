@@ -104,6 +104,58 @@ if (article) {
     });
   });
   if (fnSection) fnSection.classList.add('has-sidenotes');
+
+  /* "Bu fəsildə": geniş ekranda sol boşluqda bölmələrin siyahısı, oxunan bölmə işarələnir */
+  const heads = [...article.querySelectorAll<HTMLHeadingElement>(':scope > h2[id]')];
+  if (heads.length >= 3) {
+    const rail = document.createElement('div');
+    rail.className = 'toc-rail';
+    const nav = document.createElement('nav');
+    nav.className = 'toc';
+    nav.setAttribute('aria-labelledby', 'toc-h');
+    nav.innerHTML = '<p class="toc-h" id="toc-h">Bu fəsildə</p><span class="toc-ind" aria-hidden="true"></span><ol></ol>';
+    const ol = nav.querySelector('ol')!;
+    const links = heads.map((h) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${encodeURIComponent(h.id)}`;
+      a.textContent = h.textContent?.trim() || '';
+      li.append(a);
+      ol.append(li);
+      return a;
+    });
+    rail.append(nav);
+    // Mətndən əvvəl: klaviatura ilə gələn oxucu bölmələrə mətndən öncə çatır
+    article.prepend(rail);
+    const ind = nav.querySelector<HTMLElement>('.toc-ind')!;
+    let cur = -1;
+    const mark = (i: number) => {
+      if (i === cur) return;
+      cur = i;
+      links.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+      const a = links[i];
+      if (!a) { ind.style.opacity = '0'; return; }
+      ind.style.opacity = '1';
+      ind.style.transform = `translateY(${a.offsetTop}px)`;
+      ind.style.height = `${a.offsetHeight}px`;
+      // Siyahı uzundursa, aktiv bənd görünən yerdə qalsın
+      const top = a.offsetTop - nav.scrollTop;
+      if (top < 0 || top > nav.clientHeight - a.offsetHeight) nav.scrollTo({ top: a.offsetTop - nav.clientHeight / 3 });
+    };
+    let raf = 0;
+    const spy = () => {
+      raf = 0;
+      if (!rail.offsetParent || getComputedStyle(rail).display === 'none') return;
+      const line = window.innerHeight * 0.3;
+      let i = -1;
+      heads.forEach((h, j) => { if (h.getBoundingClientRect().top <= line) i = j; });
+      mark(i);
+    };
+    const onSpy = () => { if (!raf) raf = requestAnimationFrame(spy); };
+    window.addEventListener('scroll', onSpy, { passive: true });
+    window.addEventListener('resize', () => { cur = -1; onSpy(); });
+    spy();
+  }
 }
 
 /* ---------- Oxu irəliləyişi və qaldığın yer ---------- */
@@ -171,6 +223,15 @@ paintBookmarks();
 
 /* ---------- Fəsil sonu sualları ---------- */
 document.querySelectorAll<HTMLFormElement>('form[data-quiz]').forEach((form) => {
+  // Cavab dəyişəndə həmin sualın köhnə nəticəsi silinir: göstərilən nəticə həmişə seçilmiş cavaba aiddir
+  form.addEventListener('change', (e) => {
+    const fs = (e.target as HTMLElement).closest<HTMLFieldSetElement>('fieldset[data-netice]');
+    if (!fs) return;
+    delete fs.dataset.netice;
+    fs.querySelectorAll('label.is-picked').forEach((l) => l.classList.remove('is-picked'));
+    const fb = fs.querySelector('.quiz-fb');
+    if (fb) fb.textContent = '';
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     let ok = 0, total = 0;
@@ -180,6 +241,9 @@ document.querySelectorAll<HTMLFormElement>('form[data-quiz]').forEach((form) => 
       const right = picked && picked.value === fs.dataset.dogru;
       if (right) ok++;
       fs.dataset.netice = picked ? (right ? 'dogru' : 'sehv') : 'bos';
+      fs.querySelectorAll('label').forEach((l) => l.classList.toggle('is-picked', l.contains(picked)));
+      const fb = fs.querySelector('.quiz-fb');
+      if (fb) fb.textContent = picked ? (right ? 'Düzgündür' : 'Yenidən baxın') : 'Cavab seçilməyib';
     });
     const out = form.querySelector('output');
     if (out) out.textContent = `${total} sualdan ${ok} düzgün cavab.`;
