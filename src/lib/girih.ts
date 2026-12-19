@@ -112,21 +112,11 @@ export function seal(seed: string): Seal {
   // Xarici uclarda kiçik nöqtələr (bəzən)
   if (r() < 0.5) for (let i = 0; i < fold; i++) { const [x, y] = P(R1 + (ring === 'tek' ? -2 : 6), rot0 + step * i); fills.push({ d: dot(x, y, 2.4), tone: 0 }); }
 
-  // 4. Mərkəz: aypara və ulduz, ləçəkli gül, iç-içə halqa və ya ulduz
-  const core = pick(['hilal', 'hilal', 'ulduz', 'gul', 'halqa']);
+  // 4. Mərkəz: hər möhürün ortasında aypara ilə səkkizguşəli ulduz (bayraqdakı kimi sağa açılır)
   const cr = Math.min(inner - 6, 22 + r() * 8);
-  if (core === 'hilal') {
-    // Aypara ilə səkkizguşəli ulduz (Azərbaycan bayrağındakı kimi)
-    const hr = cr * 0.95;
-    fills.push({ d: hilal(-hr * 0.12, 0, hr, 0), tone: 2 });
-    fills.push({ d: toPath(starPts(hr * 0.5, 0, hr * 0.3, 8, KHATAM, 0)), tone: 2 });
-    return { fold, lines, fills };
-  }
-  if (core === 'gul') for (let i = 0; i < fold; i++) fills.push({ d: leaf(3, cr, rot0 + step * i, step * 0.3), tone: 2 });
-  else if (core === 'halqa') { fills.push({ d: dot(0, 0, cr * 0.42), tone: 2 }); lines.push({ d: circlePath(cr * 0.75), w: 1.4, o: 0.9, tone: 2 }); }
-  else { for (let i = 0; i < fold; i++) fills.push({ d: kite(cr * 0.35, cr * 0.65, cr, rot0 + step * i, step * 0.3), tone: 2 }); }
-  // Mərkəzdə həmişə səkkizguşəli ulduz (Rub əl-Hizb)
-  fills.push({ d: toPath(starPts(0, 0, cr * 0.32 + 4, 8, KHATAM, rot0)), tone: 2 });
+  const hr = cr * 0.95;
+  fills.push({ d: hilal(-hr * 0.12, 0, hr, 0), tone: 2 });
+  fills.push({ d: toPath(starPts(hr * 0.5, 0, hr * 0.3, 8, KHATAM, 0)), tone: 2 });
   return { fold, lines, fills };
 }
 

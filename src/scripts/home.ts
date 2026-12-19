@@ -44,7 +44,8 @@ if (spines) {
 const facade = document.querySelector<HTMLElement>('[data-doors]');
 if (facade) {
   if (reduce) facade.classList.add('is-in', 'is-static');
-  else inView(facade, () => { facade.classList.add('is-in'); }, { amount: 0.35 });
+  // Bölməyə gələndə qapılar açılır, başqa bölməyə keçəndə bağlanır, qayıdanda yenidən açılır
+  else inView(facade, () => { facade.classList.add('is-in'); return () => facade.classList.remove('is-in'); }, { amount: 0.35 });
 }
 
 /* ---------- Nur ayəsi: çıraq yanır, işıq mətnin üstündən sağdan sola keçir ---------- */

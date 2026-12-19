@@ -27,58 +27,83 @@ const d = (ms: number) => `--d:${ms}ms`;
         <g class="pebbles"><ellipse cx="88" cy="214" rx="5" ry="3" /><ellipse cx="262" cy="200" rx="4" ry="2.5" /><ellipse cx="338" cy="222" rx="6" ry="3" /><ellipse cx="560" cy="212" rx="5" ry="3" /><ellipse cx="618" cy="196" rx="3.5" ry="2" /><ellipse cx="846" cy="208" rx="5" ry="3" /></g>
         <path class="ground draw" pathLength="1" d="M24 170H876" />
 
-        <!-- 1. Toxum: torpağın içində, ilk cücərti yerin üstünə çıxır -->
+        <!-- 1. Toxum: torpağın içində cücərib, iki ilk yarpaq yerin üstünə çıxır -->
         <g class="g-st g-toxum">
-          <path class="seed pop" style={d(120)} d="M150 190C161 193 165 207 157 215C149 222 138 214 139 204C140 196 144 190 150 190Z" />
-          <path class="seed-line pop" style={d(200)} d="M146 197C149 202 150 208 147 214" />
-          <path class="root draw" pathLength="1" style={d(360)} d="M148 216C146 222 149 228 145 233" />
-          <path class="stem thin draw" pathLength="1" style={d(360)} d="M150 191C150 180 149 172 151 163C152 158 157 157 157 161" />
+          <path class="root draw" pathLength="1" style={d(300)} d="M143 216C141 222 144 227 140 231M142 222C137 223 134 226 131 226M141 227C145 228 148 230 151 230" />
+          <path class="seed pop" style={d(120)} d="M142.5 217.1C131.5 211.3 140.6 190 157.5 188.9C166 203.5 153.4 222.9 142.5 217.1Z" />
+          <path class="seed-line pop" style={d(200)} d="M146.2 213.4Q147.8 201.8 156 193.8" />
+          <path class="seed-shine pop" style={d(220)} d="M142.8 206Q143.6 198.5 147.1 194.7" />
+          <path class="stem thin draw" pathLength="1" style={d(380)} d="M157 190C158 180 152 172 153 161C154 153 151 148 151 142" />
+          <g class="leafg pop" style={`${d(620)};--o:100% 100%`}><path class="leaf" d="M151 143C151.2 134.8 142.3 131.1 134.9 132.9C136.5 140.4 143.7 146.7 151 143Z" /><path class="vein" d="M151 143Q144.2 137.8 137.8 134.7" /></g>
+          <g class="leafg pop" style={`${d(680)};--o:0% 100%`}><path class="leaf" d="M151 143C158.4 146.5 165.4 139.9 166.8 132.4C159.3 130.8 150.6 134.9 151 143Z" /><path class="vein" d="M151 143Q158.6 138.9 163.9 134.3" /></g>
         </g>
         <path class="arrow draw" pathLength="1" style={d(560)} d="M226 118C282 86 334 86 382 112M371 112.3L382 112L376.2 102.6" />
 
-        <!-- 2. Fidan: kök atıb, gövdə və yarpaqlar -->
+        <!-- 2. Fidan: kök atıb, nazik gövdə, damarlı yarpaqlar və təpədə tumurcuq -->
         <g class="g-st g-fidan">
-          <path class="root draw" pathLength="1" style={d(720)} d="M450 172C449 186 444 196 437 206M450 180C454 192 460 199 468 208M446 190C440 194 433 195 427 197" />
+          <path class="root draw" pathLength="1" style={d(720)} d="M450 172C449 186 444 196 437 208M450 180C454 192 461 199 470 209M447 190C440 194 433 195 426 198M452 196C457 200 459 206 458 214" />
           <g class="sway sway-f">
-            <path class="stem draw" pathLength="1" style={d(800)} d="M450 172C447 150 453 120 450 86" />
-            <path class="leaf pop" style={`${d(1040)};--o:100% 100%`} d="M448 138Q440.4 121.1 422 123Q429.6 139.9 448 138Z" />
-            <path class="leaf pop" style={`${d(1100)};--o:0% 100%`} d="M452 138Q470.4 139.9 478 123Q459.6 121.1 452 138Z" />
-            <path class="leaf pop" style={`${d(1160)};--o:100% 100%`} d="M448 110Q441.4 95.4 425.5 97Q432.1 111.6 448 110Z" />
-            <path class="leaf pop" style={`${d(1220)};--o:0% 100%`} d="M452 110Q467.9 111.6 474.5 97Q458.6 95.4 452 110Z" />
-            <path class="leaf pop" style={`${d(1280)};--o:50% 100%`} d="M450 88Q457.6 79 450 70Q442.4 79 450 88Z" />
+            <path class="stem draw" pathLength="1" style={d(800)} d="M450 172C452 152 446 130 450 108C452 96 450 86 450 75" />
+            <g class="leafg pop" style={`${d(1000)};--o:100% 100%`}><path class="leaf" d="M449 150C447.1 136.8 430.8 131.6 418.4 135.1C423.2 147 437.5 156.6 449 150Z" /><path class="vein" d="M449 150Q435.8 142.1 423.9 137.8" /></g>
+            <g class="leafg pop" style={`${d(1060)};--o:0% 100%`}><path class="leaf" d="M451 137C461.7 142.6 474.4 133.4 478.4 122.4C467 119.6 452.3 125 451 137Z" /><path class="vein" d="M451 137Q463.9 131.5 473.4 125.1" /></g>
+            <g class="leafg pop" style={`${d(1120)};--o:100% 100%`}><path class="leaf" d="M449 118C448.9 107.1 436.2 100.9 425.8 102.3C428.4 112.5 438.9 122 449 118Z" /><path class="vein" d="M449 118Q439.2 110.1 430 105.2" /></g>
+            <g class="leafg pop" style={`${d(1180)};--o:0% 100%`}><path class="leaf" d="M451 104C460.2 107.2 469.2 98.5 471.2 89.3C461.9 88.4 450.7 94.3 451 104Z" /><path class="vein" d="M451 104Q460.7 98.2 467.6 92" /></g>
+            <g class="leafg pop" style={`${d(1240)};--o:100% 100%`}><path class="leaf" d="M450 88C452.3 81.2 445.7 74.9 438.9 73.8C438.3 80.7 442.8 88.6 450 88Z" /><path class="vein" d="M450 88Q445.6 81.2 440.9 76.4" /></g>
+            <g class="leafg pop" style={`${d(1280)};--o:0% 100%`}><path class="leaf" d="M450 84C456.5 84.2 460 76.8 458.9 70.7C452.9 72.1 447.4 78 450 84Z" /><path class="vein" d="M450 84Q454.6 78.4 457.3 73.1" /></g>
+            <g class="leafg pop" style={`${d(1320)};--o:50% 100%`}><path class="leaf" d="M450 75C454 72.6 453.1 67.1 450 64C446.9 67.1 446 72.6 450 75Z" /><path class="vein" d="M450 75Q450.5 70 450 66" /></g>
           </g>
         </g>
         <path class="arrow draw" pathLength="1" style={d(1360)} d="M526 118C582 86 634 86 682 112M671 112.3L682 112L676.2 102.6" />
 
-        <!-- 3. Ağac: gövdə, budaqlar, çətir və meyvələr -->
+        <!-- 3. Ağac: kök, qabıqlı gövdə, budaqlar, qat-qat çətir və nar meyvələri -->
         <g class="g-st g-agac">
-          <path class="root draw" pathLength="1" style={d(1520)} d="M742 172C734 188 718 198 700 206M758 172C766 190 784 198 804 204M748 176C746 196 740 212 734 228M753 176C757 196 764 210 772 226" />
+          <path class="root draw" pathLength="1" style={d(1520)} d="M740 172C730 188 714 197 698 204M760 172C770 189 786 197 806 202M746 176C744 196 738 212 732 228M754 176C758 196 765 210 774 226M736 182C726 192 722 204 718 214" />
           <g class="sway sway-a">
-            <path class="trunk pop" style={`${d(1600)};--o:50% 100%`} d="M740 172C744 146 745 122 742 100L758 100C755 122 756 146 760 172Z" />
-            <path class="branch draw" pathLength="1" style={d(1760)} d="M746 112C736 100 724 92 712 88M754 110C764 98 776 90 790 86M750 102V64" />
+            <path class="trunk pop" style={`${d(1600)};--o:50% 100%`} d="M734 173C741 162 743 142 742 124C741 113 743 106 746 100L754 100C757 106 759 113 758 124C757 142 759 162 766 173Z" />
+            <path class="bark draw" pathLength="1" style={d(1700)} d="M747 168C745 152 748 134 747 116M753 162C755 148 752 132 754 120M744 140C746 136 746 130 745 126" />
+            <path class="branch draw" pathLength="1" style={d(1760)} d="M746 110C734 100 720 96 706 92M754 108C766 98 780 94 794 90M750 102C748 88 750 76 749 62M740 104C734 92 730 82 728 70M760 104C766 92 770 82 772 70" />
             <g class="canopy-o">
-              <circle class="pop" style={d(1840)} cx="750" cy="58" r="40" />
-              <circle class="pop" style={d(1900)} cx="714" cy="80" r="30" />
-              <circle class="pop" style={d(1960)} cx="786" cy="80" r="30" />
-              <circle class="pop" style={d(2020)} cx="726" cy="42" r="27" />
-              <circle class="pop" style={d(2080)} cx="774" cy="42" r="27" />
-              <circle class="pop" style={d(2140)} cx="750" cy="92" r="26" />
+              <circle class="pop" style={d(1840)} cx="752" cy="82" r="28" />
+              <circle class="pop" style={d(1885)} cx="730" cy="94" r="24" />
+              <circle class="pop" style={d(1930)} cx="774" cy="94" r="24" />
+              <circle class="pop" style={d(1975)} cx="706" cy="88" r="24" />
+              <circle class="pop" style={d(2020)} cx="798" cy="88" r="24" />
+              <circle class="pop" style={d(2065)} cx="724" cy="66" r="30" />
+              <circle class="pop" style={d(2110)} cx="780" cy="64" r="30" />
+              <circle class="pop" style={d(2155)} cx="752" cy="54" r="36" />
+              <circle class="pop" style={d(2200)} cx="734" cy="36" r="26" />
+              <circle class="pop" style={d(2245)} cx="770" cy="34" r="26" />
+              <circle class="pop" style={d(2290)} cx="752" cy="26" r="22" />
             </g>
             <g class="canopy">
-              <circle class="pop" style={d(1840)} cx="750" cy="58" r="38" />
-              <circle class="pop" style={d(1900)} cx="714" cy="80" r="28" />
-              <circle class="pop" style={d(1960)} cx="786" cy="80" r="28" />
-              <circle class="pop" style={d(2020)} cx="726" cy="42" r="25" />
-              <circle class="pop" style={d(2080)} cx="774" cy="42" r="25" />
-              <circle class="pop" style={d(2140)} cx="750" cy="92" r="24" />
+              <circle class="pop" style={d(1860)} cx="750" cy="78" r="26" />
+              <circle class="pop" style={d(1905)} cx="728" cy="90" r="22" />
+              <circle class="pop" style={d(1950)} cx="772" cy="90" r="22" />
+              <circle class="pop" style={d(1995)} cx="704" cy="84" r="22" />
+              <circle class="pop" style={d(2040)} cx="796" cy="84" r="22" />
+              <circle class="pop" style={d(2085)} cx="722" cy="62" r="28" />
+              <circle class="pop" style={d(2130)} cx="778" cy="60" r="28" />
+              <circle class="pop" style={d(2175)} cx="750" cy="50" r="34" />
+              <circle class="pop" style={d(2220)} cx="732" cy="32" r="24" />
+              <circle class="pop" style={d(2265)} cx="768" cy="30" r="24" />
+              <circle class="pop" style={d(2310)} cx="750" cy="22" r="20" />
+            </g>
+            <g class="canopy-l">
+              <circle class="pop" style={d(2250)} cx="740" cy="40" r="14" />
+              <circle class="pop" style={d(2290)} cx="714" cy="58" r="11" />
+              <circle class="pop" style={d(2330)} cx="764" cy="24" r="10" />
+              <circle class="pop" style={d(2370)} cx="726" cy="80" r="9" />
+              <circle class="pop" style={d(2410)} cx="786" cy="56" r="10" />
             </g>
             <g class="fruit">
-              <circle class="pop" style={d(2260)} cx="722" cy="68" r="4.6" />
-              <circle class="pop" style={d(2300)} cx="766" cy="50" r="4.6" />
-              <circle class="pop" style={d(2340)} cx="790" cy="86" r="4.6" />
-              <circle class="pop" style={d(2380)} cx="740" cy="90" r="4.6" />
-              <circle class="pop" style={d(2420)} cx="708" cy="94" r="4.6" />
-              <circle class="pop" style={d(2460)} cx="748" cy="30" r="4.6" />
+              <g class="pop" style={d(2450)}><circle cx="722" cy="70" r="4.8" /><path d="M720 65.6L722 63.4L724 65.6" /></g>
+              <g class="pop" style={d(2490)}><circle cx="766" cy="46" r="4.8" /><path d="M764 41.6L766 39.4L768 41.6" /></g>
+              <g class="pop" style={d(2530)}><circle cx="790" cy="86" r="4.8" /><path d="M788 81.6L790 79.4L792 81.6" /></g>
+              <g class="pop" style={d(2570)}><circle cx="742" cy="92" r="4.8" /><path d="M740 87.6L742 85.4L744 87.6" /></g>
+              <g class="pop" style={d(2610)}><circle cx="708" cy="94" r="4.8" /><path d="M706 89.6L708 87.4L710 89.6" /></g>
+              <g class="pop" style={d(2650)}><circle cx="752" cy="22" r="4.8" /><path d="M750 17.6L752 15.4L754 17.6" /></g>
+              <g class="pop" style={d(2690)}><circle cx="736" cy="52" r="4.8" /><path d="M734 47.6L736 45.4L738 47.6" /></g>
+              <g class="pop" style={d(2730)}><circle cx="776" cy="74" r="4.8" /><path d="M774 69.6L776 67.4L778 69.6" /></g>
             </g>
           </g>
         </g>
@@ -102,9 +127,9 @@ const d = (ms: number) => `--d:${ms}ms`;
               <span class="n-top small">
                 <span class="n-y">
                   <svg class="yi" viewBox="0 0 16 16" aria-hidden="true">
-                    {n.data.yetkinlik === 'toxum' && <path class="yi-seed" d="M8 3C11 4 12.5 8 10.5 11C9 13 5.5 13 5 10C4.5 7 5.5 4 8 3Z" />}
-                    {n.data.yetkinlik === 'fidan' && <><path class="yi-stem" d="M8 15V6.5" /><path class="yi-leaf" d="M8 10.5C6 10.5 4 9.3 3.4 6.6C6 6.6 7.6 8.2 8 10.5ZM8 8.6C10 8.6 12 7.4 12.6 4.8C10 4.8 8.4 6.4 8 8.6Z" /></>}
-                    {n.data.yetkinlik === 'agac' && <><path class="yi-trunk" d="M7 15V9.2h2V15Z" /><circle class="yi-leaf" cx="8" cy="6.4" r="4.8" /></>}
+                    {n.data.yetkinlik === 'toxum' && <><path class="yi-seed" d="M5 12.5C3.6 10 4.6 5.6 8.4 3.6C11.4 2.6 12.8 5.4 11.8 8.4C10.8 11.6 7.2 14.2 5 12.5Z" /><path class="yi-seam" d="M6.2 11.4C7.4 9 9 6.6 10.9 4.8" /></>}
+                    {n.data.yetkinlik === 'fidan' && <><path class="yi-stem" d="M8 15C8.2 12 7.6 9.4 8 5.6" /><path class="yi-leaf" d="M7.9 10.2C5.4 10.6 3.2 9.2 2.7 6.6C5.4 6.2 7.4 7.7 7.9 10.2ZM8.1 7.6C10.6 7.8 12.7 6.2 13.1 3.7C10.4 3.5 8.5 5.1 8.1 7.6Z" /></>}
+                    {n.data.yetkinlik === 'agac' && <><path class="yi-trunk" d="M6.6 15.5C7.3 13.6 7.5 11.6 7.3 9.4H8.7C8.5 11.6 8.7 13.6 9.4 15.5Z" /><path class="yi-leaf" d="M8 1.6A3.5 3.5 0 0 1 11.3 4.3A2.9 2.9 0 0 1 11.6 10A2.6 2.6 0 0 1 8 10.6A2.6 2.6 0 0 1 4.4 10A2.9 2.9 0 0 1 4.7 4.3A3.5 3.5 0 0 1 8 1.6Z" /></>}
                   </svg>
                   {YETKINLIK[n.data.yetkinlik].ad}
                 </span>
@@ -167,10 +192,10 @@ const d = (ms: number) => `--d:${ms}ms`;
   /* ---------- Toxumdan ağaca ---------- */
   .grow {
     --g-leaf: #138a62; --g-leaf-d: #0b5e43; --g-soil: #e3d7c3; --g-soil-d: #c9b79a; --g-line: var(--zer);
-    --g-seed: var(--kehreba); --g-trunk: #6b4630; --g-fruit: var(--lal); --g-arrow: var(--c-felsefe);
+    --g-seed: var(--kehreba); --g-leaf-l: #4cc293; --g-trunk: #6b4630; --g-fruit: var(--lal); --g-arrow: var(--c-felsefe);
     margin-bottom: 2.4rem; padding: 1.4rem clamp(0.8rem, 3vw, 2rem) 1.2rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface);
   }
-  :global([data-theme='gece']) .grow { --g-leaf: #3fb589; --g-leaf-d: #1f7a59; --g-soil: #2c1d14; --g-soil-d: #47301f; --g-trunk: #9a6a48; --g-fruit: #e8576b; }
+  :global([data-theme='gece']) .grow { --g-leaf: #3fb589; --g-leaf-d: #1f7a59; --g-leaf-l: #7fdcb6; --g-soil: #2c1d14; --g-soil-d: #47301f; --g-trunk: #9a6a48; --g-fruit: #e8576b; }
   :global([data-theme='kagiz']) .grow { --g-soil: #dfcfae; --g-soil-d: #c4ae86; }
   .grow-art { display: block; width: 100%; height: auto; overflow: visible; }
   .soil { fill: var(--g-soil); }
@@ -181,9 +206,14 @@ const d = (ms: number) => `--d:${ms}ms`;
   .root { fill: none; stroke: color-mix(in srgb, var(--g-trunk) 80%, var(--g-soil)); stroke-width: 1.6; stroke-linecap: round; }
   .stem { fill: none; stroke: var(--g-leaf-d); stroke-width: 3; stroke-linecap: round; }
   .stem.thin { stroke-width: 2.2; }
-  .leaf { fill: var(--g-leaf); stroke: var(--g-leaf-d); stroke-width: 1.2; }
+  .leaf { fill: var(--g-leaf); stroke: var(--g-leaf-d); stroke-width: 1.1; stroke-linejoin: round; }
+  .vein { fill: none; stroke: var(--g-leaf-d); stroke-width: 0.9; stroke-linecap: round; opacity: 0.8; }
+  .seed-shine { fill: none; stroke: #fff6dc; stroke-width: 1.6; stroke-linecap: round; opacity: 0.7; }
+  .bark { fill: none; stroke: color-mix(in srgb, var(--g-trunk) 60%, #000); stroke-width: 1.2; stroke-linecap: round; opacity: 0.7; }
+  .canopy-l circle { fill: var(--g-leaf-l); opacity: 0.55; }
+  .fruit path { fill: none; stroke: color-mix(in srgb, var(--g-fruit) 70%, #000); stroke-width: 1.3; stroke-linejoin: round; }
   .trunk { fill: var(--g-trunk); }
-  .branch { fill: none; stroke: var(--g-trunk); stroke-width: 4; stroke-linecap: round; }
+  .branch { fill: none; stroke: var(--g-trunk); stroke-width: 3.4; stroke-linecap: round; }
   .canopy-o circle { fill: var(--g-leaf-d); }
   .canopy circle { fill: var(--g-leaf); }
   .fruit circle { fill: var(--g-fruit); }
@@ -229,6 +259,7 @@ const d = (ms: number) => `--d:${ms}ms`;
   .n-y { display: inline-flex; align-items: center; gap: 0.35rem; }
   .yi { width: 16px; height: 16px; flex: none; }
   .yi-seed { fill: var(--kehreba); }
+  .yi-seam { fill: none; stroke: color-mix(in srgb, var(--kehreba) 50%, #000); stroke-width: 1; stroke-linecap: round; }
   .yi-stem { fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-linecap: round; }
   .yi-leaf { fill: var(--accent-2); }
   .yi-trunk { fill: #8a5d3f; }
