@@ -12,7 +12,7 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/oflayn/') })],
+  integrations: [sitemap({ filter: (page) => !/\/(oflayn|refim|404)\//.test(page) })],
   markdown: {
     remarkPlugins: [remarkDirective, [remarkIslami, { base }]],
   },
